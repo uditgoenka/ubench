@@ -2,13 +2,32 @@
 """Boundary checker. Reads a '## Layers' table from a markdown file and fails
 when code in one layer imports a layer it is not allowed to use."""
 
-import os, re, subprocess, sys, tempfile
+import os
+import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 IMPORT = re.compile(
-    r"""^\s*(?:from|import)\s+([\w.]+)|(?:from|import|require\(|use)\s*['"]([^'"]+)['"]""", re.M
+    r"""^\s*(?:from|import)\s+([\w.]+)|(?:from|import|require\(|use)\s*['"]([^'"]+)['"]""", re.MULTILINE
 )
-CODE = set(".py .js .jsx .ts .tsx .mjs .cjs .go .rs .java .kt .rb .php .cs".split())
+CODE = {
+    ".py",
+    ".js",
+    ".jsx",
+    ".ts",
+    ".tsx",
+    ".mjs",
+    ".cjs",
+    ".go",
+    ".rs",
+    ".java",
+    ".kt",
+    ".rb",
+    ".php",
+    ".cs",
+}
 SKIP = {"node_modules", "dist", "build", "__pycache__", "vendor", "target"}
 
 
@@ -28,7 +47,7 @@ def parse(text):
             and not set(c[0]) <= set("-: ")
         ):
             uses = {u.strip() for u in c[2].split(",") if u.strip() and u.strip() != "nothing"}
-            layers.append(dict(name=c[0], path=c[1].strip(chr(96) + " /"), uses=uses))
+            layers.append({"name": c[0], "path": c[1].strip(chr(96) + " /"), "uses": uses})
     return layers
 
 
@@ -150,6 +169,7 @@ def fresh(root):
         ["git", "-C", str(root), "log", "--all", "--name-only", "--pretty=format:"],
         capture_output=True,
         text=True,
+        check=False,
     )
 
     past = (

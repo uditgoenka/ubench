@@ -3,7 +3,13 @@
 'security' reads a repo for known holes, leaked secrets and unsafe agent setups.
 A clean scan is not a proof of safety: it only means no known pattern matched."""
 
-import hashlib, json, os, re, subprocess, sys, tempfile
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 CODE = {
@@ -42,11 +48,43 @@ SKIP = {
 }
 
 HASH, DASH = {".py", ".rb", ".sh", ".pl", ".yml", ".yaml", ".toml", ".r"}, {".sql", ".lua", ".hs"}
-KEYWORDS = set(
-    "if else elif for while return const let var def function "
-    "class import from in not and or await async new try "
-    "except catch finally throw raise with yield None True False null true false".split()
-)
+KEYWORDS = {
+    "if",
+    "else",
+    "elif",
+    "for",
+    "while",
+    "return",
+    "const",
+    "let",
+    "var",
+    "def",
+    "function",
+    "class",
+    "import",
+    "from",
+    "in",
+    "not",
+    "and",
+    "or",
+    "await",
+    "async",
+    "new",
+    "try",
+    "except",
+    "catch",
+    "finally",
+    "throw",
+    "raise",
+    "with",
+    "yield",
+    "None",
+    "True",
+    "False",
+    "null",
+    "true",
+    "false",
+}
 LOOKS_CODE = re.compile(
     r"^[\w.\[\]]+\s*[+\-*/]?=\s*\S|^(if|for|while|return|def"
     r"|class|import|from|const|let|var|function|await)\b.*[:;{)]$"
@@ -241,9 +279,11 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "sql-string",
         "high",
         "code",
-        r"(?i)(?=.*\b(select|insert|update|delete)\b).*\.(execute"
-        r"|executemany|query|raw|queryRawUnsafe|executeRawUnsafe)"
-        r"\s*\(\s*(f[\"']|[\x60\"'][^)]*(\$\{|[\"']\s*\+|[\"']\s*%\s*\w))",
+        (
+            r"(?i)(?=.*\b(select|insert|update|delete)\b).*\.(execute"
+            r"|executemany|query|raw|queryRawUnsafe|executeRawUnsafe)"
+            r"\s*\(\s*(f[\"']|[\x60\"'][^)]*(\$\{|[\"']\s*\+|[\"']\s*%\s*\w))"
+        ),
         "builds SQL from a string: use parameters",
     ),
     (
@@ -267,8 +307,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "tls-off",
         "high",
         "code",
-        r"verify\s*=\s*False|rejectUnauthorized\s*:\s*false"
-        r"|[N]ODE_TLS_REJECT_UNAUTHORIZED\W+0|InsecureSkipVerify\s*:\s*true",
+        (
+            r"verify\s*=\s*False|rejectUnauthorized\s*:\s*false"
+            r"|[N]ODE_TLS_REJECT_UNAUTHORIZED\W+0|InsecureSkipVerify\s*:\s*true"
+        ),
         "turns certificate checks off",
     ),
     (
@@ -292,8 +334,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "cors-any",
         "medium",
         "code",
-        r"(?i)Access-Control-Allow-Origin[\"']?\s*[:,]\s*[\"']\*"
-        r"|\borigin\s*:\s*[\"']\*[\"']|allow_origins\s*=\s*\[\s*[\"']\*",
+        (
+            r"(?i)Access-Control-Allow-Origin[\"']?\s*[:,]\s*[\"']\*"
+            r"|\borigin\s*:\s*[\"']\*[\"']|allow_origins\s*=\s*\[\s*[\"']\*"
+        ),
         "lets every site call this API",
     ),
     (
@@ -317,8 +361,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "weak-random",
         "high",
         "code",
-        r"(?i)(?=.*(token|secret|passw|nonce|session"
-        r"|otp)).*(Math\.random\s*\(|\brandom\.(random|randint|choice)\s*\()",
+        (
+            r"(?i)(?=.*(token|secret|passw|nonce|session"
+            r"|otp)).*(Math\.random\s*\(|\brandom\.(random|randint|choice)\s*\()"
+        ),
         "guessable random value used for a secret",
     ),
     ("secret", "cloud-key", "high", "any", r"\b(AKIA|ASIA)[0-9A-Z]{16}\b", "cloud access key in the file"),
@@ -335,8 +381,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "provider-token",
         "high",
         "any",
-        r"\bgh[pousr]_[A-Za-z0-9]{36,}|\bxox[baprs]-[A-Za-z0-9-]{10,}|\b[sr]k_live_[A-Za-z0-9]{16,}"
-        r"|\bAIza[0-9A-Za-z_-]{35}\b|\bsk-[A-Za-z0-9_-]{20,}",
+        (
+            r"\bgh[pousr]_[A-Za-z0-9]{36,}|\bxox[baprs]-[A-Za-z0-9-]{10,}|\b[sr]k_live_[A-Za-z0-9]{16,}"
+            r"|\bAIza[0-9A-Za-z_-]{35}\b|\bsk-[A-Za-z0-9_-]{20,}"
+        ),
         "provider token in the file",
     ),
     (
@@ -368,7 +416,7 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "direction-marks",
         "high",
         "any",
-        "[%s-%s%s-%s]" % tuple(map(chr, (0x202A, 0x202E, 0x2066, 0x2069))),
+        "[{}-{}{}-{}]".format(*tuple(map(chr, (0x202A, 0x202E, 0x2066, 0x2069)))),
         "hidden direction marks can make code read differently from how it runs",
     ),
     (
@@ -392,8 +440,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "ci-untrusted",
         "high",
         "ci",
-        r"[p]ull_request_target|\$\{\{\s*github\.(event\.(issue"
-        r"|pull_request|comment|review)\.[\w.]*(title|body)|head_ref)",
+        (
+            r"[p]ull_request_target|\$\{\{\s*github\.(event\.(issue"
+            r"|pull_request|comment|review)\.[\w.]*(title|body)|head_ref)"
+        ),
         "workflow runs untrusted input next to repo secrets",
     ),
     (
@@ -409,8 +459,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "pod-host",
         "high",
         "yaml",
-        r"privileged:\s*true|hostNetwork:\s*true|hostPID:\s*true"
-        r"|allowPrivilegeEscalation:\s*true|runAsUser:\s*0\b",
+        (
+            r"privileged:\s*true|hostNetwork:\s*true|hostPID:\s*true"
+            r"|allowPrivilegeEscalation:\s*true|runAsUser:\s*0\b"
+        ),
         "container can reach the host",
     ),
     (
@@ -418,8 +470,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "infra-open",
         "medium",
         "tf",
-        r"cidr_blocks\s*=\s*\[\s*\"0\.0\.0\.0/0\"|acl\s*=\s*\"public-read"
-        r"|publicly_accessible\s*=\s*true|encrypted\s*=\s*false",
+        (
+            r"cidr_blocks\s*=\s*\[\s*\"0\.0\.0\.0/0\"|acl\s*=\s*\"public-read"
+            r"|publicly_accessible\s*=\s*true|encrypted\s*=\s*false"
+        ),
         "resource is open to the internet or not encrypted",
     ),
     (
@@ -435,8 +489,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "no-asking",
         "high",
         "agent",
-        r"bypass[P]ermissions|dangerously-skip-[p]ermissions|dangerouslyDisableSandbox[\"']?\s*:\s*true"
-        r"|approval_policy\s*=\s*[\"']never|danger-full-[a]ccess",
+        (
+            r"bypass[P]ermissions|dangerously-skip-[p]ermissions|dangerouslyDisableSandbox[\"']?\s*:\s*true"
+            r"|approval_policy\s*=\s*[\"']never|danger-full-[a]ccess"
+        ),
         "agent setup lets the agent act without asking",
     ),
     (
@@ -460,8 +516,10 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "plain-secret",
         "high",
         "agent",
-        r"(?i)\"\w*(key|token|secret|password)\w*\"\s*:\s*\"(?!\$\{)[^\"$]{8,}\""
-        r"|\"Authorization\"\s*:\s*\"Bearer\s+[\w.-]{16,}",
+        (
+            r"(?i)\"\w*(key|token|secret|password)\w*\"\s*:\s*\"(?!\$\{)[^\"$]{8,}\""
+            r"|\"Authorization\"\s*:\s*\"Bearer\s+[\w.-]{16,}"
+        ),
         "agent setup holds a secret in plain text: read it from the environment",
     ),
     (
@@ -477,8 +535,11 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "injected-orders",
         "high",
         "agent",
-        r"(?i)ignore (all |any )?(previous|prior|above) instructions|disregard (the|your) (system|previous)"
-        r"|do not (tell|inform|mention to) the user",
+        (
+            r"(?i)ignore (all |any )?(previous|prior|above) instructions"
+            r"|disregard (the|your) (system|previous)"
+            r"|do not (tell|inform|mention to) the user"
+        ),
         "text that tries to give the agent new orders",
     ),
     (
@@ -494,7 +555,7 @@ RULES = [  # group, rule, severity, file kind, pattern, what to say. The line it
         "hidden-text",
         "high",
         "agent",
-        "[%s%s%s-%s%s-%s]" % tuple(map(chr, (0x200B, 0x200C, 0x2060, 0x2064, 0xE0000, 0xE007F))),
+        "[{}{}{}-{}{}-{}]".format(*tuple(map(chr, (0x200B, 0x200C, 0x2060, 0x2064, 0xE0000, 0xE007F)))),
         "invisible characters can hide orders from the reader",
     ),
 ]
@@ -593,7 +654,7 @@ def security(root, flags):
     root = Path(root)
     if not root.is_dir():
         sys.exit(f"not a folder: {root}")
-    git = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True)
+    git = subprocess.run(["git", "-C", str(root), "ls-files"], capture_output=True, text=True, check=False)
     tracked = set(git.stdout.splitlines()) if git.returncode == 0 else set()
     found, files = [], 0
 

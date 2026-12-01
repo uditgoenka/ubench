@@ -2,7 +2,11 @@
 """Tracker. Numbered run folders, a Tasks.md table and a bugs.csv ledger.
 The script owns ids, status changes and counts, so a tracker cannot drift by hand."""
 
-import csv, re, subprocess, sys, tempfile
+import csv
+import re
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
 
 KINDS = {"plan": "ustack-plan", "hunt": "ustack-bug-hunter"}
@@ -133,11 +137,13 @@ def bug_add(path, pairs):
 def still_fails(path, row):
     """Runs the reproduction from the repo root. It exits non-zero while the bug is there."""
     here = Path(path).resolve().parent
-    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=here, capture_output=True, text=True)
+    top = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"], cwd=here, capture_output=True, text=True, check=False
+    )
     cwd = top.stdout.strip() if top.returncode == 0 and top.stdout.strip() else "."
     try:
         run = subprocess.run(
-            row["how_reproduced"], shell=True, cwd=cwd, capture_output=True, timeout=900
+            row["how_reproduced"], shell=True, cwd=cwd, capture_output=True, timeout=900, check=False
         )  # ustack-ignore: the user's own command
         return run.returncode != 0
     except subprocess.TimeoutExpired:

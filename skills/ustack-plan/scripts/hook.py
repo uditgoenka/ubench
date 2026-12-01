@@ -2,7 +2,11 @@
 """Hooks. 'stop' blocks the end of a turn while an active run has unmet gates.
 'pretool' blocks an edit to a locked check file. Both are silent when no run is active."""
 
-import json, os, re, sys, tempfile
+import json
+import os
+import re
+import sys
+import tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -71,7 +75,7 @@ def targets(event):
     out = [ti[k] for k in ("file_path", "notebook_path") if isinstance(ti.get(k), str)]
     for v in ti.values():
         if isinstance(v, str):
-            out += re.findall(r"^\*\*\* (?:Update|Delete|Add) File: (.+)$", v, re.M)
+            out += re.findall(r"^\*\*\* (?:Update|Delete|Add) File: (.+)$", v, re.MULTILINE)
     return out
 
 
@@ -118,7 +122,7 @@ def self_test():
 
         assert stop(event) is None, "must release after six blocks with no progress"
         assert gates.run(ledger) == 0 and stop(event) is None
-        card = dict(name="c", lock=["check.sh"], best=2, target=0, direction="min", losses=3)
+        card = {"name": "c", "lock": ["check.sh"], "best": 2, "target": 0, "direction": "min", "losses": 3}
         (root / ".ustack" / "climb" / "c" / "card.json").write_text(json.dumps(card))
         assert pretool({"cwd": str(root), "tool_input": {"file_path": "check.sh"}})
         assert pretool({"cwd": str(root), "tool_input": {"patch": "*** Update File: check.sh\n@@"}})
@@ -150,5 +154,5 @@ if __name__ == "__main__":
             if why:
                 print(why, file=sys.stderr)
                 sys.exit(2)
-    except Exception as e:  # a broken hook must never wedge a session
+    except Exception as e:  # noqa: BLE001  a broken hook must never wedge a session
         print(f"ustack hook skipped: {e}", file=sys.stderr)

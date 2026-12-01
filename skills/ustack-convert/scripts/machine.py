@@ -2,7 +2,9 @@
 """State table checker. Reads '## Machine: Name' sections from a markdown file,
 finds holes in each table, and can write a TLA+ starter model from one."""
 
-import re, sys, tempfile
+import re
+import sys
+import tempfile
 from pathlib import Path
 
 
@@ -12,7 +14,7 @@ def parse(text):
         s = line.strip()
         m = re.match(r"^#+\s*Machine:\s*(\w+)", s)
         if m:
-            cur = dict(name=m.group(1), start="", end=[], stored=None, moves=[])
+            cur = {"name": m.group(1), "start": "", "end": [], "stored": None, "moves": []}
             machines.append(cur)
             continue
         if cur is None:
@@ -71,7 +73,7 @@ def check(m):
     keys = [mv[:3] for mv in moves]
     out += [
         f"two rows for the same trigger: {' / '.join(k)}"
-        for k in sorted(set(k for k in keys if keys.count(k) > 1))
+        for k in sorted({k for k in keys if keys.count(k) > 1})
     ]
     if m["stored"] is None:
         out.append("no 'stored:' line. List every value really stored today, or 'stored: none yet'")

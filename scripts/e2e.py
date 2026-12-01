@@ -19,7 +19,9 @@ problems = []
 
 
 def run(cwd, *args, stdin=None):
-    r = subprocess.run([str(a) for a in args], cwd=cwd, capture_output=True, text=True, env=ENV, input=stdin)
+    r = subprocess.run(
+        [str(a) for a in args], cwd=cwd, capture_output=True, text=True, env=ENV, input=stdin, check=False
+    )
     return r.returncode, r.stdout + r.stderr
 
 
@@ -90,7 +92,7 @@ def build_flow():
         want(proven(d, "demo"), "build: status is not PROVEN at target")
         py(d, "tracker.py", "set", tasks, "T01", "done", "sh check.sh -> failed: 0")
         want("open: 0" in py(d, "tracker.py", "status", tasks)[1], "build: tracker status is not open: 0")
-        code, out = py(d, "hook.py", "stop", stdin='{"cwd": "%s"}' % d)
+        code, out = py(d, "hook.py", "stop", stdin=f'{{"cwd": "{d}"}}')
         want(code == 0 and not out.strip(), "build: stop hook still blocks after every gate is met")
 
 
@@ -136,7 +138,7 @@ def quiet_hook():
     with tempfile.TemporaryDirectory() as d:
         repo(d)
         for mode in ("stop", "pretool"):
-            code, out = py(d, "hook.py", mode, stdin='{"cwd": "%s"}' % d)
+            code, out = py(d, "hook.py", mode, stdin=f'{{"cwd": "{d}"}}')
             want(code == 0 and not out.strip(), f"hook: {mode} is not silent in a repo with no run")
 
 
@@ -380,7 +382,7 @@ def survivor_flow():
         want(proven(d, "demo"), "build: not PROVEN after the first slice")
 
         Path(d, "tests", "tb.sh").write_text("grep -q good b.txt\n")
-        code, out = py(d, "climb.py", "relock", "demo", "--why", "mutation survivor: b is never checked")
+        _code, out = py(d, "climb.py", "relock", "demo", "--why", "mutation survivor: b is never checked")
         want(
             "now 1" in out and not proven(d, "demo"),
             "build: a survivor's new test did not send the score back to red",
@@ -507,7 +509,7 @@ def keeper_wiring():
         want("references/score-keeper.md" in text, f"wiring: {name} SKILL.md does not link score-keeper.md")
         for phrase in ("climb.py list", "climb.py init", "climb.py status"):
             want(phrase in text, f"wiring: {name} SKILL.md never runs {phrase}")
-        parts = re.split(r"^## Phase (\d+)", text, flags=re.M)
+        parts = re.split(r"^## Phase (\d+)", text, flags=re.MULTILINE)
         body = {int(parts[i]): parts[i + 1] for i in range(1, len(parts) - 1, 2)}
         for n in phases:
             want("climb.py" in body.get(n, ""), f"wiring: {name} Phase {n} does not use the score keeper")
@@ -522,7 +524,9 @@ def keeper_wiring():
 
 
 def phase(skill, n):
-    parts = re.split(r"^## Phase (\d+)", (HERE / "skills" / skill / "SKILL.md").read_text(), flags=re.M)
+    parts = re.split(
+        r"^## Phase (\d+)", (HERE / "skills" / skill / "SKILL.md").read_text(), flags=re.MULTILINE
+    )
     return {int(parts[i]): parts[i + 1] for i in range(1, len(parts) - 1, 2)}.get(n, "")
 
 
@@ -690,14 +694,14 @@ def escape_hatches():
         repo(d)
         Path(d, ".ustack").mkdir()
         Path(d, ".ustack", "active").write_text("ustack-plan/01-demo/GATES.md\n")
-        code, out = py(d, "hook.py", "stop", stdin='{"cwd": "%s"}' % d)
+        _, out = py(d, "hook.py", "stop", stdin=f'{{"cwd": "{d}"}}')
         want("block" in out, "hook: a deleted ledger releases the stop hook")
 
     with tempfile.TemporaryDirectory() as d:
         repo(d)
         Path(d, "check.sh").write_text("sleep 3\necho failed: 2\n")
         run(d, "git", "commit", "-qam", "slow")
-        code, out = climb_init(d, "slow", "--timeout", "1", "--lock", "check.sh")
+        _code, out = climb_init(d, "slow", "--timeout", "1", "--lock", "check.sh")
         want(
             "timed out" in out and "Traceback" not in out,
             "climb: a check that hangs crashes the score keeper",
@@ -837,7 +841,7 @@ def install_flow():
         cfg, skill = home / ".claude" / "settings.json", home / ".claude" / "skills" / "ustack-build"
         cmd = [sys.executable, str(HERE / "scripts" / "install.py")]
         run = lambda mode: subprocess.run(
-            cmd + [mode], env={**os.environ, "HOME": d}, capture_output=True, text=True
+            cmd + [mode], env={**os.environ, "HOME": d}, capture_output=True, text=True, check=False
         )
 
         want(
@@ -867,7 +871,7 @@ def install_flow():
 
 
 def main():
-    code, out = run(HERE, sys.executable, HERE / "scripts" / "check.py")
+    _code, out = run(HERE, sys.executable, HERE / "scripts" / "check.py")
     want(out.strip().endswith("problems: 0"), "check.py is not at problems: 0")
     flows = (
         build_flow,

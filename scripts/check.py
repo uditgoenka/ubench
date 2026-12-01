@@ -2,7 +2,10 @@
 """Repo check. Prints one line per problem, then 'problems: N' as the last line.
 Exit code is non-zero only when the check itself cannot run."""
 
-import os, re, subprocess, sys
+import os
+import re
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,7 +42,7 @@ def bad(msg):
 
 
 def front(text):
-    m = re.match(r"---\n(.*?)\n---\n", text, re.S)
+    m = re.match(r"---\n(.*?)\n---\n", text, re.DOTALL)
     if not m:
         return {}
     out = {}
@@ -73,7 +76,9 @@ def check_skill(name):
         bad(f"{name}: SKILL.md over {MAX_LINES} lines")
     if len(text.encode()) > MAX_BYTES:
         bad(f"{name}: SKILL.md over {MAX_BYTES} bytes")
-    if not re.search(r"^## Phase 1\b", text, re.M) or not re.search(r"^## Phase 3\b", text, re.M):
+    if not re.search(r"^## Phase 1\b", text, re.MULTILINE) or not re.search(
+        r"^## Phase 3\b", text, re.MULTILINE
+    ):
         bad(f"{name}: SKILL.md has no Phase 1 .. Phase 3 headings")
     linked = set()
     for l in links(text):
@@ -114,7 +119,7 @@ def check_scripts():
             bad(f"shared/scripts/{s} missing")
             continue
         r = subprocess.run(
-            [sys.executable, str(p), "--self-test"], capture_output=True, text=True, timeout=120
+            [sys.executable, str(p), "--self-test"], capture_output=True, text=True, timeout=120, check=False
         )
         if r.returncode != 0 or "self-test ok" not in r.stdout:
             bad(f"shared/scripts/{s} self-test failed")
@@ -152,10 +157,14 @@ def check_terms():
     if not os.path.isfile(path):
         print("NOTE no private term list found, term scan skipped")
         return
-    terms = [t.strip().lower() for t in open(path) if t.strip()]
+    terms = [t.strip().lower() for t in Path(path).read_text().splitlines() if t.strip()]
     files = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard"], capture_output=True, text=True
+        ["git", "-C", str(ROOT), "ls-files", "-co", "--exclude-standard"],
+        capture_output=True,
+        text=True,
+        check=False,
     ).stdout.split("\n")
+
     for f in filter(None, files):
         p = ROOT / f
         try:
@@ -407,7 +416,7 @@ def check_lessons():
         if not homes:
             bad(f"{fname}: no skill ships this reference")
         for p, (label, rx) in ((p, m) for p in homes for m in marks):
-            if not re.search(rx, p.read_text(), re.I):
+            if not re.search(rx, p.read_text(), re.IGNORECASE):
                 bad(f"{p.parent.parent.name}: lesson not found in {fname}: {label}")
 
 
@@ -416,16 +425,18 @@ def check_cover():
         d = ROOT / "skills" / name
         own = (d / "SKILL.md").read_text() if (d / "SKILL.md").is_file() else ""
         text = "\n".join(p.read_text() for p in sorted(d.rglob("*.md")))
-        if not re.search(r"depth pass", own, re.I) or not re.search(r"top professional", text, re.I):
+        if not re.search(r"depth pass", own, re.IGNORECASE) or not re.search(
+            r"top professional", text, re.IGNORECASE
+        ):
             bad(
                 f"{name}: no depth pass (what a top professional "
                 f"would do, raw material, methods, outside proof)"
             )
         for rx in OWN[name]:
-            if not re.search(rx, own, re.I):
+            if not re.search(rx, own, re.IGNORECASE):
                 bad(f"{name}: SKILL.md itself does not name: {rx}")
         for label, rx in marks:
-            if not re.search(rx, text, re.I):
+            if not re.search(rx, text, re.IGNORECASE):
                 bad(f"{name}: method not found: {label}")
 
 

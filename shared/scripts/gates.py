@@ -2,7 +2,12 @@
 """Done-checker. Reads a GATES.md ledger. A gate is met only when its command
 exits 0, its output matches WANT, and the proof belongs to the current wording."""
 
-import hashlib, re, subprocess, sys, tempfile, time
+import hashlib
+import re
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
 GATE = re.compile(r"^- \[( |x)\] (G\d+): (.+)$")
@@ -15,7 +20,7 @@ def parse(path):
     for n, line in enumerate(Path(path).read_text().splitlines(), 1):
         m = GATE.match(line)
         if m:
-            cur = dict(id=m.group(2), title=m.group(3), line=n)
+            cur = {"id": m.group(2), "title": m.group(3), "line": n}
             gates.append(cur)
         elif line.startswith("DROP: "):
             parts = line[6:].split(None, 1)
@@ -111,7 +116,9 @@ def report(path):
 def workdir(path):
     """Gate commands run from the repo root, so a ledger inside a run folder still works."""
     here = Path(path).resolve().parent
-    r = subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=here, capture_output=True, text=True)
+    r = subprocess.run(
+        ["git", "rev-parse", "--show-toplevel"], cwd=here, capture_output=True, text=True, check=False
+    )
     return Path(r.stdout.strip()) if r.returncode == 0 and r.stdout.strip() else here
 
 
@@ -126,7 +133,7 @@ def run(path):
     for g in sorted((g for g in gates if "RUN" in g and g["id"] not in drops), key=lambda g: -g["line"]):
         try:
             r = subprocess.run(
-                g["RUN"], shell=True, cwd=cwd, capture_output=True, text=True, timeout=1800
+                g["RUN"], shell=True, cwd=cwd, capture_output=True, text=True, timeout=1800, check=False
             )  # ustack-ignore: a gate is a shell line the user wrote
             code, out = r.returncode, r.stdout + r.stderr
         except subprocess.TimeoutExpired:
@@ -162,7 +169,7 @@ def counted(script, path, label, *extra):
     if not path.is_file():
         return []
     cmd = [sys.executable, str(Path(__file__).resolve().parent / script), "check", str(path), *extra]
-    m = re.search(label + r": (\d+)", subprocess.run(cmd, capture_output=True, text=True).stdout)
+    m = re.search(label + r": (\d+)", subprocess.run(cmd, capture_output=True, text=True, check=False).stdout)
     text = f"{path.name}: {label} {m.group(1) if m else 'unknown (the checker crashed)'}"
     return [text] * (int(m.group(1)) if m else 1)
 
@@ -187,7 +194,7 @@ def plan(folder):
         found += [f"GATES.md: {e}" for e in errors + lint(gates)]
     if (d / "06-user-stories.md").is_file():
         rows = (d / "Tasks.md").read_text() if (d / "Tasks.md").is_file() else ""
-        stories = re.findall(r"^\s*(S\d+)\b", (d / "06-user-stories.md").read_text(), re.M)
+        stories = re.findall(r"^\s*(S\d+)\b", (d / "06-user-stories.md").read_text(), re.MULTILINE)
         found += [
             f"story {s} has no row in Tasks.md"
             for s in dict.fromkeys(stories)
@@ -216,7 +223,7 @@ def redesign(folder):
     found += counted("arch.py", d / "04-before-after.md", "boundary problems", "--plan")
 
     if (d / "02-core-issues.md").is_file():
-        rows = re.findall(r"^\|\s*(C\d+)\s*\|(.*)$", (d / "02-core-issues.md").read_text(), re.M)
+        rows = re.findall(r"^\|\s*(C\d+)\s*\|(.*)$", (d / "02-core-issues.md").read_text(), re.MULTILINE)
         found += [
             f"core issue {i} has no path:line evidence" for i, rest in rows if not EVIDENCE.search(rest)
         ]

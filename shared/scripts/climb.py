@@ -2,7 +2,17 @@
 """Score keeper. A goal becomes a command that prints a number. Each try runs it:
 a better number is committed, a worse one is undone. The script owns the number."""
 
-import argparse, hashlib, json, os, re, shutil, statistics, subprocess, sys, tempfile, time
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import sys
+import tempfile
+import time
 from pathlib import Path
 
 STUCK_AFTER = 3
@@ -13,7 +23,13 @@ SPARE = [f":(exclude){r}" for r in RECORDS]
 def sh(cmd, cwd, timeout=None):
     try:
         r = subprocess.run(
-            cmd, shell=isinstance(cmd, str), cwd=cwd, capture_output=True, text=True, timeout=timeout
+            cmd,
+            shell=isinstance(cmd, str),
+            cwd=cwd,
+            capture_output=True,
+            text=True,
+            timeout=timeout,
+            check=False,
         )
     except subprocess.TimeoutExpired:
         return 124, f"timed out after {timeout}s"
@@ -130,7 +146,7 @@ def hold_out(card, base):
     """The holdout is a second check the steps never see. It runs only at the bar."""
     if not card.get("holdout"):
         return True
-    code, out = sh(card["holdout"], base, card["timeout"])
+    code, _out = sh(card["holdout"], base, card["timeout"])
     card["holdout_ok"] = code == 0
     note(card["name"], event="holdout", ok=code == 0)
     print(
@@ -164,7 +180,14 @@ def cmd_init(a):
         sh(["git", "symbolic-ref", "--short", "-q", "HEAD"], base)[1].strip()
         or sh(["git", "rev-parse", "HEAD"], base)[1].strip()
     )
-    card = dict(name=a.name, goal=a.goal, check=a.check, score=a.score, ran=a.ran, direction=a.direction)
+    card = {
+        "name": a.name,
+        "goal": a.goal,
+        "check": a.check,
+        "score": a.score,
+        "ran": a.ran,
+        "direction": a.direction,
+    }
     card.update(target=a.target, guards=a.guard, lock=locks, timeout=a.timeout, runs=a.runs)
     card.update(holdout=a.holdout, holdout_ok=not a.holdout, max_steps=a.max_steps)
     card.update(start=start, steps=0, losses=0)
@@ -366,7 +389,7 @@ def self_test():
         me = [sys.executable, os.path.abspath(__file__)]
 
         def run(*args):
-            r = subprocess.run(list(args), cwd=d, capture_output=True, text=True, env=env)
+            r = subprocess.run(list(args), cwd=d, capture_output=True, text=True, env=env, check=False)
             return r.returncode, r.stdout + r.stderr
 
         Path(d, "check.sh").write_text("echo problems: $(cat n.txt)\n")

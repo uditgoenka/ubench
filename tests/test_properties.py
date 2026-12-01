@@ -1,15 +1,22 @@
 """Property tests for the shared scripts. Dev only: the skills ship without this folder.
 Run: uvx --with hypothesis --with pytest pytest tests -q"""
-import random
+
 import sys
 import tempfile
 from pathlib import Path
 
 import pytest
-from hypothesis import given, settings, strategies as st
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "shared" / "scripts"))
-import arch, climb, gates, machine, scan, tracker, ui  # noqa: E402
+import arch
+import climb
+import gates
+import machine
+import scan
+import tracker
+import ui
 
 settings.register_profile("ustack", max_examples=200, deadline=None)
 settings.load_profile("ustack")
@@ -35,6 +42,7 @@ def closure(nodes, edges):
 
 
 # tracker: tasks
+
 
 @given(st.lists(st.tuples(TEXT, TEXT), max_size=8))
 def test_every_added_task_is_read_back(pairs):
@@ -80,6 +88,7 @@ def test_setting_one_task_leaves_the_others(n, data):
 
 # tracker: bugs
 
+
 @given(st.lists(st.tuples(FILLED, FILLED, FILLED), min_size=1, max_size=5))
 def test_bug_rows_survive_the_file(rows):
     with tempfile.TemporaryDirectory() as d:
@@ -92,7 +101,10 @@ def test_bug_rows_survive_the_file(rows):
         assert [r["id"] for r in got] == [f"B{i:03d}" for i in range(1, len(rows) + 1)]
 
 
-@given(st.sampled_from(tracker.BUG_STATES), st.dictionaries(st.sampled_from(["how_reproduced", "fix_verified", "prevention"]), TEXT))
+@given(
+    st.sampled_from(tracker.BUG_STATES),
+    st.dictionaries(st.sampled_from(["how_reproduced", "fix_verified", "prevention"]), TEXT),
+)
 def test_a_bug_never_reaches_a_state_without_its_proof_fields(state, extra):
     with tempfile.TemporaryDirectory() as d:
         path = Path(d) / "bugs.csv"
@@ -114,18 +126,26 @@ def test_a_bug_never_reaches_a_state_without_its_proof_fields(state, extra):
 
 # machine
 
+
 @st.composite
 def machines(draw):
     states = draw(st.lists(NAME, min_size=1, max_size=5, unique=True))
-    moves = draw(st.lists(st.tuples(st.sampled_from(states), NAME, st.sampled_from(["", "ok"]), st.sampled_from(states)), max_size=8))
+    moves = draw(
+        st.lists(
+            st.tuples(st.sampled_from(states), NAME, st.sampled_from(["", "ok"]), st.sampled_from(states)),
+            max_size=8,
+        )
+    )
     end = draw(st.lists(st.sampled_from(states), max_size=2, unique=True))
-    return dict(name="M", start=states[0], end=end, stored=["none yet"], moves=moves)
+    return {"name": "M", "start": states[0], "end": end, "stored": ["none yet"], "moves": moves}
 
 
 def render(m):
     rows = "\n".join(f"| {f} | {e} | {g} | {t} |" for f, e, g, t in m["moves"])
-    return (f"## Machine: {m['name']}\nstart: {m['start']}\nend: {', '.join(m['end'])}\nstored: none yet\n\n"
-            f"| from | event | guard | to |\n|---|---|---|---|\n{rows}\n")
+    return (
+        f"## Machine: {m['name']}\nstart: {m['start']}\nend: {', '.join(m['end'])}\nstored: none yet\n\n"
+        f"| from | event | guard | to |\n|---|---|---|---|\n{rows}\n"
+    )
 
 
 @given(machines())
@@ -158,8 +178,14 @@ def sound(m):
         has_exit = any(f == n for f, _ in edges)
         return has_exit != (n in end) and (n in end or not end or bool(far[n] & end))
 
-    return (bool(m["moves"]) and bool(m["end"]) and end <= nodes and nodes <= {m["start"]} | far[m["start"]]
-            and len(set(keys)) == len(keys) and all(fine(n) for n in nodes))
+    return (
+        bool(m["moves"])
+        and bool(m["end"])
+        and end <= nodes
+        and nodes <= {m["start"]} | far[m["start"]]
+        and len(set(keys)) == len(keys)
+        and all(fine(n) for n in nodes)
+    )
 
 
 @st.composite
@@ -179,7 +205,7 @@ def near_sound(draw):
             moves.pop(draw(st.integers(0, len(moves) - 1)))
         elif edit == "copy":
             moves.append(draw(st.sampled_from(moves)))
-    return dict(name="M", start=states[0], end=[states[-1]], stored=["none yet"], moves=moves)
+    return {"name": "M", "start": states[0], "end": [states[-1]], "stored": ["none yet"], "moves": moves}
 
 
 @given(st.one_of(machines(), near_sound()))
@@ -197,10 +223,13 @@ def test_the_starter_model_has_one_action_per_row(m):
 
 # gates
 
+
 @st.composite
 def ledgers(draw):
     n = draw(st.integers(1, 4))
-    return [dict(id=f"G{i}", title=draw(WORD), RUN=draw(WORD), WANT=draw(WORD)) for i in range(1, n + 1)]
+    return [
+        {"id": f"G{i}", "title": draw(WORD), "RUN": draw(WORD), "WANT": draw(WORD)} for i in range(1, n + 1)
+    ]
 
 
 def ledger_text(gs):
@@ -242,7 +271,9 @@ def test_an_edited_gate_loses_its_proof(gs, extra):
         first = gates.parse(path)[0][0]
         gates.write_proof(path, first, gates.digest(first) + " out now")
         assert gates.met(gates.parse(path)[0][0])
-        edited = path.read_text().replace(f"  WANT: {first['WANT']}\n", f"  WANT: {first['WANT']}{extra}\n", 1)
+        edited = path.read_text().replace(
+            f"  WANT: {first['WANT']}\n", f"  WANT: {first['WANT']}{extra}\n", 1
+        )
         path.write_text(edited)
         assert not gates.met(gates.parse(path)[0][0])
 
@@ -252,21 +283,29 @@ PART = st.text(alphabet="ab", min_size=1, max_size=3)
 
 @given(PART, PART, PART, PART)
 def test_text_that_moves_between_fields_changes_the_stamp(a, b, c, want):
-    left = dict(title=f"{a}|{b}", RUN=c, WANT=want)
-    right = dict(title=a, RUN=f"{b}|{c}", WANT=want)
+    left = {"title": f"{a}|{b}", "RUN": c, "WANT": want}
+    right = {"title": a, "RUN": f"{b}|{c}", "WANT": want}
     assert gates.digest(left) != gates.digest(right)
 
 
 # arch
 
+
 @st.composite
 def layer_tables(draw):
-    names = draw(st.lists(NAME.filter(lambda n: n not in ("layer", "nothing")), min_size=1, max_size=5, unique=True))
-    return [dict(name=n, path=f"src/{n}", uses=set(draw(st.lists(st.sampled_from(names), max_size=3)))) for n in names]
+    names = draw(
+        st.lists(NAME.filter(lambda n: n not in ("layer", "nothing")), min_size=1, max_size=5, unique=True)
+    )
+    return [
+        {"name": n, "path": f"src/{n}", "uses": set(draw(st.lists(st.sampled_from(names), max_size=3)))}
+        for n in names
+    ]
 
 
 def layer_text(layers):
-    rows = "\n".join(f"| {l['name']} | {l['path']} | {', '.join(sorted(l['uses'])) or 'nothing'} |" for l in layers)
+    rows = "\n".join(
+        f"| {l['name']} | {l['path']} | {', '.join(sorted(l['uses'])) or 'nothing'} |" for l in layers
+    )
     return f"## Layers\n\n| layer | path | may use |\n|---|---|---|\n{rows}\n\n## Next\n\n| x | y | z |\n"
 
 
@@ -279,7 +318,9 @@ def test_a_layer_table_reads_back_the_same(layers):
 def test_cycles_agree_with_a_second_search(layers):
     edges = [(l["name"], u) for l in layers for u in l["uses"]]
     far = closure({l["name"] for l in layers}, edges)
-    want = sorted(f"layer '{l['name']}' is in a dependency cycle" for l in layers if l["name"] in far[l["name"]])
+    want = sorted(
+        f"layer '{l['name']}' is in a dependency cycle" for l in layers if l["name"] in far[l["name"]]
+    )
     assert arch.table_only(layers)[0] == want
 
 
@@ -296,8 +337,12 @@ def test_a_copied_block_with_new_names_still_matches(lines, fresh):
     assert scan.alpha(lines) == scan.alpha(renamed)
 
 
-CODE_LINE = st.one_of(st.just(""), STEP, st.text(alphabet="abc (){}=;#/?:", max_size=30),
-                      st.integers(0, 6).flatmap(lambda n: STEP.map(lambda s: "    " * n + s)))
+CODE_LINE = st.one_of(
+    st.just(""),
+    STEP,
+    st.text(alphabet="abc (){}=;#/?:", max_size=30),
+    st.integers(0, 6).flatmap(lambda n: STEP.map(lambda s: "    " * n + s)),
+)
 
 
 @given(st.lists(CODE_LINE, max_size=40), st.integers(0, 3))
@@ -312,7 +357,9 @@ def test_shape_findings_point_at_real_lines_and_ignore_trailing_blanks(lines, pa
         assert scan.shape(path) == found
 
 
-WALLS = st.lists(st.one_of(STEP, STEP, STEP, STEP, STEP, STEP, STEP, STEP, STEP, st.just("")), min_size=20, max_size=70)
+WALLS = st.lists(
+    st.one_of(STEP, STEP, STEP, STEP, STEP, STEP, STEP, STEP, STEP, st.just("")), min_size=20, max_size=70
+)
 
 
 @given(WALLS)
@@ -321,13 +368,25 @@ def test_a_wall_finding_points_at_the_first_line_of_a_real_wall(lines):
         path = Path(d) / "a.py"
         path.write_text("\n".join(lines))
         starts = [n for kind, n, _ in scan.shape(path) if kind == "cramped_layout"]
-    want = [i + 1 for i in range(len(lines) - scan.WALL + 1)
-            if all(lines[i:i + scan.WALL]) and (i == 0 or not lines[i - 1])]
+    want = [
+        i + 1
+        for i in range(len(lines) - scan.WALL + 1)
+        if all(lines[i : i + scan.WALL]) and (i == 0 or not lines[i - 1])
+    ]
     assert starts == want
 
 
-RISKY = st.sampled_from(["eval(user_input)", "subprocess.run(cmd, shell=True)", "x = 1", "os.system(cmd)",
-                         "requests.get(url, verify=False)", "print('ok')", "pickle.loads(data)"])
+RISKY = st.sampled_from(
+    [
+        "eval(user_input)",
+        "subprocess.run(cmd, shell=True)",
+        "x = 1",
+        "os.system(cmd)",
+        "requests.get(url, verify=False)",
+        "print('ok')",
+        "pickle.loads(data)",
+    ]
+)
 
 
 @given(st.lists(RISKY, max_size=12), st.integers(1, 4))
@@ -348,7 +407,7 @@ NUM = st.floats(allow_nan=False, allow_infinity=False, width=32)
 
 @given(st.sampled_from(["min", "max"]), NUM, NUM, NUM)
 def test_better_is_a_strict_order_and_the_bar_holds_for_anything_better(direction, a, b, target):
-    card = dict(direction=direction, target=target)
+    card = {"direction": direction, "target": target}
     assert not climb.better(card, a, a)
     assert not (climb.better(card, a, b) and climb.better(card, b, a))
     if climb.done(card, b) and climb.better(card, a, b):
@@ -397,7 +456,11 @@ def findings(mode, lines):
 def test_an_ignore_above_each_finding_hides_all_and_counts_each(mode, lines):
     plain, none = findings(mode, lines)
     hit = {f[3] for f in plain}
-    marked = [l for n, row in enumerate(lines, 1) for l in (["// ustack-ignore: checked"] if n in hit else []) + [row]]
+    marked = [
+        l
+        for n, row in enumerate(lines, 1)
+        for l in (["// ustack-ignore: checked"] if n in hit else []) + [row]
+    ]
     kept, ignored = findings(mode, marked)
     assert none == 0 and kept == [] and ignored == len(plain)
 
@@ -417,7 +480,9 @@ def test_any_text_scans_without_error_and_points_inside_the_file(mode, ext, text
 
 @given(st.sampled_from(["seamless", "effortless", "unleash", "supercharge"]), NAME)
 def test_a_stock_word_in_code_is_not_copy(word, name):
-    assert findings("slop", [f"const {word}{name} = {word}(a, b)", f"import {{ {word} }} from './{name}'"]) == ([], 0)
+    assert findings(
+        "slop", [f"const {word}{name} = {word}(a, b)", f"import {{ {word} }} from './{name}'"]
+    ) == ([], 0)
 
 
 @given(st.integers(min_value=1, max_value=30), TEXT)

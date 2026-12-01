@@ -1,12 +1,25 @@
 #!/usr/bin/env python3
 """Runs the property tests and prints two numbers a score keeper can read."""
+
 import re
 import subprocess
 import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-CMD = ["uvx", "--with", "hypothesis", "--with", "pytest", "pytest", str(HERE), "-q", "--no-header", "-p", "no:cacheprovider"]
+CMD = [
+    "uvx",
+    "--with",
+    "hypothesis",
+    "--with",
+    "pytest",
+    "pytest",
+    str(HERE),
+    "-q",
+    "--no-header",
+    "-p",
+    "no:cacheprovider",
+]
 
 
 def count(word, text):
@@ -15,7 +28,7 @@ def count(word, text):
 
 
 def main():
-    run = subprocess.run(CMD, capture_output=True, text=True, cwd=HERE.parent)
+    run = subprocess.run(CMD, capture_output=True, text=True, cwd=HERE.parent, check=False)
     text = run.stdout + run.stderr
     failed, passed = count("failed", text) + count("error", text), count("passed", text)
     for line in text.splitlines():
