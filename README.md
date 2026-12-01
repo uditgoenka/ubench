@@ -234,4 +234,4 @@ Edit shared files in `shared/` only, then run `python3 scripts/sync.py`.
 
 ## License
 
-[Apache License 2.0](LICENSE)
+[Apache License 2.0](LICENSE). Copyright notice: [NOTICE](NOTICE).
