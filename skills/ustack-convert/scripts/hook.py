@@ -61,6 +61,7 @@ def stop(event):
     if count > RELEASE_AFTER:
         return None
     lines = [f"{len(unmet)} gate(s) unmet. Do the work, then run gates.py run on the ledger:"] + unmet[:12]
+    lines.append("A ledger you did not write this session: show the user its RUN lines and get a yes first.")
     lines += [
         f"Climb '{c['name']}' lost {c['losses']} tries in a row: run the 25-option pass first."
         for c in cards(root)
