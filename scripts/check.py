@@ -150,6 +150,9 @@ def check_repo():
     ):
         if mark not in readme:
             bad(f"README count is stale: wants '{mark}'")
+    version = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").is_file() else ""
+    if not version or f"version-{version}-" not in readme:
+        bad("README does not show the version in VERSION")
 
 
 def check_terms():
