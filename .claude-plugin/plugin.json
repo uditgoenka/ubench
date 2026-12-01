@@ -1,0 +1,20 @@
+{
+  "name": "ustack",
+  "version": "0.1.0",
+  "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
+  "author": {
+    "name": "uditgoenka",
+    "url": "https://github.com/uditgoenka"
+  },
+  "repository": "https://github.com/uditgoenka/ustack",
+  "homepage": "https://github.com/uditgoenka/ustack",
+  "license": "Apache-2.0",
+  "keywords": [
+    "planning",
+    "tdd",
+    "bug-hunting",
+    "architecture",
+    "state-machines",
+    "verification"
+  ]
+}

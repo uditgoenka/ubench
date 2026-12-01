@@ -1,0 +1,20 @@
+{
+  "name": "ustack",
+  "interface": {
+    "displayName": "ustack"
+  },
+  "plugins": [
+    {
+      "name": "ustack",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,47 +1,168 @@
 <div align="center">
 
-# ustack
+<img src="assets/ustack-banner.svg" alt="ustack: plan it, build it, hunt the bugs, with proof at every step" width="830">
+
+# ustack: agent skills that plan, build and hunt bugs with proof
 
 **Plan it. Build it. Hunt the bugs. With proof at every step.**
 
 Four skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.0-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-MIT-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.0-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+
+[Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
 <sub>Sponsored</sub><br>
 <a href="https://60db.ai/token-factory"><img src="assets/60db-token-factory-banner.svg" alt="60dB Token Factory: unlimited tokens, one flat price, no token metering" width="830"></a>
-
-*A script owns every number. The agent never grades its own work.*
-
-[Install](#install) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [Layout](#layout)
 
 </div>
 
 ---
 
-```
- idea ──▶ /ustack-plan ──▶ ustack-plan/01-name/ ──▶ /ustack-build ──▶ proven code
-            discover          brief, decisions,        orient, slices,
-            grill + design    architecture, state      prove, clean,
-            verify            machines, stories,       review, finish
-                              gates, Tasks.md
+**ustack** is a set of agent skills for spec-driven planning, test-driven development, bug hunting and architecture conversion. *A script owns every number. The agent never grades its own work.*
 
- repo ──▶ /ustack-bug-hunter ──▶ ustack-bug-hunter/01-name/ ──▶ fixed, with proof
-            map, hunt, reproduce,    Tasks.md, bugs.csv,
-            deep checks, fix, loop   handoff.md
+- 🧭 **Plan** an idea into a checked plan folder: architecture, state machines, user stories and gates.
+- 🔨 **Build** test-first in vertical slices until a locked score reaches its target.
+- 🐛 **Hunt** state bugs and race bugs, reproduce each one, then fix the cause with proof.
+- 🏗️ **Convert** a tangled codebase to a sound architecture, with your approval at every phase.
+- 🔒 **Prove** every claim: a script runs the check, keeps a win and undoes a loss.
+- 🪶 **Stay lean**: each skill file is under 100 lines. The scripts need only Python 3 and git.
 
- repo ──▶ /ustack-convert ──▶ ustack-plan/01-name/architecture-redesign/ ──▶ /ustack-plan ──▶ /ustack-build
-            evaluate, ask,        inventory, core issues, patterns,
-            plan, ask, build      before and after, kill list, roadmap
-```
+<img src="assets/ustack-flow.svg" alt="How the four ustack skills connect: plan then build, bug hunter, and convert then plan then build" width="830">
 
 ## Install
+
+Pick **one** way. Version `0.1.0`.
+
+### Claude Code plugin
+
+```
+/plugin marketplace add uditgoenka/ustack
+/plugin install ustack@ustack
+```
+
+You get the four skills and both hooks. Plugin skills carry the plugin name: type `/ustack:ustack-plan` where this page says `/ustack-plan`.
+
+### Codex plugin
+
+```sh
+codex plugin marketplace add uditgoenka/ustack
+codex plugin add ustack@ustack
+```
+
+You get the four skills. The hooks are tested in Codex only through the script below.
+
+### npx
+
+```sh
+npx skills add uditgoenka/ustack
+```
+
+This copies the four skill folders into the agent you pick. It adds no hooks.
+
+### Other agents
+
+The skills are plain `SKILL.md` folders with Python scripts beside them. The folders load in these agents; only Claude Code and Codex are tested from start to finish.
+
+```sh
+npx skills add uditgoenka/ustack -a opencode
+npx skills add uditgoenka/ustack -a pi
+muse skills install skills/ustack-plan --scope user    # from a clone, once per skill
+```
+
+### Script
 
 ```sh
 git clone https://github.com/uditgoenka/ustack && cd ustack && ./install.sh
 ```
 
 This copies the skills to `~/.claude/skills` and `~/.codex/skills` and adds two hooks. Your settings files are backed up first. Remove everything with `./install.sh uninstall`.
+
+Do not use a plugin and the script together: the hooks would run twice.
+
+| way | skills | hooks | update | remove |
+|---|---|---|---|---|
+| Claude Code plugin | yes | yes | `claude plugin update ustack@ustack` | `claude plugin uninstall ustack@ustack` |
+| Codex plugin | yes | not tested | `codex plugin marketplace upgrade` | `codex plugin remove ustack@ustack` |
+| npx | yes | no | `npx skills update` | `npx skills remove` |
+| Script | yes | yes | `git pull && ./install.sh` | `./install.sh uninstall` |
+
+Without the hooks, the skills still work. The hooks only stop a turn from ending while gates are open, and block edits to a locked check.
+
+## Examples
+
+Each example shows the prompt, then what the skill leaves on disk or what its script prints.
+
+Plan a feature before any code is written:
+
+```
+/ustack-plan add team invites with roles and an expiry date
+```
+
+The skill makes a numbered folder and fills it:
+
+```
+ustack-plan/01-team-invites/
+  04-architecture.md       layer table, checked by arch.py
+  05-state-machines.md     one table per stateful thing, checked by machine.py
+  GATES.md                 what "done" means, one runnable line per gate
+  Tasks.md                 every slice, with status and proof
+```
+
+A state table with a hole does not pass:
+
+```
+$ python3 machine.py check 05-state-machines.md
+Invite: 1 moves, 2 problem(s)
+  PROBLEM end state 'expired' is not in the table
+  PROBLEM stored value 'expired' has no row in the table
+machine problems: 2
+```
+
+Build that plan until the score says done:
+
+```
+/ustack-build ustack-plan/01-team-invites
+```
+
+The score keeper locks the check, undoes a loss and keeps a win:
+
+```
+Climb invites started on branch climb/invites. Baseline 2, bar 0 (min).
+UNDONE step 1: 5 is not better than 2. worse idea
+KEPT step 2: 0. send the invite email
+DONE: best 0 reached the bar 0.
+```
+
+Hunt bugs in an existing repo:
+
+```
+/ustack-bug-hunter the checkout and refund flow
+```
+
+Every bug gets a row in `ustack-bug-hunter/01-checkout/bugs.csv`. A bug cannot be marked fixed without proof:
+
+```
+$ python3 tracker.py bugset bugs.csv B001 status=fixed
+'fixed' needs: how_reproduced, fix_verified, prevention
+```
+
+Convert a whole codebase to a sound structure:
+
+```
+/ustack-convert this repo: untangle the modules and cut dead code
+```
+
+The skill measures the code as it is, names the core issues, and writes a before and after. It asks for your approval before each phase, then hands to `/ustack-plan` and `/ustack-build`.
+
+Check a screen for a generated look:
+
+```
+$ python3 ui.py slop .
+files: 1, ignored with a reason: 0
+ui problems: 0
+ui score: 100/100
+```
 
 ## The four skills
 
@@ -99,6 +220,18 @@ scripts/e2e.py                runs the documented command flows in a scratch rep
 
 Edit shared files in `shared/` only, then run `python3 scripts/sync.py`.
 
+## FAQ
+
+**Which agents does ustack work with?** Claude Code and Codex are tested from start to finish. Other agents that read `SKILL.md` folders can load the skills.
+
+**What does ustack need?** Python 3 and git. The scripts use the standard library only.
+
+**How does it know the work is done?** A script runs a locked check and prints the score. Done means the script prints `PROVEN`. The agent cannot edit the check to pass.
+
+**Does it change my settings?** Only the script and the Claude Code plugin add hooks. The script backs up your settings files first.
+
+**Can I use one skill alone?** Yes. Each skill carries its own copy of the scripts.
+
 ## License
 
-MIT
+[Apache License 2.0](LICENSE)

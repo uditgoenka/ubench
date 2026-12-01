@@ -2,6 +2,7 @@
 """Repo check. Prints one line per problem, then 'problems: N' as the last line.
 Exit code is non-zero only when the check itself cannot run."""
 
+import json
 import os
 import re
 import subprocess
@@ -153,6 +154,61 @@ def check_repo():
     version = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").is_file() else ""
     if not version or f"version-{version}-" not in readme:
         bad("README does not show the version in VERSION")
+
+
+RELEASE_FILES = [
+    ".claude-plugin/plugin.json",
+    ".claude-plugin/marketplace.json",
+    ".codex-plugin/plugin.json",
+    ".agents/plugins/marketplace.json",
+    "hooks/hooks.json",
+    "assets/ustack-banner.svg",
+    "assets/ustack-flow.svg",
+]
+README_MARKS = [
+    "assets/ustack-banner.svg",
+    "assets/ustack-flow.svg",
+    "## Examples",
+    "npx skills add uditgoenka/ustack",
+    "/plugin marketplace add uditgoenka/ustack",
+    "/plugin install ustack@ustack",
+    "codex plugin marketplace add uditgoenka/ustack",
+    "license-Apache--2.0-",
+]
+
+
+def read_json(path):
+    try:
+        data = json.loads((ROOT / path).read_text())
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def manifest_versions():
+    claude, market, codex = (read_json(p) for p in RELEASE_FILES[:3])
+    listed = market.get("plugins") or [{}]
+    return [claude.get("version"), listed[0].get("version"), codex.get("version")]
+
+
+def check_release():
+    for f in RELEASE_FILES:
+        if not (ROOT / f).is_file():
+            bad(f"{f} missing")
+    version = (ROOT / "VERSION").read_text().strip() if (ROOT / "VERSION").is_file() else ""
+    if any(v != version for v in manifest_versions()):
+        bad("a plugin manifest version differs from VERSION")
+    hooks = (ROOT / "hooks/hooks.json").read_text() if (ROOT / "hooks/hooks.json").is_file() else ""
+    for mode in ("stop", "pretool"):
+        if f'ustack-build/scripts/hook.py\\" {mode}' not in hooks:
+            bad(f"hooks/hooks.json does not run hook.py {mode}")
+    readme = (ROOT / "README.md").read_text() if (ROOT / "README.md").is_file() else ""
+    for mark in README_MARKS:
+        if mark not in readme:
+            bad(f"README lacks '{mark}'")
+    licence = (ROOT / "LICENSE").read_text() if (ROOT / "LICENSE").is_file() else ""
+    if "Apache License" not in licence[:200] or "license-MIT" in readme:
+        bad("LICENSE and README must both say Apache 2.0")
 
 
 def check_terms():
@@ -447,6 +503,7 @@ for s in SKILLS:
     check_skill(s)
 check_scripts()
 check_repo()
+check_release()
 check_terms()
 check_cover()
 check_lessons()
