@@ -1,0 +1,3 @@
+interface:
+  display_name: "ustack-bug-hunter"
+  short_description: "Hunt deep bugs: implicit state machines, races, handoffs; reproduce, model-check, mutate, track, then fix with proof"

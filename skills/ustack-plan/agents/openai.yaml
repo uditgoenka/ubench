@@ -1,0 +1,3 @@
+interface:
+  display_name: "ustack-plan"
+  short_description: "Plan a product, feature or change: brief, grilled decisions, architecture, explicit state machines, stories, gates"

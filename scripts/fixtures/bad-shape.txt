@@ -1,0 +1,31 @@
+def f(a, kind):
+    # x = old(a)
+    # y = older(a)
+    if a:
+        for i in a:
+            if i:
+                while i:
+                    if i > 2:
+                        i -= 1
+    if kind == "a":
+        return 1
+    elif kind == "b":
+        return 2
+    elif kind == "c":
+        return 3
+    elif kind == "d":
+        return 4
+    total = load(a)
+    total = trim(total)
+    total = sort(total)
+    total = pack(total)
+    save(total)
+    print("gap")
+    print("gap")
+    print("gap")
+    print("gap")
+    other = load(a)
+    other = trim(other)
+    other = sort(other)
+    other = pack(other)
+    save(other)

@@ -1,0 +1,4 @@
+line-length = 110
+
+[format]
+skip-magic-trailing-comma = true

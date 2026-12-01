@@ -2,5 +2,5 @@ __pycache__/
 *.pyc
 .DS_Store
 .ustack/
-ustack-plan/
-ustack-bug-hunter/
+/ustack-plan/
+/ustack-bug-hunter/
