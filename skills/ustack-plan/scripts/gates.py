@@ -133,8 +133,16 @@ def run(path):
     for g in sorted((g for g in gates if "RUN" in g and g["id"] not in drops), key=lambda g: -g["line"]):
         try:
             r = subprocess.run(
-                g["RUN"], shell=True, cwd=cwd, capture_output=True, text=True, timeout=1800, check=False
+                g["RUN"],
+                # nosemgrep: python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+                shell=True,
+                cwd=cwd,
+                capture_output=True,
+                text=True,
+                timeout=1800,
+                check=False,
             )  # ustack-ignore: a gate is a shell line the user wrote
+
             code, out = r.returncode, r.stdout + r.stderr
         except subprocess.TimeoutExpired:
             code, out = 124, "timed out after 1800s"

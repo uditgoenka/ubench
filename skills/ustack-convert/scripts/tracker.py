@@ -143,7 +143,13 @@ def still_fails(path, row):
     cwd = top.stdout.strip() if top.returncode == 0 and top.stdout.strip() else "."
     try:
         run = subprocess.run(
-            row["how_reproduced"], shell=True, cwd=cwd, capture_output=True, timeout=900, check=False
+            row["how_reproduced"],
+            # nosemgrep: python.lang.security.audit.subprocess-shell-true.subprocess-shell-true
+            shell=True,
+            cwd=cwd,
+            capture_output=True,
+            timeout=900,
+            check=False,
         )  # ustack-ignore: the user's own command
         return run.returncode != 0
     except subprocess.TimeoutExpired:

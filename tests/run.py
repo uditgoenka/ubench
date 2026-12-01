@@ -9,10 +9,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 CMD = [
     "uvx",
-    "--with",
-    "hypothesis",
-    "--with",
-    "pytest",
+    "--with-requirements",
+    str(HERE / "requirements.txt"),
     "pytest",
     str(HERE),
     "-q",
