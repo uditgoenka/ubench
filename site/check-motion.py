@@ -68,6 +68,11 @@ def main():
     cases += 1
     if not re.search(r"@supports[^{]*animation-timeline", home) or "no-preference" not in home:
         problems.append("home: list groups pop in with no entrance")
+    for css in sorted(APP.rglob("*.css")):
+        for n, line in enumerate(css.read_text().splitlines(), 1):
+            if "cubic-bezier(" in line and "--ease-out:" not in line:
+                cases += 1
+                problems.append(f"token: hand-typed curve, use var(--ease-out): {css.relative_to(APP)}:{n}")
     for p in problems:
         print(p)
     print(f"cases: {cases}")
