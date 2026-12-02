@@ -5,7 +5,8 @@ import { SITE, OG_IMAGES } from "../content"
 import { JsonLd } from "../json-ld"
 
 const title = "ubench guide: one feature through all four skills"
-const description = "A step-by-step walk from an idea to shipped, proven code with ubench: plan, build, hunt bugs and convert."
+const description =
+  "A step-by-step walk from an idea to shipped, proven code with ubench: plan, build, hunt bugs and convert."
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -52,13 +53,20 @@ export default function Guide() {
           name: title,
           description,
           url: SITE + "/guide",
-          step: steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.name, text: s.text })),
+          step: steps.map((s, i) => ({
+            "@type": "HowToStep",
+            position: i + 1,
+            name: s.name,
+            text: s.text,
+          })),
         }}
       />
       <section className="wrap page-head">
         <p className="eyebrow">Guide</p>
         <h1>From idea to proven code in five steps</h1>
-        <p className="lede">Each step ends on a number a script printed, not on the agent saying it is done.</p>
+        <p className="lede">
+          Each step ends on a number a script printed, not on the agent saying it is done.
+        </p>
       </section>
       <ol className="wrap steps">
         {steps.map((s, i) => (
@@ -75,8 +83,12 @@ export default function Guide() {
       <section className="wrap block">
         <h2>Tips</h2>
         <ul className="ticks">
-          <li>Read the plan folder before you build. It is the contract the build is checked against.</li>
-          <li>When the score keeper prints STUCK, the skill stops coding and thinks first. Let it.</li>
+          <li>
+            Read the plan folder before you build. It is the contract the build is checked against.
+          </li>
+          <li>
+            When the score keeper prints STUCK, the skill stops coding and thinks first. Let it.
+          </li>
           <li>A false alarm in a scan gets a reason, not a deleted check.</li>
         </ul>
         <div className="actions">

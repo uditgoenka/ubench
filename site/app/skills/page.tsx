@@ -5,7 +5,8 @@ import { SITE, skills, OG_IMAGES } from "../content"
 import { JsonLd } from "../json-ld"
 
 const title = "The four ubench skills"
-const description = "What ubench-plan, ubench-build, ubench-bug-hunter and ubench-convert do, phase by phase, and what each one leaves on disk."
+const description =
+  "What ubench-plan, ubench-build, ubench-bug-hunter and ubench-convert do, phase by phase, and what each one leaves on disk."
 
 export const metadata: Metadata = {
   title,
@@ -22,13 +23,20 @@ export default function Skills() {
           "@context": "https://schema.org",
           "@type": "ItemList",
           name: title,
-          itemListElement: skills.map((s, i) => ({ "@type": "ListItem", position: i + 1, name: s.name, url: SITE + "/skills#" + s.name })),
+          itemListElement: skills.map((s, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: s.name,
+            url: SITE + "/skills#" + s.name,
+          })),
         }}
       />
       <section className="wrap page-head">
         <p className="eyebrow">Skills</p>
         <h1>Four skills, one rule: a script decides when it is done</h1>
-        <p className="lede">Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build.</p>
+        <p className="lede">
+          Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build.
+        </p>
       </section>
       {skills.map((s) => (
         <section key={s.name} id={s.name} className="wrap block skill">

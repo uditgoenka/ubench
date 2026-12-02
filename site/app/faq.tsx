@@ -1,4 +1,10 @@
-import { Accordion, AccordionHeader, AccordionItem, AccordionPanel, AccordionTrigger } from "@ui-sdk/react/accordion"
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@ui-sdk/react/accordion"
 import { faq } from "./content"
 
 export function Faq() {
@@ -9,7 +15,9 @@ export function Faq() {
           <AccordionHeader>
             <AccordionTrigger className="faq-q">
               {q}
-              <span aria-hidden="true" className="chev">+</span>
+              <span aria-hidden="true" className="chev">
+                +
+              </span>
             </AccordionTrigger>
           </AccordionHeader>
           <AccordionPanel className="faq-a">

@@ -11,7 +11,12 @@ function subscribe(onChange: () => void) {
 }
 
 export function ThemeSwitch() {
-  const dark = useSyncExternalStore(subscribe, () => root().dataset.theme === "dark", () => false)
+  const dark = useSyncExternalStore(
+    subscribe,
+    () => root().dataset.theme === "dark",
+    () => false,
+  )
+
   function toggle() {
     if (dark) delete root().dataset.theme
     else root().dataset.theme = "dark"
@@ -21,8 +26,15 @@ export function ThemeSwitch() {
       // storage blocked: the switch still works for this visit
     }
   }
+
   return (
-    <button type="button" className="theme-switch" data-theme-switch aria-pressed={dark} onClick={toggle}>
+    <button
+      type="button"
+      className="theme-switch"
+      data-theme-switch
+      aria-pressed={dark}
+      onClick={toggle}
+    >
       <span className="knob" aria-hidden="true" />
       Dark mode
     </button>

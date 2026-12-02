@@ -1,0 +1,12 @@
+{
+  "semi": false,
+  "ignorePatterns": [
+    ".next",
+    ".open-next",
+    ".wrangler",
+    "node_modules",
+    "public",
+    "package-lock.json",
+    "next-env.d.ts"
+  ]
+}

@@ -9,7 +9,11 @@ import { JsonLd } from "./json-ld"
 export const metadata: Metadata = {
   title: { absolute: "ubench: agent skills that plan, build and hunt bugs with proof" },
   alternates: { canonical: "/" },
-  openGraph: { title: "ubench: agent skills that plan, build and hunt bugs with proof", url: "/", images: OG_IMAGES },
+  openGraph: {
+    title: "ubench: agent skills that plan, build and hunt bugs with proof",
+    url: "/",
+    images: OG_IMAGES,
+  },
 }
 
 const climb = `Climb invites started on branch climb/invites. Baseline 2, bar 0 (min).
@@ -38,12 +42,17 @@ export default function Home() {
             license: "https://www.apache.org/licenses/LICENSE-2.0",
             offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
             codeRepository: REPO,
-            description: "Four agent skills for Claude Code and Codex that plan, build and hunt bugs, with a script that checks every claim.",
+            description:
+              "Four agent skills for Claude Code and Codex that plan, build and hunt bugs, with a script that checks every claim.",
           },
           {
             "@context": "https://schema.org",
             "@type": "FAQPage",
-            mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+            mainEntity: faq.map(([q, a]) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
           },
         ]}
       />
@@ -59,8 +68,8 @@ export default function Home() {
             <em>With proof at every step.</em>
           </h1>
           <p className="lede">
-            Four skills that run a whole job from start to finish. A script owns every number, so the agent never grades
-            its own work.
+            Four skills that run a whole job from start to finish. A script owns every number, so
+            the agent never grades its own work.
           </p>
           <div className="hero-install">
             <Code code="npx skills add uditgoenka/ubench" />
@@ -90,7 +99,9 @@ export default function Home() {
 
       <section className="wrap block">
         <h2>How a run works</h2>
-        <p className="muted">Pick the skill for the job. Each one ends only when its script says so.</p>
+        <p className="muted">
+          Pick the skill for the job. Each one ends only when its script says so.
+        </p>
         <div className="grid4">
           {skills.map((s) => (
             <Link key={s.name} href={"/skills#" + s.name} className="card">
@@ -106,8 +117,8 @@ export default function Home() {
         <div>
           <h2>A plan with a hole does not pass</h2>
           <p className="muted">
-            The plan skill writes one table for every stateful thing. machine.py reads the table and counts the holes.
-            The plan is done when the count is zero.
+            The plan skill writes one table for every stateful thing. machine.py reads the table and
+            counts the holes. The plan is done when the count is zero.
           </p>
           <Code code="/ubench-plan add team invites with roles and an expiry date" />
         </div>
@@ -118,8 +129,8 @@ export default function Home() {
         <div>
           <h2>The score keeper keeps wins and undoes losses</h2>
           <p className="muted">
-            The build skill locks a check first and watches it fail. Then every idea is a step: better scores stay,
-            worse ones are rolled back.
+            The build skill locks a check first and watches it fail. Then every idea is a step:
+            better scores stay, worse ones are rolled back.
           </p>
           <Code code="/ubench-build ubench-plan/01-team-invites" />
         </div>
@@ -128,7 +139,9 @@ export default function Home() {
 
       <section className="wrap block" id="install">
         <h2>Install</h2>
-        <p className="muted">Pick one way. Do not mix a plugin with the script: the hooks would run twice.</p>
+        <p className="muted">
+          Pick one way. Do not mix a plugin with the script: the hooks would run twice.
+        </p>
         <InstallTabs />
       </section>
 

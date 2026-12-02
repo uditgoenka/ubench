@@ -98,12 +98,21 @@ export const installs: Install[] = [
 ]
 
 export const scripts: [string, string][] = [
-  ["climb.py", "Keeps the score. Locks the check, keeps a win, undoes a loss, and says STUCK after three losses."],
+  [
+    "climb.py",
+    "Keeps the score. Locks the check, keeps a win, undoes a loss, and says STUCK after three losses.",
+  ],
   ["gates.py", "The done ledger. Runs each gate and writes the proof line itself."],
-  ["tracker.py", "Makes run folders and tracks tasks and bugs. A bug cannot be fixed without proof fields."],
+  [
+    "tracker.py",
+    "Makes run folders and tracks tasks and bugs. A bug cannot be fixed without proof fields.",
+  ],
   ["machine.py", "Checks state tables for holes and writes a starter model for the model checker."],
   ["arch.py", "Checks the layer table against the real imports."],
-  ["scan.py", "Reads touched files for hard-to-read shape, and the repo for security holes and leaked keys."],
+  [
+    "scan.py",
+    "Reads touched files for hard-to-read shape, and the repo for security holes and leaked keys.",
+  ],
   ["ui.py", "Scores screen source out of 100, twice: React health and a generated look."],
   ["hook.py", "Stops a turn from ending while gates are open, and blocks edits to a locked check."],
   ["star.py", "Asks once if you want to star ubench. It stars only after your yes."],
