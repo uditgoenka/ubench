@@ -3,6 +3,7 @@ import { Code } from "./code"
 import agents from "./data/agent-icons.json"
 import "./hero.css"
 import { HeroCompare } from "./hero-compare"
+import { HeroTicket } from "./sponsor"
 
 type Agent = (typeof agents)[number]
 
@@ -48,6 +49,7 @@ const HeroText = () => (
       </Link>
     </div>
     <Code code="npx skills add uditgoenka/ubench" />
+    <HeroTicket />
     <AgentRow />
   </div>
 )

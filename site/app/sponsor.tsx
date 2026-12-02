@@ -11,6 +11,22 @@ export const HelloBar = () => (
   </a>
 )
 
+export const HeroTicket = () => (
+  <a className="hero-ticket" href={SPONSOR} rel="sponsored" data-hero-sponsor>
+    <span className="ht-main">
+      <span className="ht-tag">Sponsor</span>
+      <b>60dB Token Factory</b>
+      <span className="ht-line">Unlimited tokens. One flat price.</span>
+    </span>
+    <span className="ht-side">
+      <span className="ht-price">
+        <b>$200</b> per seat / month
+      </span>
+      <span className="ht-go">Buy seats</span>
+    </span>
+  </a>
+)
+
 const Ticket = ({ phoneAt }: { phoneAt: string }) => (
   <picture>
     <source
