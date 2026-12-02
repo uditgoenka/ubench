@@ -213,12 +213,12 @@ def check_release():
 
 
 # Next.js requires these file names under site/app, so only their folder path and content are scanned
-FRAMEWORK_NAMES = {"page.tsx", "layout.tsx", "robots.ts", "sitemap.ts"}
+NEXT_FILE = re.compile(r"(page|layout)\.tsx|(robots|sitemap)\.ts")
 
 
 def scanned_name(f):
     p = Path(f)
-    if f.startswith("site/app/") and p.name in FRAMEWORK_NAMES:
+    if f.startswith("site/app/") and NEXT_FILE.fullmatch(p.name):
         return str(p.parent).lower()
     return f.lower()
 
