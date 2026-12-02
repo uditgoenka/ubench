@@ -104,7 +104,7 @@
   color: var(--text);
   font: 500 0.95rem/1 var(--display);
   cursor: pointer;
-  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.16s var(--ease-out);
 }
 .switch:active {
   transform: scale(0.97);
@@ -126,7 +126,7 @@
   height: 16px;
   border-radius: 50%;
   background: var(--panel);
-  transition: transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  transition: transform 0.2s var(--ease-out);
 }
 .switch[aria-pressed="true"] .switch-track {
   background: var(--accent);
@@ -177,7 +177,7 @@
   line-height: 1.45;
   transition:
     opacity 0.2s ease,
-    transform 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+    transform 0.2s var(--ease-out);
 }
 .catch-on b {
   font: 600 13px var(--mono);
@@ -330,7 +330,7 @@
   text-decoration: none;
   transition:
     border-color 0.15s ease,
-    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+    transform 0.16s var(--ease-out);
 }
 .start-card:active {
   transform: scale(0.97);
