@@ -1,0 +1,81 @@
+{
+  "title": "Measured on a real rebuild",
+  "lede": "One private production app was rebuilt with this method. Every finding went into one table. A script counted the rows.",
+  "stats": [
+    {
+      "n": "493",
+      "label": "findings logged",
+      "note": "One row per finding. Table kept from 16 Nov to 1 Dec 2026."
+    },
+    {
+      "n": "409",
+      "label": "marked fixed",
+      "note": "83 of every 100 logged findings."
+    },
+    {
+      "n": "298",
+      "label": "fixed with a score that reached 0",
+      "note": "The row holds the score line. This is a lower bound."
+    },
+    {
+      "n": "51",
+      "label": "rejected with evidence",
+      "note": "False alarms and claims nobody could reproduce."
+    },
+    {
+      "n": "195",
+      "label": "marked verified, merged or deployed",
+      "note": "The stronger mark on a fixed row."
+    },
+    {
+      "n": "33",
+      "label": "left open or by design",
+      "note": "Blocked, deferred, or a decision for the owner."
+    },
+    {
+      "n": "6",
+      "label": "state models written",
+      "note": "One model file per risky flow."
+    }
+  ],
+  "chart": {
+    "total": 493,
+    "parts": [
+      {
+        "key": "fixed",
+        "n": 409,
+        "label": "Marked fixed"
+      },
+      {
+        "key": "rejected",
+        "n": 51,
+        "label": "Rejected with evidence"
+      },
+      {
+        "key": "open",
+        "n": 33,
+        "label": "Open or by design"
+      }
+    ]
+  },
+  "method": {
+    "title": "How the count is made",
+    "steps": [
+      "Each finding is one row in a tracker table: how it was reproduced, the fix, and the score line.",
+      "A script reads the table. It keeps a row only if its id and its columns are valid.",
+      "165 rows are left out: 145 belong to two other projects, and 20 have broken columns.",
+      "A row counts as fixed only if its status starts with the word fixed.",
+      "A row counts in the 298 only if its score text shows a number that went to 0."
+    ]
+  },
+  "limits": {
+    "title": "What these numbers do not prove",
+    "items": [
+      "This is one project. There is no control group, so the numbers do not compare ubench with any other tool.",
+      "The rebuild used the method by hand: a red check first, a locked score, and an undo for every loss. The ubench skills package that method. They came after.",
+      "Fixed is the status in the table. Only 195 rows carry the stronger mark.",
+      "The table is private. Only the totals are published here, and you cannot audit them."
+    ]
+  },
+  "more": "Read the method and the limits"
+}

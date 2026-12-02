@@ -364,3 +364,10 @@ code {
     animation: none;
   }
 }
+
+@media (max-width: 360px) {
+  .nav {
+    gap: 4px;
+    font-size: 0.86rem;
+  }
+}

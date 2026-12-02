@@ -4,7 +4,8 @@ import { Code } from "./code"
 import { faq, OG_IMAGES, REPO, SITE, SPONSOR } from "./content"
 import { Faq } from "./faq"
 import { Hero } from "./hero"
-import { Catches, InAction, Install, ProofStrip, Start, TryIt, Why } from "./home-sections"
+import { Benchmark, Catches, InAction, Install } from "./home-sections"
+import { ProofStrip, Start, TryIt, Why } from "./home-sections"
 import { JsonLd } from "./json-ld"
 import { Sponsor } from "./sponsor"
 
@@ -69,6 +70,7 @@ export default function Home() {
       <InAction />
       <Start />
       <Why />
+      <Benchmark />
       <Install />
 
       <section className="wrap block">

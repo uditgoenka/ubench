@@ -9,6 +9,7 @@ const LINKS = [
   { href: "/docs", label: "Docs" },
   { href: "/guide", label: "Guide" },
   { href: "/slop", label: "Slop" },
+  { href: "/benchmark", label: "Benchmark" },
 ]
 
 const current = { "aria-current": "page", "data-active-nav": true } as const

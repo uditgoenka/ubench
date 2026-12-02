@@ -1,0 +1,141 @@
+.bench-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bench-stat {
+  padding: 24px;
+  background: var(--panel);
+}
+
+.bench-stat:last-child:nth-child(4n + 3) {
+  grid-column: span 2;
+}
+
+.bench-n {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 48px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+}
+
+.bench-label {
+  margin: 12px 0 4px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.bench-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bench-more {
+  margin: 24px 0 0;
+}
+
+.bench-chart {
+  margin: 32px 0 0;
+}
+
+.bench-chart svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.bb-fixed {
+  fill: var(--accent);
+}
+
+.bb-rejected {
+  fill: var(--muted);
+}
+
+.bb-open {
+  fill: var(--line2);
+}
+
+.bench-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.bench-key li::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 8px;
+  border-radius: 2px;
+  background: var(--line2);
+}
+
+.bench-key .bk-fixed::before {
+  background: var(--accent);
+}
+
+.bench-key .bk-rejected::before {
+  background: var(--muted);
+}
+
+.bench-key b {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.bench-page h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.05;
+}
+
+.bench-page .lede {
+  margin-top: 16px;
+}
+
+.bench-list {
+  max-width: 68ch;
+  padding-left: 20px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.bench-list li {
+  margin-bottom: 12px;
+}
+
+@media (max-width: 900px) {
+  .bench-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .bench-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bench-n {
+    font-size: 40px;
+  }
+}

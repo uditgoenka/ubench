@@ -24,6 +24,7 @@ export const Footer = () => (
         <Link href="/docs">Docs</Link>
         <Link href="/guide">Guide</Link>
         <Link href="/slop">Slop</Link>
+        <Link href="/benchmark">Benchmark</Link>
       </Col>
 
       <Col title="Project">

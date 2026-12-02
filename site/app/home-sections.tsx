@@ -1,8 +1,10 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { BenchStats } from "./bench-parts"
 import { ChecksToggle } from "./checks-toggle"
 import { Code } from "./code"
 import { skills, type Skill } from "./content"
+import bench from "./data/benchmark.json"
 import home from "./data/home.json"
 import "./home.css"
 import { InstallTabs } from "./install-tabs"
@@ -195,6 +197,17 @@ export const Why = () => (
   </Sec>
 )
 
+export const Benchmark = () => (
+  <Sec mark="benchmark" head={bench} n="07">
+    <BenchStats take={4} />
+    <p className="bench-more">
+      <Link href="/benchmark" className="text-link">
+        {bench.more}
+      </Link>
+    </p>
+  </Sec>
+)
+
 type Step = { title: string; text: string; code?: string }
 
 const StepBody = ({ s, i }: { s: Step; i: number }) => {
@@ -214,7 +227,7 @@ const installStep = (s: Step, i: number) => (
 )
 
 export const Install = () => (
-  <Sec mark="install" head={home.install} id="install" n="07">
+  <Sec mark="install" head={home.install} id="install" n="08">
     <ol className="steps">{home.install.steps.map(installStep)}</ol>
   </Sec>
 )
