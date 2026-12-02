@@ -27,10 +27,10 @@ export const HeroTicket = () => (
   </a>
 )
 
-const Ticket = ({ phoneAt }: { phoneAt: string }) => (
+const Ticket = () => (
   <picture>
     <source
-      media={`(max-width: ${phoneAt})`}
+      media="(max-width: 700px)"
       srcSet="/60db-token-factory-banner-phone.svg"
       width={640}
       height={560}
@@ -39,12 +39,12 @@ const Ticket = ({ phoneAt }: { phoneAt: string }) => (
   </picture>
 )
 
-export function Sponsor({ inset = false }: { inset?: boolean }) {
+export function Sponsor() {
   return (
-    <section className={inset ? "sponsor" : "wrap sponsor"} aria-label="Sponsor" data-sponsor>
+    <section className="wrap sponsor" aria-label="Sponsor" data-sponsor>
       <p className="eyebrow">Sponsored by</p>
       <a href={SPONSOR} rel="sponsored">
-        <Ticket phoneAt={inset ? "1100px" : "700px"} />
+        <Ticket />
       </a>
     </section>
   )

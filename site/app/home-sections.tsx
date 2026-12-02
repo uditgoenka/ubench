@@ -88,7 +88,7 @@ export const Catches = () => (
   </Sec>
 )
 
-const Phases = ({ list }: { list: string[] }) => (
+export const Phases = ({ list }: { list: string[] }) => (
   <ol className="phases">
     {list.map((p) => (
       <li key={p} data-phase={p}>
