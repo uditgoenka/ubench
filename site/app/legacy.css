@@ -24,13 +24,6 @@ td code {
   text-transform: uppercase;
   margin: 0 0 12px;
 }
-.hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 96px 0 56px;
-  text-align: center;
-}
 .curves {
   position: absolute;
   inset: 0 -10%;
@@ -59,13 +52,6 @@ td code {
   to {
     transform: translate3d(3%, -2%, 0) scaleY(1.08);
   }
-}
-.hero .lede {
-  margin: 0 auto 28px;
-}
-.hero-install {
-  max-width: 520px;
-  margin: 0 auto 24px;
 }
 .actions {
   display: flex;
@@ -422,9 +408,6 @@ td code {
   }
   .toc {
     display: none;
-  }
-  .hero {
-    padding-top: 64px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
