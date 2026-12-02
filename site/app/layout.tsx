@@ -21,6 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        {/* ubench-ignore: SAVED_THEME is a fixed string in this file with no user input; it must run before paint */}
         <script dangerouslySetInnerHTML={{ __html: SAVED_THEME }} />
       </head>
       <body>

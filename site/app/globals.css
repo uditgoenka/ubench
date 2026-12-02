@@ -10,7 +10,7 @@
   --accent3: #1fb88f;
   --on-accent: #ffffff;
   --topbg: rgb(247 246 241 / .85);
-  --curves: .75;
+  --curves: .4;
   --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
   --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -28,7 +28,7 @@
   --accent3: #1fb88f;
   --on-accent: #04110c;
   --topbg: rgb(7 9 11 / .82);
-  --curves: 1;
+  --curves: .5;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -65,8 +65,9 @@ nav a:hover { color: var(--text); }
 
 .hero { position: relative; isolation: isolate; overflow: hidden; padding: 96px 0 56px; text-align: center; }
 .curves { position: absolute; inset: 0 -10%; z-index: -1; pointer-events: none; opacity: var(--curves);
-  -webkit-mask-image: radial-gradient(ellipse 55% 50% at 50% 48%, rgb(0 0 0 / .18), #000 80%);
-  mask-image: radial-gradient(ellipse 55% 50% at 50% 48%, rgb(0 0 0 / .18), #000 80%); }
+  --fade: radial-gradient(ellipse 50% 46% at 50% 46%, transparent 35%, #000 90%), linear-gradient(transparent, #000 20%, #000 70%, transparent);
+  -webkit-mask-image: var(--fade); -webkit-mask-composite: source-in;
+  mask-image: var(--fade); mask-composite: intersect; }
 .curves img { width: 100%; height: 100%; object-fit: cover; animation: curves-drift 40s ease-in-out infinite alternate; will-change: transform; }
 @keyframes curves-drift {
   from { transform: translate3d(-3%, 0, 0) scaleY(1); }
