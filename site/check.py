@@ -67,6 +67,36 @@ def check(base):
     want("Sitemap: https://ubench.dev/sitemap.xml" in txt, "robots: no sitemap line")
     code, ctype, _ = get(base + "/og.png")
     want(code == 200 and ctype.startswith("image/png"), "og.png missing")
+    check_curves(base)
+    check_theme(base)
+
+
+def check_theme(base):
+    """Light is the default; a footer switch picks dark and the choice is applied before paint."""
+    _, _, html = get(base + "/")
+    tag = re.search(r"<html[^>]*>", html)
+    want(tag and 'data-theme="dark"' not in tag.group(0), "/: dark is the default")
+    foot = html.split("<footer")[-1]
+    want("data-theme-switch" in foot, "/: no theme switch in the footer")
+    head = html.split("</head>")[0]
+    want("localStorage" in head and "data-theme" in head, "/: no saved-theme script in head")
+    css = "".join(get(base + h)[2] for h in re.findall(r'href="(/_next/static/[^"]+\.css)"', html))
+    want(re.search(r"\[data-theme=\"?dark\"?\]", css), "css: no dark theme block")
+
+
+def check_curves(base):
+    """The banner's wave lines sit behind the hero and drift slowly, except under reduced motion."""
+    _, _, html = get(base + "/")
+    want('src="/curves.svg"' in html, "/: no curves background")
+    code, ctype, svg = get(base + "/curves.svg")
+    want(code == 200 and ctype.startswith("image/svg+xml"), "curves.svg missing")
+    want(svg.count("<path") >= 40, f"curves.svg: {svg.count('<path')} lines, want 40 or more")
+    css = "".join(get(base + h)[2] for h in re.findall(r'href="(/_next/static/[^"]+\.css)"', html))
+    want("@keyframes curves-drift" in css, "css: no curves-drift animation")
+    want(
+        re.search(r"prefers-reduced-motion:\s*reduce\)\s*\{[^@]*\.curves", css),
+        "css: curves still move under reduced motion",
+    )
 
 
 def main():
