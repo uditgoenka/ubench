@@ -1,0 +1,117 @@
+.nf-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 64px;
+  align-items: center;
+  padding-top: 88px;
+  padding-bottom: 56px;
+}
+.nf-code {
+  margin: 0 0 14px;
+  font: 600 12px/1.2 var(--mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.nf-top .lede {
+  margin: 0 0 28px;
+}
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+.nf-top .code {
+  max-width: 440px;
+  border-radius: 4px;
+}
+.nf-art {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  justify-self: end;
+}
+.nf-card {
+  fill: var(--panel);
+  stroke: var(--line2);
+}
+.nf-row circle {
+  fill: var(--soft);
+}
+.nf-row path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.nf-row rect {
+  fill: var(--line);
+}
+.nf-bad path {
+  stroke: var(--term-bad);
+}
+.nf-bad rect {
+  fill: var(--line2);
+}
+.nf-count {
+  fill: var(--muted);
+  font: 600 14px var(--mono);
+}
+.nf-places {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 64px;
+}
+.nf-place {
+  display: grid;
+  gap: 6px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel);
+  text-decoration: none;
+  transition:
+    border-color 0.15s,
+    transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.nf-place span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+.nf-place:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nf-place:hover {
+    border-color: var(--accent3);
+  }
+}
+@media (max-width: 900px) {
+  .nf-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+    padding-top: 48px;
+    padding-bottom: 40px;
+  }
+  .nf-art {
+    justify-self: start;
+    max-width: 320px;
+  }
+  .nf-places {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .nf-top .code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-place {
+    transition: none;
+  }
+}

@@ -6,6 +6,7 @@ import { Faq } from "./faq"
 import { Hero } from "./hero"
 import { InstallTabs } from "./install-tabs"
 import { JsonLd } from "./json-ld"
+import { Sponsor } from "./sponsor"
 
 export const metadata: Metadata = {
   title: { absolute: "ubench: agent skills that plan, build and hunt bugs with proof" },
@@ -59,17 +60,7 @@ export default function Home() {
       />
       <Hero />
 
-      <section className="wrap sponsor" aria-label="Sponsor">
-        <p className="eyebrow">Sponsored by</p>
-        <a href={SPONSOR}>
-          <img
-            src="/60db-token-factory-banner.svg"
-            alt="60dB Token Factory: unlimited tokens, one flat price, no token metering"
-            width={830}
-            height={180}
-          />
-        </a>
-      </section>
+      <Sponsor />
 
       <section className="wrap block">
         <h2>How a run works</h2>
