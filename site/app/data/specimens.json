@@ -1,0 +1,113 @@
+[
+  {
+    "id": "shape",
+    "label": "Code shape",
+    "file": "price.py",
+    "cmd": "python3 scan.py shape shape",
+    "bad": "def price(plan):\n    if plan == \"free\":\n        return 0\n    elif plan == \"solo\":\n        return 9\n    elif plan == \"team\":\n        return 29\n    elif plan == \"scale\":\n        return 99\n    return 0",
+    "flagged": [2],
+    "rules": ["repetitive_structure"],
+    "out": [
+      "PROBLEM repetitive_structure shape/price.py:2 4 branches test 'plan' against a value: use a lookup table",
+      "files: 1",
+      "shape problems: 1"
+    ],
+    "fixed": "PRICES = {\"free\": 0, \"solo\": 9, \"team\": 29, \"scale\": 99}\n\n\ndef price(plan):\n    return PRICES.get(plan, 0)",
+    "fixedOut": ["files: 1", "shape problems: 0"]
+  },
+  {
+    "id": "security",
+    "label": "Code security",
+    "file": "orders.py",
+    "cmd": "python3 scan.py security safety",
+    "bad": "import subprocess\nimport requests\n\n\ndef find(db, name):\n    return db.execute(\"SELECT * FROM orders WHERE name = '\" + name + \"'\")\n\n\ndef export(path):\n    subprocess.run(\"tar czf out.tgz \" + path, shell=True)\n\n\ndef fetch(url):\n    return requests.get(url, verify=False)",
+    "flagged": [6, 10, 14],
+    "rules": ["code/shell-string", "code/sql-string", "code/tls-off"],
+    "out": [
+      "PROBLEM high code/sql-string orders.py:6 builds SQL from a string: use parameters",
+      "PROBLEM high code/shell-string orders.py:10 builds a shell command from a string: pass a list of arguments",
+      "PROBLEM high code/tls-off orders.py:14 turns certificate checks off",
+      "files: 1  in baseline: 0",
+      "security problems: 3"
+    ],
+    "fixed": "import subprocess\nimport requests\n\n\ndef find(db, name):\n    return db.execute(\"SELECT * FROM orders WHERE name = ?\", (name,))\n\n\ndef export(path):\n    subprocess.run([\"tar\", \"czf\", \"out.tgz\", path], check=True)\n\n\ndef fetch(url):\n    return requests.get(url, timeout=10)",
+    "fixedOut": ["files: 1  in baseline: 0", "security problems: 0"]
+  },
+  {
+    "id": "agent",
+    "label": "Agent setup",
+    "file": ".mcp.json",
+    "cmd": "python3 scan.py security agent",
+    "bad": "{\n  \"mcpServers\": {\n    \"files\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"some-files-server\"]\n    }\n  }\n}",
+    "flagged": [5],
+    "rules": ["agent/unpinned-server"],
+    "out": [
+      "PROBLEM medium agent/unpinned-server .mcp.json:5 agent setup runs a tool server with no pinned version",
+      "files: 1  in baseline: 0",
+      "security problems: 1"
+    ],
+    "fixed": "{\n  \"mcpServers\": {\n    \"files\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"some-files-server@1.4.2\"]\n    }\n  }\n}",
+    "fixedOut": ["files: 1  in baseline: 0", "security problems: 0"]
+  },
+  {
+    "id": "config",
+    "label": "Config and CI",
+    "file": "Dockerfile",
+    "cmd": "python3 scan.py security config",
+    "bad": "FROM node:latest\nCOPY . /app\nRUN npm ci --prefix /app\nCMD [\"node\", \"/app/server.js\"]",
+    "flagged": [1],
+    "rules": ["config/container-root", "config/image-unpinned"],
+    "out": [
+      "PROBLEM low config/image-unpinned Dockerfile:1 base image is not pinned",
+      "PROBLEM low config/container-root Dockerfile:1 no USER line: the container runs as root",
+      "files: 1  in baseline: 0",
+      "security problems: 2"
+    ],
+    "fixed": "FROM node:22.11.0-alpine3.20\nCOPY . /app\nRUN npm ci --prefix /app\nUSER node\nCMD [\"node\", \"/app/server.js\"]",
+    "fixedOut": ["files: 1  in baseline: 0", "security problems: 0"]
+  },
+  {
+    "id": "react",
+    "label": "React and accessibility",
+    "file": "List.tsx",
+    "cmd": "python3 ui.py react react",
+    "bad": "export function List({ rows, open }) {\n  return (\n    <ul>\n      {rows.map((row, i) => (\n        <li key={i}>\n          <img src={row.icon} />\n          <div onClick={() => open(row)}>{row.name}</div>\n        </li>\n      ))}\n    </ul>\n  )\n}",
+    "flagged": [5, 6, 7],
+    "rules": ["a11y/click-no-keys", "a11y/image-no-text", "state/index-key"],
+    "out": [
+      "high   a11y/image-no-text         List.tsx:6  an image with no alt text",
+      "high   a11y/click-no-keys         List.tsx:7  a click on a plain box: use a button, or add a role and key handling",
+      "medium state/index-key            List.tsx:5  the list key is the position: rows keep the wrong state after a reorder",
+      "files: 1, ignored with a reason: 0",
+      "react problems: 3",
+      "react score: 76/100"
+    ],
+    "fixed": "export function List({ rows, open }) {\n  return (\n    <ul>\n      {rows.map((row) => (\n        <li key={row.id}>\n          <img src={row.icon} alt=\"\" />\n          <button type=\"button\" onClick={() => open(row)}>\n            {row.name}\n          </button>\n        </li>\n      ))}\n    </ul>\n  )\n}",
+    "fixedOut": ["files: 1, ignored with a reason: 0", "react problems: 0", "react score: 100/100"]
+  },
+  {
+    "id": "look",
+    "label": "Screen look",
+    "file": "card.css",
+    "cmd": "python3 ui.py slop look",
+    "bad": ".card {\n  transition: all 0.3s;\n  font-size: 10px;\n  z-index: 9999;\n}\n\n.title {\n  background: linear-gradient(90deg, #7c3aed, #2563eb);\n  -webkit-background-clip: text;\n  color: transparent;\n}",
+    "flagged": [2, 3, 4, 9],
+    "rules": [
+      "look/gradient-text",
+      "look/stacking-war",
+      "motion/animate-everything",
+      "type/tiny-text"
+    ],
+    "out": [
+      "medium motion/animate-everything  card.css:2  every property is animated: name the ones that change",
+      "medium type/tiny-text             card.css:3  text under 12px",
+      "medium look/gradient-text         card.css:9  gradient text: carry emphasis with weight or size",
+      "low    look/stacking-war          card.css:4  a huge z-index: use the layer scale",
+      "files: 1, ignored with a reason: 0",
+      "ui problems: 4",
+      "ui score: 87/100"
+    ],
+    "fixed": ".card {\n  transition: transform 0.2s;\n  font-size: 14px;\n  z-index: 2;\n}\n\n.title {\n  font-weight: 700;\n  color: var(--text);\n}",
+    "fixedOut": ["files: 1, ignored with a reason: 0", "ui problems: 0", "ui score: 100/100"]
+  }
+]

@@ -1,0 +1,488 @@
+[
+  {
+    "id": "a11y/click-no-keys",
+    "family": "a11y",
+    "level": "high",
+    "says": "a click on a plain box: use a button, or add a role and key handling"
+  },
+  {
+    "id": "a11y/focus-hidden",
+    "family": "a11y",
+    "level": "high",
+    "says": "the focus outline is removed and nothing replaces it"
+  },
+  {
+    "id": "a11y/frame-no-title",
+    "family": "a11y",
+    "level": "medium",
+    "says": "a frame with no title"
+  },
+  {
+    "id": "a11y/image-no-text",
+    "family": "a11y",
+    "level": "high",
+    "says": "an image with no alt text"
+  },
+  {
+    "id": "a11y/link-no-target",
+    "family": "a11y",
+    "level": "medium",
+    "says": "a link with no href: use a button"
+  },
+  {
+    "id": "a11y/page-no-language",
+    "family": "a11y",
+    "level": "medium",
+    "says": "the page does not name its language"
+  },
+  {
+    "id": "a11y/tab-order",
+    "family": "a11y",
+    "level": "medium",
+    "says": "a positive tab index breaks the keyboard order"
+  },
+  {
+    "id": "a11y/zoom-off",
+    "family": "a11y",
+    "level": "high",
+    "says": "zoom is switched off"
+  },
+  {
+    "id": "agent/auto-approve",
+    "family": "agent",
+    "level": "high",
+    "says": "agent setup approves tool calls without asking"
+  },
+  {
+    "id": "agent/hidden-text",
+    "family": "agent",
+    "level": "high",
+    "says": "invisible characters can hide orders from the reader"
+  },
+  {
+    "id": "agent/injected-orders",
+    "family": "agent",
+    "level": "high",
+    "says": "text that tries to give the agent new orders"
+  },
+  {
+    "id": "agent/no-asking",
+    "family": "agent",
+    "level": "high",
+    "says": "agent setup lets the agent act without asking"
+  },
+  {
+    "id": "agent/open-shell",
+    "family": "agent",
+    "level": "medium",
+    "says": "agent setup allows any shell command"
+  },
+  {
+    "id": "agent/plain-secret",
+    "family": "agent",
+    "level": "high",
+    "says": "agent setup holds a secret in plain text: read it from the environment"
+  },
+  {
+    "id": "agent/plain-url",
+    "family": "agent",
+    "level": "medium",
+    "says": "agent setup reaches a tool server over plain HTTP"
+  },
+  {
+    "id": "agent/private-files",
+    "family": "agent",
+    "level": "medium",
+    "says": "agent setup reaches for keys or credentials"
+  },
+  {
+    "id": "agent/unpinned-server",
+    "family": "agent",
+    "level": "medium",
+    "says": "agent setup runs a tool server with no pinned version"
+  },
+  {
+    "id": "code/cookie",
+    "family": "security",
+    "level": "medium",
+    "says": "cookie can be read by scripts or sent over plain HTTP"
+  },
+  {
+    "id": "code/cors-any",
+    "family": "security",
+    "level": "medium",
+    "says": "lets every site call this API"
+  },
+  {
+    "id": "code/debug-on",
+    "family": "security",
+    "level": "medium",
+    "says": "debug mode shows internals to users"
+  },
+  {
+    "id": "code/raw-html",
+    "family": "security",
+    "level": "medium",
+    "says": "puts raw HTML on the page"
+  },
+  {
+    "id": "code/runs-data",
+    "family": "security",
+    "level": "high",
+    "says": "runs data as code"
+  },
+  {
+    "id": "code/shell-string",
+    "family": "security",
+    "level": "high",
+    "says": "builds a shell command from a string: pass a list of arguments"
+  },
+  {
+    "id": "code/sql-string",
+    "family": "security",
+    "level": "high",
+    "says": "builds SQL from a string: use parameters"
+  },
+  {
+    "id": "code/tls-off",
+    "family": "security",
+    "level": "high",
+    "says": "turns certificate checks off"
+  },
+  {
+    "id": "code/unsafe-load",
+    "family": "security",
+    "level": "high",
+    "says": "loads data that can run code"
+  },
+  {
+    "id": "code/unsigned-token",
+    "family": "security",
+    "level": "high",
+    "says": "accepts unsigned tokens"
+  },
+  {
+    "id": "code/weak-hash",
+    "family": "security",
+    "level": "low",
+    "says": "weak hash: fine for a checksum, never for a password or token"
+  },
+  {
+    "id": "code/weak-random",
+    "family": "security",
+    "level": "high",
+    "says": "guessable random value used for a secret"
+  },
+  {
+    "id": "comment_echo",
+    "family": "shape",
+    "level": "",
+    "says": "commented-out code: delete it, git keeps the old version"
+  },
+  {
+    "id": "config/ci-untrusted",
+    "family": "config",
+    "level": "high",
+    "says": "workflow runs untrusted input next to repo secrets"
+  },
+  {
+    "id": "config/ci-wide",
+    "family": "config",
+    "level": "medium",
+    "says": "workflow has wide rights or runs an unpinned action"
+  },
+  {
+    "id": "config/container-root",
+    "family": "config",
+    "level": "medium",
+    "says": "container runs as root or holds the Docker socket"
+  },
+  {
+    "id": "config/direction-marks",
+    "family": "config",
+    "level": "high",
+    "says": "hidden direction marks can make code read differently from how it runs"
+  },
+  {
+    "id": "config/image-unpinned",
+    "family": "config",
+    "level": "low",
+    "says": "base image is not pinned"
+  },
+  {
+    "id": "config/infra-open",
+    "family": "config",
+    "level": "medium",
+    "says": "resource is open to the internet or not encrypted"
+  },
+  {
+    "id": "config/pod-host",
+    "family": "config",
+    "level": "high",
+    "says": "container can reach the host"
+  },
+  {
+    "id": "config/remote-script",
+    "family": "config",
+    "level": "high",
+    "says": "runs a script straight from the network"
+  },
+  {
+    "id": "config/web-server",
+    "family": "config",
+    "level": "medium",
+    "says": "lists folders, allows old TLS or shows the server version"
+  },
+  {
+    "id": "cramped_layout",
+    "family": "shape",
+    "level": "",
+    "says": "N+ lines with no blank line: group the steps"
+  },
+  {
+    "id": "deep_nesting",
+    "family": "shape",
+    "level": "",
+    "says": "N levels deep: return early or move the inner part to a helper"
+  },
+  {
+    "id": "dense_line",
+    "family": "shape",
+    "level": "",
+    "says": "one line does too much: split it"
+  },
+  {
+    "id": "duplicate_block",
+    "family": "shape",
+    "level": "",
+    "says": "same steps as an earlier block: share one helper"
+  },
+  {
+    "id": "fit/fixed-width",
+    "family": "look",
+    "level": "medium",
+    "says": "a fixed width wider than a phone or tablet"
+  },
+  {
+    "id": "legacy/lifecycle",
+    "family": "react",
+    "level": "medium",
+    "says": "a removed lifecycle method"
+  },
+  {
+    "id": "legacy/root-call",
+    "family": "react",
+    "level": "medium",
+    "says": "a removed root or DOM call"
+  },
+  {
+    "id": "look/attention-loop",
+    "family": "look",
+    "level": "low",
+    "says": "an endless attention loop with no reason"
+  },
+  {
+    "id": "look/default-gradient",
+    "family": "look",
+    "level": "medium",
+    "says": "the default purple gradient: use the design system's colours"
+  },
+  {
+    "id": "look/emoji-icon",
+    "family": "look",
+    "level": "low",
+    "says": "an emoji stands in for an icon"
+  },
+  {
+    "id": "look/glass-everywhere",
+    "family": "look",
+    "level": "low",
+    "says": "blur on four or more surfaces in one file"
+  },
+  {
+    "id": "look/gradient-text",
+    "family": "look",
+    "level": "medium",
+    "says": "gradient text: carry emphasis with weight or size"
+  },
+  {
+    "id": "look/side-bar",
+    "family": "look",
+    "level": "low",
+    "says": "a bar down one side of a rounded box: use a full border, a tint or a label"
+  },
+  {
+    "id": "look/stacking-war",
+    "family": "look",
+    "level": "low",
+    "says": "a huge z-index: use the layer scale"
+  },
+  {
+    "id": "motion/animate-everything",
+    "family": "look",
+    "level": "medium",
+    "says": "every property is animated: name the ones that change"
+  },
+  {
+    "id": "motion/layout-animation",
+    "family": "look",
+    "level": "medium",
+    "says": "a layout property is animated: animate transform or opacity"
+  },
+  {
+    "id": "motion/no-calm-mode",
+    "family": "look",
+    "level": "medium",
+    "says": "motion with no reduced-motion rule anywhere"
+  },
+  {
+    "id": "render/leaked-count",
+    "family": "react",
+    "level": "medium",
+    "says": "a count of 0 renders as the text 0: compare with > 0"
+  },
+  {
+    "id": "repetitive_structure",
+    "family": "shape",
+    "level": "",
+    "says": "N branches test one name against a value: use a lookup table"
+  },
+  {
+    "id": "safety/key-in-storage",
+    "family": "react",
+    "level": "high",
+    "says": "a login secret is kept where any script can read it"
+  },
+  {
+    "id": "safety/new-tab-opener",
+    "family": "react",
+    "level": "medium",
+    "says": "a new tab with no rel: add noopener"
+  },
+  {
+    "id": "safety/raw-html",
+    "family": "react",
+    "level": "high",
+    "says": "raw HTML is set: prove the value is cleaned, or render text"
+  },
+  {
+    "id": "secret/cloud-key",
+    "family": "security",
+    "level": "high",
+    "says": "cloud access key in the file"
+  },
+  {
+    "id": "secret/env-committed",
+    "family": "security",
+    "level": "high",
+    "says": "an env file is committed"
+  },
+  {
+    "id": "secret/private-key",
+    "family": "security",
+    "level": "high",
+    "says": "private key in the file"
+  },
+  {
+    "id": "secret/provider-token",
+    "family": "security",
+    "level": "high",
+    "says": "provider token in the file"
+  },
+  {
+    "id": "secret/public-prefix",
+    "family": "security",
+    "level": "high",
+    "says": "this prefix ships the value to every browser"
+  },
+  {
+    "id": "secret/written-secret",
+    "family": "security",
+    "level": "medium",
+    "says": "a secret is written in the file"
+  },
+  {
+    "id": "size/whole-library",
+    "family": "react",
+    "level": "medium",
+    "says": "the whole library is imported: import the one function"
+  },
+  {
+    "id": "speed/blocking-write",
+    "family": "react",
+    "level": "medium",
+    "says": "a blocking write to the page"
+  },
+  {
+    "id": "speed/deep-copy",
+    "family": "react",
+    "level": "low",
+    "says": "a copy through text: use structuredClone"
+  },
+  {
+    "id": "state/async-effect",
+    "family": "react",
+    "level": "high",
+    "says": "the effect callback is async, so its cleanup is lost: call an async function inside it"
+  },
+  {
+    "id": "state/eager-start",
+    "family": "react",
+    "level": "low",
+    "says": "the start value is computed on every render: pass a function"
+  },
+  {
+    "id": "state/effect-no-cleanup",
+    "family": "react",
+    "level": "high",
+    "says": "the effect starts something and never stops it"
+  },
+  {
+    "id": "state/index-key",
+    "family": "react",
+    "level": "medium",
+    "says": "the list key is the position: rows keep the wrong state after a reorder"
+  },
+  {
+    "id": "state/random-key",
+    "family": "react",
+    "level": "high",
+    "says": "the list key changes on every render: every row is rebuilt"
+  },
+  {
+    "id": "theme/raw-colour",
+    "family": "look",
+    "level": "medium",
+    "says": "a colour outside the design tokens"
+  },
+  {
+    "id": "type/justified",
+    "family": "look",
+    "level": "low",
+    "says": "justified text leaves rivers of space"
+  },
+  {
+    "id": "type/tiny-text",
+    "family": "look",
+    "level": "medium",
+    "says": "text under 12px"
+  },
+  {
+    "id": "words/placeholder",
+    "family": "look",
+    "level": "high",
+    "says": "placeholder text is left in the screen"
+  },
+  {
+    "id": "words/stock-claim",
+    "family": "look",
+    "level": "medium",
+    "says": "a claim that fits any product: say the fact it stands for"
+  },
+  {
+    "id": "words/stock-line",
+    "family": "look",
+    "level": "medium",
+    "says": "a stock line: write what this product does"
+  }
+]
