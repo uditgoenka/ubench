@@ -7,7 +7,7 @@ import { PageHead } from "../page-head"
 import "../slop/slop.css"
 import { Sponsor } from "../sponsor"
 
-const title = "ubench docs"
+const title = "ubench docs: install, proof scripts, hooks and run folders"
 const description =
   "Install ubench, learn the nine proof scripts, the hooks, the run folders and the files each skill reads and writes."
 

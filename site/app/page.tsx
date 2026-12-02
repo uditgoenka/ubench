@@ -10,10 +10,10 @@ import { JsonLd } from "./json-ld"
 import { Sponsor } from "./sponsor"
 
 export const metadata: Metadata = {
-  title: { absolute: "ubench: agent skills that plan, build and hunt bugs with proof" },
+  title: { absolute: "ubench: agent skills to plan, build and hunt bugs with proof" },
   alternates: { canonical: "/" },
   openGraph: {
-    title: "ubench: agent skills that plan, build and hunt bugs with proof",
+    title: "ubench: agent skills to plan, build and hunt bugs with proof",
     url: "/",
     images: OG_IMAGES,
   },

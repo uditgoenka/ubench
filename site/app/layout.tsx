@@ -25,7 +25,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   title: {
-    default: "ubench: agent skills that plan, build and hunt bugs with proof",
+    default: "ubench: agent skills to plan, build and hunt bugs with proof",
     template: "%s | ubench",
   },
   description: DESCRIPTION,
