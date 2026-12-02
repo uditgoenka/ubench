@@ -141,7 +141,7 @@ def run(path):
                 text=True,
                 timeout=1800,
                 check=False,
-            )  # ustack-ignore: a gate is a shell line the user wrote
+            )  # ubench-ignore: a gate is a shell line the user wrote
 
             code, out = r.returncode, r.stdout + r.stderr
         except subprocess.TimeoutExpired:

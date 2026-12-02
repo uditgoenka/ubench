@@ -1,5 +1,5 @@
 {
-  "name": "ustack",
+  "name": "ubench",
   "owner": {
     "name": "uditgoenka",
     "url": "https://github.com/uditgoenka"
@@ -10,7 +10,7 @@
   },
   "plugins": [
     {
-      "name": "ustack",
+      "name": "ubench",
       "source": "./",
       "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
       "version": "0.1.0",

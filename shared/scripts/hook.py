@@ -17,12 +17,12 @@ RELEASE_AFTER = 6
 
 def find_root(cwd):
     p = Path(cwd or os.getcwd()).resolve()
-    return next((d for d in [p, *p.parents] if (d / ".ustack").is_dir()), None)
+    return next((d for d in [p, *p.parents] if (d / ".ubench").is_dir()), None)
 
 
 def cards(root):
     out = []
-    for f in (root / ".ustack" / "climb").glob("*/card.json"):
+    for f in (root / ".ubench" / "climb").glob("*/card.json"):
         try:
             c = json.loads(f.read_text())
         except ValueError:
@@ -34,14 +34,14 @@ def cards(root):
 
 def stop(event):
     root = find_root(event.get("cwd"))
-    if not root or not (root / ".ustack" / "active").is_file():
+    if not root or not (root / ".ubench" / "active").is_file():
         return None
     unmet = []
-    for name in filter(None, map(str.strip, (root / ".ustack" / "active").read_text().splitlines())):
+    for name in filter(None, map(str.strip, (root / ".ubench" / "active").read_text().splitlines())):
         if not (root / name).is_file():
             unmet.append(
                 f"{name}: the ledger is missing. Restore it, or "
-                f"remove its line from .ustack/active and tell the user"
+                f"remove its line from .ubench/active and tell the user"
             )
             continue
         found, drops, errors = gates.parse(root / name)
@@ -50,7 +50,7 @@ def stop(event):
             f"{name}: {g['id']} {g['title']}" for g in found if not gates.met(g) and g["id"] not in drops
         ]
 
-    memo = root / ".ustack" / "hook-state.json"
+    memo = root / ".ubench" / "hook-state.json"
     if not unmet:
         memo.unlink(missing_ok=True)
         return None
@@ -111,10 +111,10 @@ def pretool(event):
 def self_test():
     with tempfile.TemporaryDirectory() as d:
         root = Path(d).resolve()
-        (root / ".ustack" / "climb" / "c").mkdir(parents=True)
+        (root / ".ubench" / "climb" / "c").mkdir(parents=True)
         ledger = root / "GATES.md"
         ledger.write_text("- [ ] G1: works\n  RUN: echo ok && test -d .\n  WANT: ^ok$\n")
-        (root / ".ustack" / "active").write_text("GATES.md\n")
+        (root / ".ubench" / "active").write_text("GATES.md\n")
         event = {"cwd": str(root)}
         first = stop(event)
         assert first and first["decision"] == "block" and "G1" in first["reason"]
@@ -124,12 +124,12 @@ def self_test():
         assert stop(event) is None, "must release after six blocks with no progress"
         assert gates.run(ledger) == 0 and stop(event) is None
         card = {"name": "c", "lock": ["check.sh"], "best": 2, "target": 0, "direction": "min", "losses": 3}
-        (root / ".ustack" / "climb" / "c" / "card.json").write_text(json.dumps(card))
+        (root / ".ubench" / "climb" / "c" / "card.json").write_text(json.dumps(card))
         assert pretool({"cwd": str(root), "tool_input": {"file_path": "check.sh"}})
         assert pretool({"cwd": str(root), "tool_input": {"patch": "*** Update File: check.sh\n@@"}})
         assert pretool({"cwd": str(root), "tool_input": {"file_path": "app.py"}}) is None
         card["best"] = 0
-        (root / ".ustack" / "climb" / "c" / "card.json").write_text(json.dumps(card))
+        (root / ".ubench" / "climb" / "c" / "card.json").write_text(json.dumps(card))
         assert pretool({"cwd": str(root), "tool_input": {"file_path": "check.sh"}}) is None
         assert stop({"cwd": tempfile.gettempdir()}) is None
     print("self-test ok")
@@ -156,4 +156,4 @@ if __name__ == "__main__":
                 print(why, file=sys.stderr)
                 sys.exit(2)
     except Exception as e:  # noqa: BLE001  a broken hook must never wedge a session
-        print(f"ustack hook skipped: {e}", file=sys.stderr)
+        print(f"ubench hook skipped: {e}", file=sys.stderr)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Install or remove the four ustack skills and their always-on hooks.
+"""Install or remove the four ubench skills and their always-on hooks.
 
 usage: install.py [install|uninstall]
 Skills go to ~/.claude/skills and ~/.codex/skills. Hook entries are merged into
@@ -13,8 +13,8 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-SKILLS = ["ustack-plan", "ustack-build", "ustack-bug-hunter", "ustack-convert"]
-MARK = "ustack-build/scripts/hook.py"
+SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert"]
+MARK = "ubench-build/scripts/hook.py"
 HOME = Path.home()
 TARGETS = [
     (HOME / ".claude" / "skills", HOME / ".claude" / "settings.json"),
@@ -23,7 +23,7 @@ TARGETS = [
 
 
 def entries(skills_dir):
-    hook = f'python3 "{skills_dir / "ustack-build" / "scripts" / "hook.py"}"'
+    hook = f'python3 "{skills_dir / "ubench-build" / "scripts" / "hook.py"}"'
     return {
         "Stop": {"hooks": [{"type": "command", "command": hook + " stop", "timeout": 20}]},
         "PreToolUse": {
@@ -49,7 +49,7 @@ def load(cfg_path):
 
 def merge(cfg_path, skills_dir, add, data):
     if cfg_path.exists():
-        shutil.copy2(cfg_path, cfg_path.with_name(cfg_path.name + f".ustack-bak-{int(time.time())}"))
+        shutil.copy2(cfg_path, cfg_path.with_name(cfg_path.name + f".ubench-bak-{int(time.time())}"))
     hooks = data.setdefault("hooks", {})
     for event, entry in entries(skills_dir).items():
         kept = [g for g in hooks.get(event, []) if not ours(g)]

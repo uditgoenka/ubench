@@ -1,3 +1,0 @@
-interface:
-  display_name: "ustack-convert"
-  short_description: "Convert a whole codebase to a sound architecture: measure, find root causes, pick patterns, before and after, then plan and build"

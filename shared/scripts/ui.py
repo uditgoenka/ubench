@@ -12,7 +12,7 @@ JS = JSX | {".ts", ".js", ".mjs"}
 MARKUP = JSX | {".html", ".vue", ".svelte", ".astro"}
 STYLE = {".css", ".scss"}
 COST = {"high": 10, "medium": 4, "low": 1}
-IGNORE = re.compile(r"ustack-ignore:\s*\w")
+IGNORE = re.compile(r"ubench-ignore:\s*\w")
 CALM = re.compile(r"prefers-reduced-motion|motion-reduce|motion-safe|useReducedMotion")
 MOVES = re.compile(r"@keyframes|\banimation:|\banimate-\w+|scroll-behavior:\s*smooth")
 CODE_MARKS = re.compile(r"[=;(){}]|^\s*(import|export|const|let|var|return)\b|^\s*(//|/\*|\*)")
@@ -448,7 +448,7 @@ def self_test():
     assert rules("react", "a.tsx", good) == []
 
     assert rules("react", "a.tsx", "<div onClick={go}>x</div>\n") == ["a11y/click-no-keys"]
-    assert scan_text("react", "a.tsx", "{/* ustack-ignore: decorative */}\n<img src={s} />\n") == ([], 1)
+    assert scan_text("react", "a.tsx", "{/* ubench-ignore: decorative */}\n<img src={s} />\n") == ([], 1)
     assert rules("slop", "a.tsx", "<p>\n  A seamless way to work\n</p>\n") == ["words/stock-claim"]
     assert rules("slop", "a.tsx", "const seamless = join(a, b)\n") == [], "code is not copy"
     assert rules("slop", "a.css", "a { outline: none }\n") == ["a11y/focus-hidden"]

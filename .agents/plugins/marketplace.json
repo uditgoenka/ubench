@@ -1,11 +1,11 @@
 {
-  "name": "ustack",
+  "name": "ubench",
   "interface": {
-    "displayName": "ustack"
+    "displayName": "ubench"
   },
   "plugins": [
     {
-      "name": "ustack",
+      "name": "ubench",
       "source": {
         "source": "local",
         "path": "./"

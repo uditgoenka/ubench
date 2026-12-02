@@ -1,13 +1,13 @@
 {
-  "name": "ustack",
+  "name": "ubench",
   "version": "0.1.0",
   "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
   "author": {
     "name": "uditgoenka",
     "url": "https://github.com/uditgoenka"
   },
-  "repository": "https://github.com/uditgoenka/ustack",
-  "homepage": "https://github.com/uditgoenka/ustack",
+  "repository": "https://github.com/uditgoenka/ubench",
+  "homepage": "https://github.com/uditgoenka/ubench",
   "license": "Apache-2.0",
   "keywords": [
     "planning",
@@ -19,7 +19,7 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "ustack",
+    "displayName": "ubench",
     "shortDescription": "Plan, build, hunt bugs and convert, with proof.",
     "developerName": "uditgoenka",
     "category": "Productivity",
@@ -27,6 +27,6 @@
       "Interactive",
       "Write"
     ],
-    "websiteURL": "https://github.com/uditgoenka/ustack"
+    "websiteURL": "https://github.com/uditgoenka/ubench"
   }
 }

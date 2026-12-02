@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STAR = ROOT / "shared" / "scripts" / "star.py"
-SKILLS = ["ustack-plan", "ustack-build", "ustack-bug-hunter", "ustack-convert"]
+SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert"]
 FAKE_GH = """#!/bin/sh
 case "$1" in
   auth) test -f "$FAKE_GH/login" ;;
@@ -29,7 +29,7 @@ ran = 0
 
 def run(state, home, *args, gh=True):
     path = str(state) if gh else str(state / "empty")
-    env = {**os.environ, "PATH": f"{path}:/usr/bin:/bin", "FAKE_GH": str(state), "USTACK_HOME": str(home)}
+    env = {**os.environ, "PATH": f"{path}:/usr/bin:/bin", "FAKE_GH": str(state), "UBENCH_HOME": str(home)}
     if not STAR.is_file():
         return 1, ""
     r = subprocess.run(
@@ -62,7 +62,7 @@ d, h = case()
 code, out = run(d, h, "check")
 want(
     code == 0
-    and "github.com/uditgoenka/ustack" in out
+    and "github.com/uditgoenka/ubench" in out
     and "star.py asked" in out
     and "star.py yes" not in out,
     "check does not show the link when gh is not logged in",
@@ -115,7 +115,7 @@ for login, cmd in ((True, "star.py yes"), (False, "star.py asked")):
 # no gh at all: shows the link, exit 0
 d, h = case()
 code, out = run(d, h, "check", gh=False)
-want(code == 0 and "github.com/uditgoenka/ustack" in out, "check does not show the link without gh")
+want(code == 0 and "github.com/uditgoenka/ubench" in out, "check does not show the link without gh")
 
 # marker folder not writable (sandboxed home): silent, exit 0
 d, h = case(login=True)

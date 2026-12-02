@@ -9,7 +9,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-KINDS = {"plan": "ustack-plan", "hunt": "ustack-bug-hunter"}
+KINDS = {"plan": "ubench-plan", "hunt": "ubench-bug-hunter"}
 TASK_HEAD = "| id | phase | task | status | proof |\n|---|---|---|---|---|\n"
 TASK_STATES = ("todo", "doing", "done", "dropped")
 BUG_COLS = [
@@ -150,7 +150,7 @@ def still_fails(path, row):
             capture_output=True,
             timeout=900,
             check=False,
-        )  # ustack-ignore: the user's own command
+        )  # ubench-ignore: the user's own command
         return run.returncode != 0
     except subprocess.TimeoutExpired:
         return True

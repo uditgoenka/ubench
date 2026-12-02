@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/ustack-banner.svg" alt="ustack: plan it, build it, hunt the bugs, with proof at every step" width="830">
+<img src="assets/ubench-banner.svg" alt="ubench: plan it, build it, hunt the bugs, with proof at every step" width="830">
 
-# ustack: agent skills that plan, build and hunt bugs with proof
+# ubench: agent skills that plan, build and hunt bugs with proof
 
 **Plan it. Build it. Hunt the bugs. With proof at every step.**
 
@@ -19,7 +19,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ---
 
-**ustack** is a set of agent skills for spec-driven planning, test-driven development, bug hunting and architecture conversion. *A script owns every number. The agent never grades its own work.*
+**ubench** is a set of agent skills for spec-driven planning, test-driven development, bug hunting and architecture conversion. *A script owns every number. The agent never grades its own work.*
 
 - 🧭 **Plan** an idea into a checked plan folder: architecture, state machines, user stories and gates.
 - 🔨 **Build** test-first in vertical slices until a locked score reaches its target.
@@ -28,7 +28,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 - 🔒 **Prove** every claim: a script runs the check, keeps a win and undoes a loss.
 - 🪶 **Stay lean**: each skill file is under 100 lines. The scripts need only Python 3 and git.
 
-<img src="assets/ustack-flow.svg" alt="How the four ustack skills connect: plan then build, bug hunter, and convert then plan then build" width="830">
+<img src="assets/ubench-flow.svg" alt="How the four ubench skills connect: plan then build, bug hunter, and convert then plan then build" width="830">
 
 ## Install
 
@@ -37,17 +37,17 @@ Pick **one** way. Version `0.1.0`.
 ### Claude Code plugin
 
 ```
-/plugin marketplace add uditgoenka/ustack
-/plugin install ustack@ustack
+/plugin marketplace add uditgoenka/ubench
+/plugin install ubench@ubench
 ```
 
-You get the four skills and both hooks. Plugin skills carry the plugin name: type `/ustack:ustack-plan` where this page says `/ustack-plan`.
+You get the four skills and both hooks. Plugin skills carry the plugin name: type `/ubench:ubench-plan` where this page says `/ubench-plan`.
 
 ### Codex plugin
 
 ```sh
-codex plugin marketplace add uditgoenka/ustack
-codex plugin add ustack@ustack
+codex plugin marketplace add uditgoenka/ubench
+codex plugin add ubench@ubench
 ```
 
 You get the four skills. The hooks are tested in Codex only through the script below.
@@ -55,7 +55,7 @@ You get the four skills. The hooks are tested in Codex only through the script b
 ### npx
 
 ```sh
-npx skills add uditgoenka/ustack
+npx skills add uditgoenka/ubench
 ```
 
 This copies the four skill folders into the agent you pick. It adds no hooks.
@@ -65,15 +65,15 @@ This copies the four skill folders into the agent you pick. It adds no hooks.
 The skills are plain `SKILL.md` folders with Python scripts beside them. The folders load in these agents; only Claude Code and Codex are tested from start to finish.
 
 ```sh
-npx skills add uditgoenka/ustack -a opencode
-npx skills add uditgoenka/ustack -a pi
-muse skills install skills/ustack-plan --scope user    # from a clone, once per skill
+npx skills add uditgoenka/ubench -a opencode
+npx skills add uditgoenka/ubench -a pi
+muse skills install skills/ubench-plan --scope user    # from a clone, once per skill
 ```
 
 ### Script
 
 ```sh
-git clone https://github.com/uditgoenka/ustack && cd ustack && ./install.sh
+git clone https://github.com/uditgoenka/ubench && cd ubench && ./install.sh
 ```
 
 This copies the skills to `~/.claude/skills` and `~/.codex/skills` and adds two hooks. Your settings files are backed up first. Remove everything with `./install.sh uninstall`.
@@ -82,8 +82,8 @@ Do not use a plugin and the script together: the hooks would run twice.
 
 | way | skills | hooks | update | remove |
 |---|---|---|---|---|
-| Claude Code plugin | yes | yes | `claude plugin update ustack@ustack` | `claude plugin uninstall ustack@ustack` |
-| Codex plugin | yes | not tested | `codex plugin marketplace upgrade` | `codex plugin remove ustack@ustack` |
+| Claude Code plugin | yes | yes | `claude plugin update ubench@ubench` | `claude plugin uninstall ubench@ubench` |
+| Codex plugin | yes | not tested | `codex plugin marketplace upgrade` | `codex plugin remove ubench@ubench` |
 | npx | yes | no | `npx skills update` | `npx skills remove` |
 | Script | yes | yes | `git pull && ./install.sh` | `./install.sh uninstall` |
 
@@ -96,13 +96,13 @@ Each example shows the prompt, then what the skill leaves on disk or what its sc
 Plan a feature before any code is written:
 
 ```
-/ustack-plan add team invites with roles and an expiry date
+/ubench-plan add team invites with roles and an expiry date
 ```
 
 The skill makes a numbered folder and fills it:
 
 ```
-ustack-plan/01-team-invites/
+ubench-plan/01-team-invites/
   04-architecture.md       layer table, checked by arch.py
   05-state-machines.md     one table per stateful thing, checked by machine.py
   GATES.md                 what "done" means, one runnable line per gate
@@ -122,7 +122,7 @@ machine problems: 2
 Build that plan until the score says done:
 
 ```
-/ustack-build ustack-plan/01-team-invites
+/ubench-build ubench-plan/01-team-invites
 ```
 
 The score keeper locks the check, undoes a loss and keeps a win:
@@ -137,10 +137,10 @@ DONE: best 0 reached the bar 0.
 Hunt bugs in an existing repo:
 
 ```
-/ustack-bug-hunter the checkout and refund flow
+/ubench-bug-hunter the checkout and refund flow
 ```
 
-Every bug gets a row in `ustack-bug-hunter/01-checkout/bugs.csv`. A bug cannot be marked fixed without proof:
+Every bug gets a row in `ubench-bug-hunter/01-checkout/bugs.csv`. A bug cannot be marked fixed without proof:
 
 ```
 $ python3 tracker.py bugset bugs.csv B001 status=fixed
@@ -150,10 +150,10 @@ $ python3 tracker.py bugset bugs.csv B001 status=fixed
 Convert a whole codebase to a sound structure:
 
 ```
-/ustack-convert this repo: untangle the modules and cut dead code
+/ubench-convert this repo: untangle the modules and cut dead code
 ```
 
-The skill measures the code as it is, names the core issues, and writes a before and after. It asks for your approval before each phase, then hands to `/ustack-plan` and `/ustack-build`.
+The skill measures the code as it is, names the core issues, and writes a before and after. It asks for your approval before each phase, then hands to `/ubench-plan` and `/ubench-build`.
 
 Check a screen for a generated look:
 
@@ -168,10 +168,10 @@ ui score: 100/100
 
 | skill | phases | what you get |
 |---|---|---|
-| `/ustack-plan` | 1 Discover · 2 Grill and design · 3 Verify and hand off | A numbered plan folder: brief, decisions, glossary, architecture with a checked boundary table, explicit state machines, user stories, decision records, solution, test plan, `Tasks.md`, `GATES.md` |
-| `/ustack-build` | 1 Orient · 2 Build slices · 3 Prove · 4 Clean · 5 Review · 6 Finish | Code built test-first in vertical slices, with a locked score at target, every gate met, property tests, model checks and mutation runs |
-| `/ustack-bug-hunter` | 1 Scope and map · 2 Hunt · 3 Reproduce · 4 Deep checks · 5 Fix · 6 Record and loop | A bug tracker where every bug has a reproduction, and every fix has a cause, a proof and a prevention rule |
-| `/ustack-convert` | 1 Evaluate · 2 Plan · 3 Build | A whole codebase moved to a sound structure: measured inventory, core issues by root cause, a pattern mix chosen from a catalog of 32, a before and after with a checked boundary table, a kill list, then a plan and a build. It asks before each phase and aims for up to 50% less code in the same language |
+| `/ubench-plan` | 1 Discover · 2 Grill and design · 3 Verify and hand off | A numbered plan folder: brief, decisions, glossary, architecture with a checked boundary table, explicit state machines, user stories, decision records, solution, test plan, `Tasks.md`, `GATES.md` |
+| `/ubench-build` | 1 Orient · 2 Build slices · 3 Prove · 4 Clean · 5 Review · 6 Finish | Code built test-first in vertical slices, with a locked score at target, every gate met, property tests, model checks and mutation runs |
+| `/ubench-bug-hunter` | 1 Scope and map · 2 Hunt · 3 Reproduce · 4 Deep checks · 5 Fix · 6 Record and loop | A bug tracker where every bug has a reproduction, and every fix has a cause, a proof and a prevention rule |
+| `/ubench-convert` | 1 Evaluate · 2 Plan · 3 Build | A whole codebase moved to a sound structure: measured inventory, core issues by root cause, a pattern mix chosen from a catalog of 32, a before and after with a checked boundary table, a kill list, then a plan and a build. It asks before each phase and aims for up to 50% less code in the same language |
 
 ## How proof works
 
@@ -187,9 +187,9 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `scan.py` | Reads touched files for hard-to-read shape, and the whole repo for known security holes, leaked keys and unsafe agent setups. |
 | `ui.py` | Scores screen source out of 100, twice: React health (`react`) and a generated look (`slop`). Standard library only. |
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
-| `star.py` | On first use, asks you once whether you want to star ustack on GitHub (with `gh` logged in), or shows you the star link once (without it). It stars only after your yes. |
+| `star.py` | On first use, asks you once whether you want to star ubench on GitHub (with `gh` logged in), or shows you the star link once (without it). It stars only after your yes. |
 
-The hooks stay silent until a run lists its ledger in `.ustack/active`.
+The hooks stay silent until a run lists its ledger in `.ubench/active`.
 
 ## What is built in
 
@@ -200,7 +200,7 @@ The hooks stay silent until a run lists its ledger in `.ustack/active`.
 - One locked score per run: the plan has one (`plan problems`), the build has one, and the hunt has one (`failing` reproductions). Done means the script prints `PROVEN`.
 - A quality gate in the build: `oxfmt` for format, `oxlint` with a strict preset, `tsrs` for types, and a shape scan for deep nesting, walls of code and copied blocks.
 - A security scan in the build and in the hunt. A leaked key is reported for the owner to rotate. The skill never rotates one.
-- Two screen scans in the build and in the hunt. Both must read 100. A false alarm is silenced with `ustack-ignore: REASON`, and every ignore is counted. The scans read source only: contrast, widths, touch targets and keyboard use stay in the real browser check.
+- Two screen scans in the build and in the hunt. Both must read 100. A false alarm is silenced with `ubench-ignore: REASON`, and every ignore is counted. The scans read source only: contrast, widths, touch targets and keyboard use stay in the real browser check.
 - A new project with a screen gets a default stack (Solid 2, UI SDK, Effect). Versions are looked up at run time, and you can say no. An existing repo keeps its own stack.
 - An optional fast path: one measured hot function moved to Rust, replayed against recorded calls. The skill asks first, every time.
 - A depth pass in every skill: what would a top professional do here that nobody asked for?
@@ -223,9 +223,9 @@ Edit shared files in `shared/` only, then run `python3 scripts/sync.py`.
 
 ## FAQ
 
-**Which agents does ustack work with?** Claude Code and Codex are tested from start to finish. Other agents that read `SKILL.md` folders can load the skills.
+**Which agents does ubench work with?** Claude Code and Codex are tested from start to finish. Other agents that read `SKILL.md` folders can load the skills.
 
-**What does ustack need?** Python 3 and git. The scripts use the standard library only.
+**What does ubench need?** Python 3 and git. The scripts use the standard library only.
 
 **How does it know the work is done?** A script runs a locked check and prints the score. Done means the script prints `PROVEN`. The agent cannot edit the check to pass.
 

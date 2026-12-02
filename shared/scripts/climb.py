@@ -16,7 +16,7 @@ import time
 from pathlib import Path
 
 STUCK_AFTER = 3
-RECORDS = ("ustack-plan", "ustack-bug-hunter")  # run folders: trackers and ledgers, never undone
+RECORDS = ("ubench-plan", "ubench-bug-hunter")  # run folders: trackers and ledgers, never undone
 SPARE = [f":(exclude){r}" for r in RECORDS]
 
 
@@ -47,7 +47,7 @@ def root():
 
 
 def home(name):
-    return root() / ".ustack" / "climb" / name
+    return root() / ".ubench" / "climb" / name
 
 
 def load(name):
@@ -161,10 +161,10 @@ def hold_out(card, base):
 def cmd_init(a):
     base = root()
     excl = base / sh(["git", "rev-parse", "--git-path", "info/exclude"], base)[1].strip()
-    if ".ustack/" not in (excl.read_text() if excl.is_file() else ""):
+    if ".ubench/" not in (excl.read_text() if excl.is_file() else ""):
         excl.parent.mkdir(parents=True, exist_ok=True)
         with open(excl, "a") as f:
-            f.write("\n.ustack/\n")
+            f.write("\n.ubench/\n")
     if (home(a.name) / "card.json").is_file():
         sys.exit(f"A climb named {a.name} exists. Resume it with try, or drop it first.")
 
@@ -240,7 +240,7 @@ def cmd_try(a):
     else:
         sh(["git", "reset", "-q"], base)
         sh(["git", "checkout", "-q", "HEAD", "--", ".", *SPARE], base)
-        sh(["git", "clean", "-fdq", "-e", ".ustack", *[x for r in RECORDS for x in ("-e", r)]], base)
+        sh(["git", "clean", "-fdq", "-e", ".ubench", *[x for r in RECORDS for x in ("-e", r)]], base)
         card["losses"] += 1
         shown = why or f"{score:g} is not better than {card['best']:g}"
         print(f"UNDONE step {card['steps']}: {shown}. {a.idea}")
@@ -364,8 +364,8 @@ def cmd_drop(a):
 def cmd_list(a):
     base = root()
     cards = (
-        sorted((base / ".ustack" / "climb").glob("*/card.json"))
-        if (base / ".ustack" / "climb").is_dir()
+        sorted((base / ".ubench" / "climb").glob("*/card.json"))
+        if (base / ".ubench" / "climb").is_dir()
         else []
     )
     for p in cards:

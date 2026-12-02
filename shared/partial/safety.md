@@ -17,7 +17,7 @@
 2. Open the line. Trace where the value comes from. Then decide in one sentence: real, or false positive, and why.
 3. Real: make the smallest fix. Write a red test first where a test can show the hole (an injection, a missing check).
 4. **Deleting the line does not fix a leaked secret.** It stays in git history and everywhere it was pushed. The owner must revoke and rotate it at the provider. Tell the user the file, the line and the kind of key, then stop: never rotate a secret yourself.
-5. A false positive only: end the line with `ustack-ignore: REASON`. No reason, no ignore. A real finding is never silenced.
+5. A false positive only: end the line with `ubench-ignore: REASON`. No reason, no ignore. A real finding is never silenced.
 6. Scan again until it reads `security problems: 0`.
 
 ## Old findings

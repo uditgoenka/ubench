@@ -40,7 +40,7 @@ SKIP = {
     "vendor",
     "target",
     ".git",
-    ".ustack",
+    ".ubench",
     ".venv",
     "venv",
     ".next",
@@ -621,7 +621,7 @@ def scan_text(rel, text):
 
     def add(sev, name, n, msg):
         line = lines[n - 1].strip() if lines else ""
-        if not re.search(r"ustack-ignore:\s*\w", line):
+        if not re.search(r"ubench-ignore:\s*\w", line):
             out.append(
                 (sev, name, rel, n, msg, hashlib.sha256(f"{name}|{rel}|{line}".encode()).hexdigest()[:16])
             )
@@ -681,7 +681,7 @@ def security(root, flags):
             files += 1
             found += scan_text(rel, data.decode("utf-8", errors="replace"))
 
-    base = root / ".ustack" / "security-baseline.json"
+    base = root / ".ubench" / "security-baseline.json"
     if "--write-baseline" in flags:
         base.parent.mkdir(exist_ok=True)
         base.write_text(json.dumps(sorted({f[5] for f in found}), indent=1))
@@ -741,7 +741,7 @@ def self_test():
         key = "AK" + "IA" + "Q" * 16
         hits = scan_text("src/app.js", f"const k = '{key}'\nrun(ev" + "al(input))\nmodel.ev" + "al()\n")
         assert [h[1] for h in hits] == ["secret/cloud-key", "code/runs-data"], hits
-        assert scan_text("a.py", "run(c, shell" + "=True)  # ustack-ignore: fixed list\n") == []
+        assert scan_text("a.py", "run(c, shell" + "=True)  # ubench-ignore: fixed list\n") == []
         assert scan_text("README.md", "run(c, shell" + "=True)\n") == [], "prose is not code"
         assert [
             h[1] for h in scan_text(".mcp.json", '{"x": {"command": "npx", "args": ["-y", "some-server"]}}')

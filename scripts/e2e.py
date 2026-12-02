@@ -11,7 +11,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-S = HERE / "skills" / "ustack-build" / "scripts"
+S = HERE / "skills" / "ubench-build" / "scripts"
 ENV = dict(
     os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t"
 )
@@ -53,21 +53,21 @@ def init(d, name):
 def plan_folder(d, name):
     repo(d)
     py(d, "tracker.py", "new", "plan", name)
-    return Path(d, "ustack-plan", f"01-{name}")
+    return Path(d, "ubench-plan", f"01-{name}")
 
 
 def build_flow():
     with tempfile.TemporaryDirectory() as d:
         folder = plan_folder(d, "demo")
-        want(folder.is_dir(), "build: tracker new plan did not make ustack-plan/01-demo")
+        want(folder.is_dir(), "build: tracker new plan did not make ubench-plan/01-demo")
         tasks = folder / "Tasks.md"
         py(d, "tracker.py", "add", tasks, "build", "slice one")
         gates = folder / "GATES.md"
         gates.write_text("- [ ] G1: check is green\n  RUN: sh check.sh\n  WANT: failed: 0\n")
         want(py(d, "gates.py", "lint", gates)[0] == 0, "build: gates.py lint refused a plain ledger")
 
-        Path(d, ".ustack").mkdir()
-        Path(d, ".ustack", "active").write_text("ustack-plan/01-demo/GATES.md\n")
+        Path(d, ".ubench").mkdir()
+        Path(d, ".ubench", "active").write_text("ubench-plan/01-demo/GATES.md\n")
         code, out = init(d, "demo")
         want(
             code == 0,
@@ -100,7 +100,7 @@ def hunt_flow():
     with tempfile.TemporaryDirectory() as d:
         repo(d)
         py(d, "tracker.py", "new", "hunt", "demo")
-        csv = Path(d, "ustack-bug-hunter", "01-demo", "bugs.csv")
+        csv = Path(d, "ubench-bug-hunter", "01-demo", "bugs.csv")
         want(csv.is_file(), "hunt: tracker new hunt made no bugs.csv")
         py(d, "tracker.py", "bug", csv, "area=billing", "origin=raw-write", "issue=write skips the guard")
         code, out = py(
@@ -180,7 +180,7 @@ def plan_flow():
         gates = folder / "GATES.md"
         gates.write_text(
             f"- [ ] G1: Order table has no holes\n  RUN: python3 {S}/machine.py "
-            f"check ustack-plan/01-orders/05-state-machines.md\n"
+            f"check ubench-plan/01-orders/05-state-machines.md\n"
             "  WANT: machine problems: 0\n- [ ] G2: A user sees the empty state\n  MANUAL: (not done yet)\n"
         )
         want(py(d, "gates.py", "lint", gates)[0] == 0, "plan: gates.py lint refused the documented ledger")
@@ -244,7 +244,7 @@ def plan_climb():
         repo(d)
         start, tip = branch(d), sha(d)
         py(d, "tracker.py", "new", "plan", "orders")
-        rel = "ustack-plan/01-orders"
+        rel = "ubench-plan/01-orders"
         f = Path(d, rel)
         (f / "01-brief.md").write_text("# Brief\nOutcome: orders can be sent\n")
         check = f"{sys.executable} {S}/gates.py plan {rel}"
@@ -305,7 +305,7 @@ def hunt_climb():
         run(d, "git", "add", "a.txt", "b.txt", "ta.sh")
         run(d, "git", "commit", "-q", "-m", "first reproduction")
         py(d, "tracker.py", "new", "hunt", "demo")
-        rel = "ustack-bug-hunter/01-demo/bugs.csv"
+        rel = "ubench-bug-hunter/01-demo/bugs.csv"
         py(d, "tracker.py", "bug", rel, "area=a", "origin=raw-write", "issue=a is bad")
         py(d, "tracker.py", "bugset", rel, "B001", "status=reproduced", "how_reproduced=sh ta.sh")
 
@@ -463,7 +463,7 @@ def convert_flow():
     """The convert skill's score: red on an empty redesign folder, PROVEN when the six files hold."""
     with tempfile.TemporaryDirectory() as d:
         folder = plan_folder(d, "shop")
-        rel = "ustack-plan/01-shop/architecture-redesign"
+        rel = "ubench-plan/01-shop/architecture-redesign"
         (folder / "architecture-redesign").mkdir()
         Path(d, rel, "00-scope.md").write_text("root: .\n")
         check = f"{sys.executable} {S}/gates.py redesign {rel}"
@@ -489,10 +489,10 @@ def convert_flow():
 
 
 CLIMB_PHASES = {
-    "ustack-convert": (1, 2, 3),
-    "ustack-plan": (1, 2, 3),
-    "ustack-build": (1, 2, 3, 4, 5, 6),
-    "ustack-bug-hunter": (1, 3, 4, 5, 6),
+    "ubench-convert": (1, 2, 3),
+    "ubench-plan": (1, 2, 3),
+    "ubench-build": (1, 2, 3, 4, 5, 6),
+    "ubench-bug-hunter": (1, 3, 4, 5, 6),
 }
 
 
@@ -514,9 +514,9 @@ def keeper_wiring():
         for n in phases:
             want("climb.py" in body.get(n, ""), f"wiring: {name} Phase {n} does not use the score keeper")
 
-    plan = (HERE / "skills" / "ustack-plan" / "SKILL.md").read_text()
+    plan = (HERE / "skills" / "ubench-plan" / "SKILL.md").read_text()
     want("gates.py plan" in plan, "wiring: the plan skill has no command that prints the plan score")
-    hunter = (HERE / "skills" / "ustack-bug-hunter" / "SKILL.md").read_text()
+    hunter = (HERE / "skills" / "ubench-bug-hunter" / "SKILL.md").read_text()
     want(
         "tracker.py repro" in hunter and "relock" in hunter,
         "wiring: the hunter does not score failing reproductions or relock on a new bug",
@@ -572,7 +572,7 @@ def fresh_project():
             "fresh: a repo whose history holds source code is read as a new project",
         )
 
-    p1, stack = phase("ustack-plan", 1), ref("ustack-plan", "new-project.md")
+    p1, stack = phase("ubench-plan", 1), ref("ubench-plan", "new-project.md")
     want(
         "arch.py fresh" in p1 and "new-project.md" in p1,
         "fresh: plan Phase 1 does not run the new-project verdict before the confirm gate",
@@ -585,7 +585,7 @@ def fresh_project():
         "does not bar the default from a feature or a change",
     )
     want(
-        "chosen stack" in ref("ustack-build", "frontend.md"),
+        "chosen stack" in ref("ubench-build", "frontend.md"),
         "fresh: the build frontend reference ignores the stack the plan chose",
     )
 
@@ -637,7 +637,7 @@ def scan_flow():
         )
         Path(d, "new.py").write_text(
             "import subprocess\nsubprocess.run(cmd, shell=True) "
-            " # ustack-ignore: cmd is a fixed list joined above\n"
+            " # ubench-ignore: cmd is a fixed list joined above\n"
         )
         want(
             "security problems: 0" in py(d, "scan.py", "security", ".", "--baseline")[1],
@@ -648,7 +648,7 @@ def scan_flow():
         Path(d, "a.py").write_text("x = 1\n")
         code, out = py(d, "scan.py", "security", ".")
         want(code == 0 and "security problems: 0" in out, "security: a clean folder did not pass")
-    b4, b5, quality = phase("ustack-build", 4), phase("ustack-build", 5), ref("ustack-build", "quality.md")
+    b4, b5, quality = phase("ubench-build", 4), phase("ubench-build", 5), ref("ubench-build", "quality.md")
     for mark in ("oxlint", "tsrs", "scan.py shape", "quality.md"):
         want(mark in b4, f"wiring: build Phase 4 lacks {mark}")
     for mark in ("@cloudflare/oxlint-config", "--noEmit", "one rule per commit", "deep_nesting", "never pad"):
@@ -656,11 +656,11 @@ def scan_flow():
 
     want("scan.py security" in b5, "wiring: build Phase 5 does not run the security scan")
     want(
-        "scan.py security" in phase("ustack-bug-hunter", 2),
+        "scan.py security" in phase("ubench-bug-hunter", 2),
         "wiring: hunter Phase 2 does not run the security scan",
     )
     master = HERE / "shared" / "partial" / "safety.md"
-    for skill in ("ustack-build", "ustack-bug-hunter"):
+    for skill in ("ubench-build", "ubench-bug-hunter"):
         want(
             master.is_file() and ref(skill, "safety.md") == master.read_text(),
             f"wiring: {skill} safety.md missing or differs from the master",
@@ -670,7 +670,7 @@ def scan_flow():
 
 
 def fast_path():
-    text, b3 = ref("ustack-build", "fast-path.md"), phase("ustack-build", 3)
+    text, b3 = ref("ubench-build", "fast-path.md"), phase("ubench-build", 3)
     want(
         "fast-path.md" in b3 and re.search(r"[Aa]sk", b3),
         "fast path: build Phase 3 does not offer the fast path behind a question",
@@ -692,8 +692,8 @@ def fast_path():
 def escape_hatches():
     with tempfile.TemporaryDirectory() as d:
         repo(d)
-        Path(d, ".ustack").mkdir()
-        Path(d, ".ustack", "active").write_text("ustack-plan/01-demo/GATES.md\n")
+        Path(d, ".ubench").mkdir()
+        Path(d, ".ubench", "active").write_text("ubench-plan/01-demo/GATES.md\n")
         _, out = py(d, "hook.py", "stop", stdin=f'{{"cwd": "{d}"}}')
         want("block" in out, "hook: a deleted ledger releases the stop hook")
 
@@ -718,15 +718,15 @@ def text_rules():
             if re.search(r"climb\.py init(?!.*--goal)", line) and "--check" in line:
                 problems.append(f"text: {rel} shows climb.py init without --goal")
 
-    plan_files = (HERE / "skills" / "ustack-plan" / "references" / "plan-files.md").read_text()
+    plan_files = (HERE / "skills" / "ubench-plan" / "references" / "plan-files.md").read_text()
     want(
         "real path" in plan_files,
         "text: plan-files.md does not say RUN lines need the real path of the scripts folder",
     )
-    hunter = (HERE / "skills" / "ustack-bug-hunter" / "SKILL.md").read_text()
+    hunter = (HERE / "skills" / "ubench-bug-hunter" / "SKILL.md").read_text()
     for phrase in ("Implicit state machines", "six cause", "side-effect sweep"):
         want(phrase in hunter, f"text: bug hunter SKILL.md lacks '{phrase}'")
-    fix = HERE / "skills" / "ustack-bug-hunter" / "references" / "fix.md"
+    fix = HERE / "skills" / "ubench-bug-hunter" / "references" / "fix.md"
     want(
         fix.is_file() and "Blast radius" in fix.read_text() and "five proofs" in fix.read_text(),
         "text: fix.md lacks the cause gate or the five proofs",
@@ -783,19 +783,19 @@ def screen_flow():
             want(code == 0 and line in out, f"screen: a clean component did not read {line}: " + out[-160:])
 
         Path(d, "List.tsx").write_text(
-            "// ustack-ignore: decorative, hidden from readers\n<img src={logo} />\n"
+            "// ubench-ignore: decorative, hidden from readers\n<img src={logo} />\n"
         )
         code, out = py(d, "ui.py", "react", ".")
         want(
             code == 0 and "ignored with a reason: 1" in out, "screen: an ignore with a reason is not counted"
         )
-        Path(d, "List.tsx").write_text("// ustack-ignore:\n<img src={logo} />\n")
+        Path(d, "List.tsx").write_text("// ubench-ignore:\n<img src={logo} />\n")
         want(py(d, "ui.py", "react", ".")[0] != 0, "screen: an ignore with no reason silenced a finding")
-        Path(d, "List.tsx").write_text("{/* ustack-ignore: */}\n<img src={logo} />\n")
+        Path(d, "List.tsx").write_text("{/* ubench-ignore: */}\n<img src={logo} />\n")
         want(py(d, "ui.py", "react", ".")[0] != 0, "screen: a comment closer passed as a reason")
         Path(d, "List.tsx").write_text(GOOD_SCREEN)
         Path(d, "a.css").write_text(
-            "a {}\n/* ustack-ignore: the parent draws the ring */\nb { outline: none }\n"
+            "a {}\n/* ubench-ignore: the parent draws the ring */\nb { outline: none }\n"
         )
         code, out = py(d, "ui.py", "slop", ".")
         want(
@@ -823,13 +823,13 @@ def screen_flow():
         code, out = py(d, "ui.py", "react", ".")
         want(code == 0 and "nothing to score" in out, "screen: react scored a repo that does not use react")
 
-    for skill, n in (("ustack-build", 2), ("ustack-build", 4), ("ustack-bug-hunter", 2)):
+    for skill, n in (("ubench-build", 2), ("ubench-build", 4), ("ubench-bug-hunter", 2)):
         text = phase(skill, n)
         want(
             "ui.py react" in text and "ui.py slop" in text,
             f"wiring: {skill} Phase {n} does not run both screen scans",
         )
-    audit = ref("ustack-build", "ui-audit.md")
+    audit = ref("ubench-build", "ui-audit.md")
     for mark in ("real-browser", "Contrast", "390", "44px", "No reason, no ignore"):
         want(mark in audit, f"wiring: ui-audit.md lacks '{mark}'")
 
@@ -838,7 +838,7 @@ def install_flow():
     with tempfile.TemporaryDirectory() as d:
         home = Path(d)
         (home / ".claude").mkdir()
-        cfg, skill = home / ".claude" / "settings.json", home / ".claude" / "skills" / "ustack-build"
+        cfg, skill = home / ".claude" / "settings.json", home / ".claude" / "skills" / "ubench-build"
         cmd = [sys.executable, str(HERE / "scripts" / "install.py")]
         run = lambda mode: subprocess.run(
             cmd + [mode], env={**os.environ, "HOME": d}, capture_output=True, text=True, check=False

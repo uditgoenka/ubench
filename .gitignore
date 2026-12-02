@@ -1,6 +1,6 @@
 __pycache__/
 *.pyc
 .DS_Store
-.ustack/
-/ustack-plan/
-/ustack-bug-hunter/
+.ubench/
+/ubench-plan/
+/ubench-bug-hunter/

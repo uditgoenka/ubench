@@ -148,7 +148,7 @@ MANIFESTS = {
     "deno.json",
     "bun.lockb",
 }
-NOT_PRODUCT = SKIP | {".git", ".ustack", "ustack-plan", "ustack-bug-hunter"}
+NOT_PRODUCT = SKIP | {".git", ".ubench", "ubench-plan", "ubench-bug-hunter"}
 
 
 def product(path):

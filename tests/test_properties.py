@@ -18,8 +18,8 @@ import scan
 import tracker
 import ui
 
-settings.register_profile("ustack", max_examples=200, deadline=None)
-settings.load_profile("ustack")
+settings.register_profile("ubench", max_examples=200, deadline=None)
+settings.load_profile("ubench")
 
 TEXT = st.text(max_size=40)
 FILLED = TEXT.filter(lambda s: s.strip())
@@ -459,7 +459,7 @@ def test_an_ignore_above_each_finding_hides_all_and_counts_each(mode, lines):
     marked = [
         l
         for n, row in enumerate(lines, 1)
-        for l in (["// ustack-ignore: checked"] if n in hit else []) + [row]
+        for l in (["// ubench-ignore: checked"] if n in hit else []) + [row]
     ]
     kept, ignored = findings(mode, marked)
     assert none == 0 and kept == [] and ignored == len(plain)
@@ -468,7 +468,7 @@ def test_an_ignore_above_each_finding_hides_all_and_counts_each(mode, lines):
 @given(MODES, BAD_LINES, BAD_LINES)
 def test_an_ignore_at_the_end_of_a_line_covers_that_line_only(mode, first, second):
     alone, _ = findings(mode, [second])
-    kept, _ = findings(mode, [first + "  // ustack-ignore: checked", second])
+    kept, _ = findings(mode, [first + "  // ubench-ignore: checked", second])
     assert [f[1] for f in kept] == [f[1] for f in alone]
 
 

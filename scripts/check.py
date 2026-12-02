@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["ustack-plan", "ustack-build", "ustack-bug-hunter", "ustack-convert"]
+SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert"]
 SHARED_SCRIPTS = [
     "climb.py",
     "star.py",
@@ -31,8 +31,8 @@ SHARED_REFS = [
     "score-keeper.md",
 ]
 PARTIAL = {
-    "safety.md": ["ustack-build", "ustack-bug-hunter"],
-    "ui-audit.md": ["ustack-build", "ustack-bug-hunter"],
+    "safety.md": ["ubench-build", "ubench-bug-hunter"],
+    "ui-audit.md": ["ubench-build", "ubench-bug-hunter"],
 }  # shared by some skills only
 MAX_LINES, MAX_BYTES, MAX_REF_LINES = 100, 6500, 160
 problems = []
@@ -163,17 +163,17 @@ RELEASE_FILES = [
     ".codex-plugin/plugin.json",
     ".agents/plugins/marketplace.json",
     "hooks/hooks.json",
-    "assets/ustack-banner.svg",
-    "assets/ustack-flow.svg",
+    "assets/ubench-banner.svg",
+    "assets/ubench-flow.svg",
 ]
 README_MARKS = [
-    "assets/ustack-banner.svg",
-    "assets/ustack-flow.svg",
+    "assets/ubench-banner.svg",
+    "assets/ubench-flow.svg",
     "## Examples",
-    "npx skills add uditgoenka/ustack",
-    "/plugin marketplace add uditgoenka/ustack",
-    "/plugin install ustack@ustack",
-    "codex plugin marketplace add uditgoenka/ustack",
+    "npx skills add uditgoenka/ubench",
+    "/plugin marketplace add uditgoenka/ubench",
+    "/plugin install ubench@ubench",
+    "codex plugin marketplace add uditgoenka/ubench",
     "license-Apache--2.0-",
 ]
 
@@ -201,7 +201,7 @@ def check_release():
         bad("a plugin manifest version differs from VERSION")
     hooks = (ROOT / "hooks/hooks.json").read_text() if (ROOT / "hooks/hooks.json").is_file() else ""
     for mode in ("stop", "pretool"):
-        if f'ustack-build/scripts/hook.py\\" {mode}' not in hooks:
+        if f'ubench-build/scripts/hook.py\\" {mode}' not in hooks:
             bad(f"hooks/hooks.json does not run hook.py {mode}")
     readme = (ROOT / "README.md").read_text() if (ROOT / "README.md").is_file() else ""
     for mark in README_MARKS:
@@ -213,7 +213,7 @@ def check_release():
 
 
 def check_terms():
-    path = os.environ.get("USTACK_DENYLIST", str(Path.home() / ".ustack-private" / "denylist.txt"))
+    path = os.environ.get("UBENCH_DENYLIST", str(Path.home() / ".ubench-private" / "denylist.txt"))
     if not os.path.isfile(path):
         print("NOTE no private term list found, term scan skipped")
         return
@@ -241,10 +241,10 @@ SCREEN_COVER = [
     ("react check", r"react score: 100"),
     ("ui slop check", r"ui score: 100"),
     ("score covers source only", r"rendered page"),
-    ("false positive needs a reason", r"ustack-ignore: \S"),
+    ("false positive needs a reason", r"ubench-ignore: \S"),
 ]
 OWN = {  # each SKILL.md itself must name these, not only a shared reference
-    "ustack-plan": [
+    "ubench-plan": [
         r"arch\.py check",
         r"machine\.py check",
         r"architecture",
@@ -252,7 +252,7 @@ OWN = {  # each SKILL.md itself must name these, not only a shared reference
         r"gates\.py plan",
         r"arch\.py fresh",
     ],
-    "ustack-build": [
+    "ubench-build": [
         r"arch\.py check",
         r"machine\.py check",
         r"climb\.py",
@@ -266,7 +266,7 @@ OWN = {  # each SKILL.md itself must name these, not only a shared reference
         r"Missing tools",
     ]
     + SCREEN_OWN,
-    "ustack-bug-hunter": [
+    "ubench-bug-hunter": [
         r"tracker\.py",
         r"machine\.py",
         r"climb\.py",
@@ -275,19 +275,19 @@ OWN = {  # each SKILL.md itself must name these, not only a shared reference
         r"Missing tools",
     ]
     + SCREEN_OWN,
-    "ustack-convert": [
+    "ubench-convert": [
         r"tracker\.py new plan",
         r"architecture-redesign",
         r"gates\.py redesign",
         r"arch\.py check",
         r"scan\.py shape",
         r"climb\.py init",
-        r"github\.com/uditgoenka/ustack",
+        r"github\.com/uditgoenka/ubench",
     ],
 }
 
 COVER = {
-    "ustack-plan": [
+    "ubench-plan": [
         ("brief contract", r"Outcome\W+Constraints\W+Non-goals\W+Acceptance criteria"),
         ("options carry their weak point", r"load-bearing assumption"),
         ("first failure", r"fails first"),
@@ -316,9 +316,9 @@ COVER = {
         ("plan score", r"plan problems"),
         ("keeper commands", r"climb\.py holdout"),
         ("done-checker", r"gates\.py"),
-        ("hand off", r"ustack-build"),
+        ("hand off", r"ubench-build"),
     ],
-    "ustack-build": SCREEN_COVER
+    "ubench-build": SCREEN_COVER
     + [
         ("inherited ledger is read before it runs", r"inherited ledger"),
         ("request is reread before the report", r"reread the request"),
@@ -356,7 +356,7 @@ COVER = {
         ("suppression audit", r"suppression"),
         ("keeper commands", r"climb\.py holdout"),
     ],
-    "ustack-bug-hunter": SCREEN_COVER
+    "ubench-bug-hunter": SCREEN_COVER
     + [
         ("numbered folder", r"tracker\.py new hunt"),
         ("bug ledger", r"tracker\.py bug"),
@@ -377,7 +377,7 @@ COVER = {
         ("secret handling", r"rotate"),
         ("keeper commands", r"climb\.py holdout"),
     ],
-    "ustack-convert": [
+    "ubench-convert": [
         ("numbered folder", r"tracker\.py new plan"),
         ("redesign folder", r"architecture-redesign"),
         ("redesign score", r"redesign problems"),
@@ -407,8 +407,8 @@ COVER = {
         ("plain reports", r"Simplified Technical English"),
         ("answer first", r"bottom line"),
         ("handover shape", r"SBAR"),
-        ("hands to plan", r"ustack-plan"),
-        ("hands to build", r"ustack-build"),
+        ("hands to plan", r"ubench-plan"),
+        ("hands to build", r"ubench-build"),
         ("keeper commands", r"climb\.py holdout"),
     ],
 }

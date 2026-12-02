@@ -37,7 +37,7 @@ The bar is `react score: 100/100` and `ui score: 100/100`. A score is 100 only w
 1. Highest cost first: high costs 10 points, medium 4, low 1.
 2. Open the line. Decide in one sentence: real, or false positive, and why.
 3. Real: fix the cause. A react `state` or `safety` finding gets a red test first where a test can show it.
-4. A false positive only: put `ustack-ignore: REASON` on the line or on the line above it. No reason, no ignore. The output counts every ignore, and the report names each one.
+4. A false positive only: put `ubench-ignore: REASON` on the line or on the line above it. No reason, no ignore. The output counts every ignore, and the report names each one.
 5. Run again until both read 100. Never delete a screen, a state or a check to reach the number.
 
 ## What the score does not cover

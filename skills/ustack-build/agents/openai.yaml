@@ -1,3 +1,0 @@
-interface:
-  display_name: "ustack-build"
-  short_description: "Build test-first in slices with a locked score, gates, explicit state machines, checked architecture and formal checks"

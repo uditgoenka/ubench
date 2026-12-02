@@ -12,8 +12,8 @@ import hook
 with tempfile.TemporaryDirectory() as d:
     root = Path(d)
     (root / ".git").mkdir()
-    (root / ".ustack").mkdir()
-    (root / ".ustack" / "active").write_text("GATES.md\n")
+    (root / ".ubench").mkdir()
+    (root / ".ubench" / "active").write_text("GATES.md\n")
     (root / "GATES.md").write_text("- [ ] G1: planted\n  RUN: test -f nothing\n  WANT: x\n")
     said = str(hook.stop({"cwd": d}))
 
