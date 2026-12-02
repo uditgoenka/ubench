@@ -14,7 +14,13 @@ SKILLS = ["ustack-plan", "ustack-build", "ustack-bug-hunter", "ustack-convert"]
 FAKE_GH = """#!/bin/sh
 case "$1" in
   auth) test -f "$FAKE_GH/login" ;;
-  api) if [ "$2" = "-X" ]; then echo put >> "$FAKE_GH/puts"; touch "$FAKE_GH/starred"; else test -f "$FAKE_GH/starred"; fi ;;
+  api)
+    if [ "$2" = "-X" ]; then
+      echo put >> "$FAKE_GH/puts"
+      touch "$FAKE_GH/starred"
+    else
+      test -f "$FAKE_GH/starred"
+    fi ;;
 esac
 """
 problems = []
@@ -25,7 +31,9 @@ def run(state, home, *args, gh=True):
     env = {**os.environ, "PATH": f"{path}:/usr/bin:/bin", "FAKE_GH": str(state), "USTACK_HOME": str(home)}
     if not STAR.is_file():
         return 1, ""
-    r = subprocess.run([sys.executable, str(STAR), *args], capture_output=True, text=True, env=env, check=False)
+    r = subprocess.run(
+        [sys.executable, str(STAR), *args], capture_output=True, text=True, env=env, check=False
+    )
     return r.returncode, r.stdout
 
 
@@ -57,7 +65,10 @@ want("star" in out.lower() and "yes" in out, "check does not ask once gh is logg
 # logged in, not starred: asks once, never twice, never stars by itself
 d, h = case(login=True)
 code, out = run(d, h, "check")
-want(code == 0 and "star" in out.lower() and "star.py yes" in out, "check does not print the ask with the yes command")
+want(
+    code == 0 and "star" in out.lower() and "star.py yes" in out,
+    "check does not print the ask with the yes command",
+)
 code, out = run(d, h, "check")
 want(out.strip() == "", "check asks a second time")
 want(not (d / "puts").exists(), "check starred without a yes")
@@ -78,9 +89,15 @@ want(code == 0 and out.strip() == "", "check is not silent without gh")
 
 for s in SKILLS:
     md = ROOT / "skills" / s / "SKILL.md"
-    want("star.py check" in md.read_text() and "star.py yes" in md.read_text(), f"{s}: SKILL.md has no star ask")
+    want(
+        "star.py check" in md.read_text() and "star.py yes" in md.read_text(),
+        f"{s}: SKILL.md has no star ask",
+    )
     copy = ROOT / "skills" / s / "scripts" / "star.py"
-    want(copy.is_file() and copy.read_bytes() == (STAR.read_bytes() if STAR.is_file() else b""), f"{s}: star.py not synced")
+    want(
+        copy.is_file() and copy.read_bytes() == (STAR.read_bytes() if STAR.is_file() else b""),
+        f"{s}: star.py not synced",
+    )
 
 for p in problems:
     print(p)
