@@ -11,12 +11,24 @@ export const HelloBar = () => (
   </a>
 )
 
-export function Sponsor() {
+const Ticket = ({ phoneAt }: { phoneAt: string }) => (
+  <picture>
+    <source
+      media={`(max-width: ${phoneAt})`}
+      srcSet="/60db-token-factory-banner-phone.svg"
+      width={640}
+      height={560}
+    />
+    <img src="/60db-token-factory-banner.svg" alt={ALT} width={1280} height={320} />
+  </picture>
+)
+
+export function Sponsor({ inset = false }: { inset?: boolean }) {
   return (
-    <section className="wrap sponsor" aria-label="Sponsor">
+    <section className={inset ? "sponsor" : "wrap sponsor"} aria-label="Sponsor" data-sponsor>
       <p className="eyebrow">Sponsored by</p>
-      <a href={SPONSOR}>
-        <img src="/60db-token-factory-banner.svg" alt={ALT} width={830} height={180} />
+      <a href={SPONSOR} rel="sponsored">
+        <Ticket phoneAt={inset ? "1100px" : "700px"} />
       </a>
     </section>
   )

@@ -39,13 +39,12 @@ const limit = (t: string) => (
 )
 
 const Top = () => (
-  <section className="wrap sec bench-page bench-hero">
+  <section className="wrap sec bench-page">
     <header className="sec-head">
       <p className="sec-n">Benchmark</p>
       <h1>{bench.title}</h1>
       <p className="lede">{bench.lede}</p>
     </header>
-    <Sponsor />
   </section>
 )
 
@@ -94,6 +93,7 @@ export default function Benchmark() {
     <>
       <JsonLd data={LD} />
       <Top />
+      <Sponsor />
       <Numbers />
       {chartSec(bench.charts.time, <BenchTimeline />)}
       {chartSec(bench.charts.cuts, <BenchCuts />)}

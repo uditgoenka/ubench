@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Code } from "../code"
 import { SITE, OG_IMAGES } from "../content"
 import { JsonLd } from "../json-ld"
+import { Sponsor } from "../sponsor"
 
 const title = "ubench guide: one feature through all four skills"
 const description =
@@ -68,6 +69,7 @@ export default function Guide() {
           Each step ends on a number a script printed, not on the agent saying it is done.
         </p>
       </section>
+      <Sponsor />
       <ol className="wrap guide-steps">
         {steps.map((s, i) => (
           <li key={s.name} className="guide-step">

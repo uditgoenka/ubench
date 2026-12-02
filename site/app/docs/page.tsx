@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Code } from "../code"
 import { installs, scripts, SITE, OG_IMAGES } from "../content"
 import { JsonLd } from "../json-ld"
+import { Sponsor } from "../sponsor"
 
 const title = "ubench docs"
 const description =
@@ -50,6 +51,7 @@ export default function Docs() {
           <p className="lede">
             Everything ubench needs is Python 3 and git. The scripts use the standard library only.
           </p>
+          <Sponsor inset />
 
           <h2 id="install">Install</h2>
           <p>Pick one way.</p>

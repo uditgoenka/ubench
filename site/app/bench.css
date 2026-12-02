@@ -101,22 +101,6 @@
   line-height: 1.05;
 }
 
-.bench-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
-  align-items: end;
-  gap: 48px;
-}
-
-.bench-hero .sec-head {
-  margin-bottom: 0;
-}
-
-.bench-hero .sponsor {
-  padding: 0;
-  text-align: left;
-}
-
 .bench-page .sec-head .lede {
   margin-top: 16px;
 }
@@ -430,10 +414,6 @@
   font-variant-numeric: tabular-nums;
 }
 @media (max-width: 900px) {
-  .bench-hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
-  }
   .bench-cols {
     grid-template-columns: minmax(0, 1fr);
   }

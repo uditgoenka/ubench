@@ -3,6 +3,7 @@ import Link from "next/link"
 import { Code } from "../code"
 import { SITE, skills, OG_IMAGES } from "../content"
 import { JsonLd } from "../json-ld"
+import { Sponsor } from "../sponsor"
 
 const title = "The four ubench skills"
 const description =
@@ -38,6 +39,7 @@ export default function Skills() {
           Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build.
         </p>
       </section>
+      <Sponsor />
       {skills.map((s) => (
         <section key={s.name} id={s.name} className="wrap block skill">
           <div className="skill-head">

@@ -93,9 +93,9 @@ export default function NotFound() {
         <Art />
       </section>
 
-      <Places />
-
       <Sponsor />
+
+      <Places />
     </div>
   )
 }

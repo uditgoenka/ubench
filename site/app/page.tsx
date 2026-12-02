@@ -62,9 +62,8 @@ export default function Home() {
     <>
       <JsonLd data={[APP_LD, FAQ_LD]} />
       <Hero />
-
-      <ProofStrip />
       <Sponsor />
+      <ProofStrip />
       <Catches />
       <TryIt />
       <InAction />
