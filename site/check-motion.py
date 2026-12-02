@@ -1,20 +1,38 @@
 #!/usr/bin/env python3
 """Motion rules for the site. Prints 'motion problems: N' and 'cases: K'."""
-import pathlib, re, sys
+
+import pathlib
+import re
+import sys
 
 APP = pathlib.Path(__file__).parent / "app"
-PRESS = [".btn", ".copy", ".tab", ".cta-btn", ".theme-switch", ".gh-pill", ".hello",
-         ".cmp-pills button", ".slop-tab", ".slop-switch", ".start-card", ".hero-ticket",
-         ".nf-place", ".bench-modes button", ".switch"]
+PRESS = [
+    ".btn",
+    ".copy",
+    ".tab",
+    ".cta-btn",
+    ".theme-switch",
+    ".gh-pill",
+    ".hello",
+    ".cmp-pills button",
+    ".slop-tab",
+    ".slop-switch",
+    ".start-card",
+    ".hero-ticket",
+    ".nf-place",
+    ".bench-modes button",
+    ".switch",
+]
 EASE = re.compile(r"cubic-bezier|\bease(-in|-out|-in-out)?\b|\blinear\b|var\(--ease")
 
 
 def rules(css):
-    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
     stack, buf, out = [], "", []
     for ch in css:
         if ch == "{":
-            stack.append(buf.strip()); buf = ""
+            stack.append(buf.strip())
+            buf = ""
         elif ch == "}":
             if buf.strip() and stack:
                 out.append((stack[:-1], stack[-1], buf.strip()))
@@ -52,8 +70,10 @@ def main():
                     problems.append(f"{name}: no easing '{part.strip()}' in {sel}")
     for p in PRESS:
         cases += 1
-        ok = any(re.search(re.escape(p) + r"(\[[^\]]*\])?:active", s) and "scale(0.9" in b
-                 for _, _, s, b in allrules)
+        ok = any(
+            re.search(re.escape(p) + r"(\[[^\]]*\])?:active", s) and "scale(0.9" in b
+            for _, _, s, b in allrules
+        )
         if not ok:
             problems.append(f"press: no :active scale on {p}")
     joined = "\n".join(s for _, _, s, _ in allrules)

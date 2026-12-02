@@ -28,7 +28,8 @@ problems = []
 
 def get(url):
     try:
-        with urllib.request.urlopen(url, timeout=20) as r:
+        # url is always built in this file from BASE; never user input.
+        with urllib.request.urlopen(url, timeout=20) as r:  # nosemgrep
             return r.status, r.headers.get("content-type", ""), r.read().decode("utf-8", "replace")
     except Exception as e:  # noqa: BLE001 - any failure is a problem to count
         return 0, "", str(e)

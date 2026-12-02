@@ -13,10 +13,16 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "shared" / "scripts"))
-import scan  # noqa: E402
-import ui  # noqa: E402
+import scan
+import ui
 
 PORT = 3997
+
+
+def local(path):
+    return f"http://127.0.0.1:{PORT}{path}"
+
+
 PAGES = ("/", "/slop", "/skills", "/docs", "/guide", "/benchmark")
 ORDER = ["hero", "proof-strip", "catches", "try", "in-action", "start", "why", "benchmark", "install"]
 problems, ran = [], 0
@@ -48,7 +54,8 @@ def real_rules():
 
 def fetch(path):
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{PORT}{path}", timeout=10) as r:
+        # Fixed local host and port; the path comes from PAGES in this file.
+        with urllib.request.urlopen(local(path), timeout=10) as r:  # nosemgrep
             return r.read().decode("utf-8", "replace")
     except Exception:  # noqa: BLE001 - a page that does not load is counted as a problem below
         return ""
@@ -57,7 +64,8 @@ def fetch(path):
 def missing(path):
     """Reads a page that should not exist: its status and its HTML."""
     try:
-        with urllib.request.urlopen(f"http://127.0.0.1:{PORT}{path}", timeout=10) as r:
+        # Fixed local host and port; the path comes from PAGES in this file.
+        with urllib.request.urlopen(local(path), timeout=10) as r:  # nosemgrep
             return r.status, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
         return e.code, e.read().decode("utf-8", "replace")
@@ -77,7 +85,9 @@ def not_found(status, html):
 
 def load():
     """Builds through check.py, then serves the build once and reads every page."""
-    base = subprocess.run([sys.executable, str(HERE / "check.py")], cwd=HERE, capture_output=True, text=True, check=False)
+    base = subprocess.run(
+        [sys.executable, str(HERE / "check.py")], cwd=HERE, capture_output=True, text=True, check=False
+    )
     m = re.search(r"site problems: (\d+)", base.stdout)
     need(bool(m), "check.py printed no count")
     need(bool(m) and m.group(1) == "0", "check.py: " + (m.group(0) if m else "no result"))
@@ -101,9 +111,9 @@ def load():
 
 def every_page(path, html):
     need(bool(html), f"{path} did not load")
-    count(html, r'data-active-nav', 1, f"{path} active nav dot")
+    count(html, r"data-active-nav", 1, f"{path} active nav dot")
     count(html, r'aria-current="page"', 1, f"{path} current page link")
-    count(html, r'data-gh-pill', 1, f"{path} GitHub pill")
+    count(html, r"data-gh-pill", 1, f"{path} GitHub pill")
     count(html, r'href="/slop"', 1, f"{path} link to /slop")
     count(html, r'href="/benchmark"', 1, f"{path} link to /benchmark")
 
@@ -126,7 +136,10 @@ def home(html):
 
     mini = html.find("data-hero-sponsor")
     need(bool(re.search(r"<a[^>]*data-hero-sponsor", html)), "home hero has no sponsor ticket")
-    need(html.find("data-hero=") < mini < html.find("data-proof-strip="), "home sponsor ticket is not inside the hero")
+    need(
+        html.find("data-hero=") < mini < html.find("data-proof-strip="),
+        "home sponsor ticket is not inside the hero",
+    )
     count(html, r"data-compare", 1, "before and after slider")
     count(html, r'type="range"', 1, "slider range input")
     count(html, r"data-skill-pill", 4, "skill pills under the slider")
@@ -143,7 +156,13 @@ def home(html):
 
 
 def slop(html, sitemap):
-    for mark in ('<html lang="en"', 'name="description"', 'property="og:title"', "application/ld+json", "<h1"):
+    for mark in (
+        '<html lang="en"',
+        'name="description"',
+        'property="og:title"',
+        "application/ld+json",
+        "<h1",
+    ):
         need(mark in html, f"/slop lacks {mark}")
     need('rel="canonical" href="https://ubench.dev/slop"' in html, "/slop canonical link")
     need("<loc>https://ubench.dev/slop</loc>" in sitemap, "/slop is not in the sitemap")
