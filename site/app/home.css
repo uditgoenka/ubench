@@ -443,6 +443,42 @@
     font-size: 15px;
   }
 }
+@keyframes list-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .proof-grid > *,
+    .catch-grid > *,
+    .start-grid > *,
+    .why-list > * {
+      animation: list-in var(--ease-out) both;
+      animation-timeline: view();
+      animation-range: entry var(--d, 0%) entry calc(var(--d, 0%) + 55%);
+    }
+    .proof-grid > :nth-child(2),
+    .catch-grid > :nth-child(2),
+    .start-grid > :nth-child(2),
+    .why-list > :nth-child(2) {
+      --d: 6%;
+    }
+    .proof-grid > :nth-child(3),
+    .catch-grid > :nth-child(3),
+    .start-grid > :nth-child(3),
+    .why-list > :nth-child(3) {
+      --d: 12%;
+    }
+    .proof-grid > :nth-child(n + 4),
+    .catch-grid > :nth-child(n + 4),
+    .start-grid > :nth-child(n + 4),
+    .why-list > :nth-child(n + 4) {
+      --d: 18%;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .switch,
   .switch-track::after,

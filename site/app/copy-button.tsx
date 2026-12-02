@@ -12,8 +12,13 @@ export function CopyButton({ text }: { text: string }) {
   }
 
   return (
-    <Button className="copy" onClick={copy}>
-      {done ? "Copied" : "Copy"}
+    <Button className="copy" onClick={copy} data-done={done || undefined}>
+      <span className="copy-label" aria-hidden={done}>
+        Copy
+      </span>
+      <span className="copy-label" aria-hidden={!done}>
+        Copied
+      </span>
     </Button>
   )
 }

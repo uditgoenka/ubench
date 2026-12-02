@@ -112,6 +112,25 @@ pre code {
 .copy:active {
   transform: scale(0.97);
 }
+.copy {
+  display: inline-grid;
+  justify-items: center;
+}
+.copy-label {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms ease,
+    filter 160ms ease;
+}
+.copy-label + .copy-label,
+.copy[data-done] .copy-label:first-child {
+  opacity: 0;
+  filter: blur(2px);
+}
+.copy[data-done] .copy-label + .copy-label {
+  opacity: 1;
+  filter: none;
+}
 @media (hover: hover) and (pointer: fine) {
   .btn:hover {
     border-color: var(--accent3);
@@ -176,6 +195,12 @@ pre code {
   background: var(--accent);
   border-color: var(--accent);
 }
+.tab-panel {
+  transition: opacity 180ms var(--ease-out);
+}
+.tab-panel[data-starting-style] {
+  opacity: 0;
+}
 .tab-panel p {
   margin-top: 10px;
 }
@@ -213,6 +238,15 @@ pre code {
   font-size: 1.4rem;
   transition: transform 200ms var(--ease-out);
 }
+.faq-a {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+.faq-a[data-starting-style] {
+  opacity: 0;
+  transform: translateY(-4px);
+}
 .faq-a p {
   margin: 0 0 18px;
   color: var(--muted);
@@ -233,6 +267,17 @@ pre code {
   .copy,
   .tab {
     transition: none;
+  }
+  .faq-a,
+  .tab-panel {
+    transition: opacity 150ms ease;
+  }
+  .faq-a[data-starting-style] {
+    transform: none;
+  }
+  .copy-label + .copy-label,
+  .copy[data-done] .copy-label:first-child {
+    filter: none;
   }
   .curves img {
     animation: none;
