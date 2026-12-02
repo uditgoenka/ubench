@@ -103,6 +103,15 @@ d, h = case(login=True, starred=True)
 code, out = run(d, h, "check")
 want(code == 0 and out.strip() == "", "check asks when already starred")
 
+# nobody answers: asked or shown at most 3 times, then silent
+for login, cmd in ((True, "star.py yes"), (False, "star.py asked")):
+    d, h = case(login=login)
+    outs = [run(d, h, "check")[1] for _ in range(4)]
+    want(
+        all(cmd in o for o in outs[:3]) and outs[3].strip() == "",
+        f"check is not silent after 3 unanswered asks (logged in: {login})",
+    )
+
 # no gh at all: shows the link, exit 0
 d, h = case()
 code, out = run(d, h, "check", gh=False)
