@@ -53,7 +53,7 @@ def self_test():
             '#!/bin/sh\ncase "$1" in\n  auth) test -f "$S/login" ;;\n'
             '  api) if [ "$2" = "-X" ]; then touch "$S/starred"\n'
             '    else test -f "$S/starred"\n'
-            '    fi ;;\nesac\n'
+            "    fi ;;\nesac\n"
         )
         fake.chmod(0o755)
         os.environ.update(PATH=f"{d}:/usr/bin:/bin", S=str(d), USTACK_HOME=str(d / "home"))
