@@ -7,6 +7,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -53,6 +54,26 @@ def fetch(path):
         return ""
 
 
+def missing(path):
+    """Reads a page that should not exist: its status and its HTML."""
+    try:
+        with urllib.request.urlopen(f"http://127.0.0.1:{PORT}{path}", timeout=10) as r:
+            return r.status, r.read().decode("utf-8", "replace")
+    except urllib.error.HTTPError as e:
+        return e.code, e.read().decode("utf-8", "replace")
+    except Exception:  # noqa: BLE001 - counted as a problem below
+        return 0, ""
+
+
+def not_found(status, html):
+    need(status == 404, f"a missing page answers {status}, want 404")
+    count(html, r"data-notfound", 1, "404 page body")
+    count(html, r"data-gh-pill", 1, "404 page header")
+    count(html, r"data-notfound-link", 4, "404 page links to real pages")
+    need("https://60db.ai/token-factory" in html, "404 page lacks the sponsor link")
+    need("npx skills add uditgoenka/ubench" in html, "404 page lacks the install command")
+
+
 def load():
     """Builds through check.py, then serves the build once and reads every page."""
     base = subprocess.run([sys.executable, str(HERE / "check.py")], cwd=HERE, capture_output=True, text=True, check=False)
@@ -69,6 +90,7 @@ def load():
                 break
             time.sleep(1)
         pages = {p: fetch(p) for p in PAGES}
+        pages["404"] = missing("/no-such-page-here")
         links = set(re.findall(r'href="(/_next/static/[^"]+\.css)"', pages["/"]))
         return pages, fetch("/sitemap.xml"), "".join(fetch(h) for h in links)
     finally:
@@ -126,6 +148,7 @@ def slop(html, sitemap):
 
 def main():
     pages, sitemap, css = load()
+    not_found(*pages.pop("404"))
     for path, html in pages.items():
         every_page(path, html)
     home(pages["/"])
@@ -136,7 +159,7 @@ def main():
     count(pages["/docs"], r"data-doc-menu", 1, "/docs side menu")
     count(pages["/docs"], r"data-script=", 9, "/docs script cards")
     count(pages["/guide"], r"data-guide-step=", 4, "/guide steps")
-    need("Alumni" in css and "Albert" in css, "the two fonts are not in the CSS")
+    need("satoshi" in css.lower(), "the Satoshi font is not in the CSS")
 
     for p in problems:
         print(p)
