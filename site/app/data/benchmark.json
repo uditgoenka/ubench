@@ -61,7 +61,7 @@
   "limits": {
     "title": "What these numbers do not prove",
     "items": [
-      "This is one project. There is no control group, so the numbers do not compare ubench with any other tool.",
+      "This is one project. There is no control group, so the numbers do not compare ubench with any other\u00a0tool.",
       "The rebuild used the method by hand: a red check first, a locked score, and an undo for every loss. The ubench skills package that method. They came after.",
       "Fixed is the status in the table. Only 195 rows carry the stronger mark.",
       "The table is private. Only the totals are published here, and you cannot audit them."
