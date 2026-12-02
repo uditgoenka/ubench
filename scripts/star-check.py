@@ -87,6 +87,13 @@ d, h = case()
 code, out = run(d, h, "check", gh=False)
 want(code == 0 and out.strip() == "", "check is not silent without gh")
 
+# marker folder not writable (sandboxed home): silent, exit 0
+d, h = case(login=True)
+(d / "ro").mkdir()
+(d / "ro").chmod(0o555)
+code, out = run(d, d / "ro" / "home", "check")
+want(code == 0 and out.strip() == "", "check is not silent when the marker folder is not writable")
+
 for s in SKILLS:
     md = ROOT / "skills" / s / "SKILL.md"
     want(
@@ -101,5 +108,5 @@ for s in SKILLS:
 
 for p in problems:
     print(p)
-print(f"star ran: {6 + 2 * len(SKILLS)}")
+print(f"star ran: {7 + 2 * len(SKILLS)}")
 print(f"star problems: {len(problems)}")
