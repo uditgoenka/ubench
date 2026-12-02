@@ -10,7 +10,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ![Version](https://img.shields.io/badge/version-0.1.0-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
-[Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
+[Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
 <sub>Sponsored</sub><br>
 <a href="https://60db.ai/token-factory"><img src="assets/60db-token-factory-banner.svg" alt="60dB Token Factory: unlimited tokens, one flat price, no token metering" width="830"></a>
