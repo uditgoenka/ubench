@@ -16,8 +16,8 @@
   background: var(--panel);
 }
 
-.bench-stat:last-child:nth-child(4n + 3) {
-  grid-column: span 2;
+.bench-three {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .bench-n {
@@ -60,10 +60,6 @@
   fill: var(--accent);
 }
 
-.bb-rejected {
-  fill: var(--muted);
-}
-
 .bb-open {
   fill: var(--line2);
 }
@@ -93,10 +89,6 @@
   background: var(--accent);
 }
 
-.bench-key .bk-rejected::before {
-  background: var(--muted);
-}
-
 .bench-key b {
   color: var(--text);
   font-variant-numeric: tabular-nums;
@@ -109,7 +101,7 @@
   line-height: 1.05;
 }
 
-.bench-page .lede {
+.bench-page .sec-head .lede {
   margin-top: 16px;
 }
 

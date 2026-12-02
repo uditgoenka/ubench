@@ -43,7 +43,7 @@ const Top = () => (
       <h1>{bench.title}</h1>
       <p className="lede">{bench.lede}</p>
     </header>
-    <BenchStats take={bench.stats.length} />
+    <BenchStats take={bench.stats.length} cols="three" />
     <BenchChart />
   </section>
 )

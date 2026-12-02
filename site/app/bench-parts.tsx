@@ -12,8 +12,8 @@ const stat = (s: Stat) => (
   </li>
 )
 
-export const BenchStats = ({ take }: { take: number }) => (
-  <ul className="bench-grid">{bench.stats.slice(0, take).map(stat)}</ul>
+export const BenchStats = ({ take, cols }: { take: number; cols: string }) => (
+  <ul className={"bench-grid bench-" + cols}>{bench.stats.slice(0, take).map(stat)}</ul>
 )
 
 const W = 1000

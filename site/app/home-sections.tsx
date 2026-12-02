@@ -199,7 +199,7 @@ export const Why = () => (
 
 export const Benchmark = () => (
   <Sec mark="benchmark" head={bench} n="07">
-    <BenchStats take={4} />
+    <BenchStats take={4} cols="four" />
     <p className="bench-more">
       <Link href="/benchmark" className="text-link">
         {bench.more}

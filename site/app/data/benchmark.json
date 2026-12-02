@@ -18,19 +18,14 @@
       "note": "The row holds the score line. This is a lower bound."
     },
     {
-      "n": "51",
-      "label": "rejected with evidence",
-      "note": "False alarms and claims nobody could reproduce."
-    },
-    {
       "n": "195",
       "label": "marked verified, merged or deployed",
       "note": "The stronger mark on a fixed row."
     },
     {
-      "n": "33",
-      "label": "left open or by design",
-      "note": "Blocked, deferred, or a decision for the owner."
+      "n": "84",
+      "label": "not marked fixed",
+      "note": "Closed as not a bug, a false alarm, not reproduced or an owner decision. A few are still open."
     },
     {
       "n": "6",
@@ -47,14 +42,9 @@
         "label": "Marked fixed"
       },
       {
-        "key": "rejected",
-        "n": 51,
-        "label": "Rejected with evidence"
-      },
-      {
         "key": "open",
-        "n": 33,
-        "label": "Open or by design"
+        "n": 84,
+        "label": "Not marked fixed"
       }
     ]
   },
@@ -63,7 +53,7 @@
     "steps": [
       "Each finding is one row in a tracker table: how it was reproduced, the fix, and the score line.",
       "A script reads the table. It keeps a row only if its id and its columns are valid.",
-      "165 rows are left out: 145 belong to two other projects, and 20 have broken columns.",
+      "165 rows are left out: 145 belong to other work, and 20 have broken columns.",
       "A row counts as fixed only if its status starts with the word fixed.",
       "A row counts in the 298 only if its score text shows a number that went to 0."
     ]
