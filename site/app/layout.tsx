@@ -1,5 +1,5 @@
 import type { Metadata } from "next"
-import { Albert_Sans, Alumni_Sans } from "next/font/google"
+import localFont from "next/font/local"
 import { OG_IMAGES, SITE } from "./content"
 import inline from "./data/inline.json"
 import { Footer } from "./footer"
@@ -8,8 +8,12 @@ import "./legacy.css"
 import { Header } from "./header"
 import { Pixel } from "./pixel"
 
-const display = Alumni_Sans({ subsets: ["latin"], variable: "--font-display", display: "swap" })
-const body = Albert_Sans({ subsets: ["latin"], variable: "--font-body", display: "swap" })
+const satoshi = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
+  weight: "300 900",
+  variable: "--font-satoshi",
+  display: "swap",
+})
 
 const THEME = { __html: inline.theme }
 
@@ -30,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={display.variable + " " + body.variable} suppressHydrationWarning>
+    <html lang="en" className={satoshi.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={THEME} /* ubench-ignore: a fixed string */ />
       </head>
