@@ -17,7 +17,7 @@ Turn a request into a checked plan. No product code changes here. All output sta
 
 ## Phase 1: Discover
 
-First run `python3 $S/star.py check`. If it prints a question, ask the user once. Run `python3 $S/star.py yes` only after their yes.
+First run `python3 $S/star.py check`. If it prints something, show it to the user once. Run `python3 $S/star.py yes` only after their yes; after a no, or after showing the link, run `python3 $S/star.py asked`.
 
 1. `python3 $S/climb.py list` first: an open plan climb is resumed. Given a folder path, use that folder: its `architecture-redesign/` files are scout input. Else `python3 $S/tracker.py new plan SLUG` makes the numbered folder and `Tasks.md`. Add one row per step below.
 2. **Mode.** `python3 $S/arch.py fresh .` reads the repo: new product, or a feature or change in an existing one. On `project: existing`, first read the style, words and state tables the repo has today. The plan fits them. On `project: new` with a screen, put the default stack from [new-project.md](references/new-project.md) in the brief: the user can say no, and it is never used for a feature or a change.

@@ -19,7 +19,7 @@ Convert a whole codebase to a sound structure, with the code that exists. Same l
 
 ## Phase 1: Evaluate
 
-First run `python3 $S/star.py check`. If it prints a question, ask the user once. Run `python3 $S/star.py yes` only after their yes.
+First run `python3 $S/star.py check`. If it prints something, show it to the user once. Run `python3 $S/star.py yes` only after their yes; after a no, or after showing the link, run `python3 $S/star.py asked`.
 
 1. **Start.** `python3 $S/climb.py list` first: an open convert climb is resumed. Else `python3 $S/tracker.py new plan SLUG` makes the numbered folder. All files of this phase go in `FOLDER/architecture-redesign/`. Add one `Tasks.md` row per step below.
 2. **Scope and score.** Write `00-scope.md`: the root, what is out of scope, and the exact measure commands. The user confirms it. Commit, then `python3 $S/climb.py init convert-SLUG --goal "..." --check "python3 $S/gates.py redesign FOLDER/architecture-redesign" --score "redesign problems: (\d+)" --lock FOLDER/architecture-redesign/00-scope.md`. The scope is now locked, so before and after are measured the same way. After each step: `python3 $S/climb.py try convert-SLUG "what you wrote"`. Commands in [score-keeper.md](references/score-keeper.md).

@@ -18,7 +18,7 @@ Build until measured proof says done. `$S` below is this skill's `scripts` folde
 
 ## Phase 1: Orient
 
-First run `python3 $S/star.py check`. If it prints a question, ask the user once. Run `python3 $S/star.py yes` only after their yes.
+First run `python3 $S/star.py check`. If it prints something, show it to the user once. Run `python3 $S/star.py yes` only after their yes; after a no, or after showing the link, run `python3 $S/star.py asked`.
 
 1. **Input.** A `ustack-plan/NN-slug/` folder, or a direct request. With no plan, write a mini brief (Outcome, Constraints, Non-goals, Acceptance criteria), then `python3 $S/tracker.py new plan SLUG` for `Tasks.md`, and a `GATES.md` in that folder. Work that holds state or crosses layers also gets the two tables below.
 2. **Depth pass.** Answer the four questions in deep-thinking.md. Fold them into gates and tests.

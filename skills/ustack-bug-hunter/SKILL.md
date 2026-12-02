@@ -18,7 +18,7 @@ Find real bugs, prove each one, fix each one with proof. Each run has its own fo
 
 ## Phase 1: Scope and map
 
-First run `python3 $S/star.py check`. If it prints a question, ask the user once. Run `python3 $S/star.py yes` only after their yes.
+First run `python3 $S/star.py check`. If it prints something, show it to the user once. Run `python3 $S/star.py yes` only after their yes; after a no, or after showing the link, run `python3 $S/star.py asked`.
 
 1. `python3 $S/climb.py list` first: an open hunt is resumed. Else `python3 $S/tracker.py new hunt SLUG` makes the folder, `Tasks.md` and `bugs.csv`. Add one row per phase.
 2. **Depth pass.** Answer the four questions in [deep-thinking.md](references/deep-thinking.md): what a top bug hunter would do here, and the rawest sources (stored data, logs, the write paths, version history), not summaries.
