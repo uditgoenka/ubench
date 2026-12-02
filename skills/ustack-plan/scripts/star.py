@@ -28,8 +28,11 @@ def check():
     m = marker()
     if m.exists() or gh("auth", "status") != 0:
         return ""
-    m.parent.mkdir(parents=True, exist_ok=True)
-    m.touch()  # asked once, even if the answer is no
+    try:
+        m.parent.mkdir(parents=True, exist_ok=True)
+        m.touch()  # asked once, even if the answer is no
+    except OSError:
+        return ""  # cannot remember the ask, so never ask
     if gh("api", API) == 0:
         return ""
     return (
