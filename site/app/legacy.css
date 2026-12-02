@@ -180,7 +180,7 @@ pre code {
   gap: 32px;
   align-items: center;
 }
-.split > div {
+.split > div:not(.code) {
   display: grid;
   gap: 14px;
 }
