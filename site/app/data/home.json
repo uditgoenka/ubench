@@ -8,11 +8,11 @@
         "says": "Keeps the score",
         "lines": [
           {
-            "text": "$ climb.py try ubench-impeccable",
+            "text": "$ climb.py try ubench-wrap",
             "tone": "dim"
           },
           {
-            "text": "KEPT step 4: 37.",
+            "text": "KEPT step 2: 0.",
             "tone": "ok"
           }
         ]
