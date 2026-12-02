@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import type { ReactNode } from "react"
+import { BenchCuts, BenchTimeline } from "../bench-charts"
 import { BenchChart, BenchStats } from "../bench-parts"
 import { OG_IMAGES, SITE } from "../content"
 import bench from "../data/benchmark.json"
@@ -37,14 +39,30 @@ const limit = (t: string) => (
 )
 
 const Top = () => (
-  <section className="wrap sec bench-page">
+  <section className="wrap sec bench-page bench-hero">
     <header className="sec-head">
       <p className="sec-n">Benchmark</p>
       <h1>{bench.title}</h1>
       <p className="lede">{bench.lede}</p>
     </header>
+    <Sponsor />
+  </section>
+)
+
+const Numbers = () => (
+  <section className="wrap sec">
     <BenchStats take={bench.stats.length} cols="three" />
     <BenchChart />
+  </section>
+)
+
+const chartSec = (part: { title: string; lede: string }, body: ReactNode) => (
+  <section className="wrap sec">
+    <header className="sec-head">
+      <h2>{part.title}</h2>
+      <p className="lede">{part.lede}</p>
+    </header>
+    {body}
   </section>
 )
 
@@ -76,7 +94,9 @@ export default function Benchmark() {
     <>
       <JsonLd data={LD} />
       <Top />
-      <Sponsor />
+      <Numbers />
+      {chartSec(bench.charts.time, <BenchTimeline />)}
+      {chartSec(bench.charts.cuts, <BenchCuts />)}
       <Method />
       <Limits />
     </>

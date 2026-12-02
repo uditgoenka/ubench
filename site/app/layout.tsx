@@ -7,6 +7,7 @@ import "./globals.css"
 import "./legacy.css"
 import { Header } from "./header"
 import { Pixel } from "./pixel"
+import { HelloBar } from "./sponsor"
 
 const satoshi = localFont({
   src: "./fonts/Satoshi-Variable.woff2",
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={THEME} /* ubench-ignore: a fixed string */ />
       </head>
       <body>
+        <HelloBar />
         <Header />
         <main>{children}</main>
         <Footer />

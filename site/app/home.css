@@ -30,6 +30,16 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+.window pre {
+  padding: 14px 12px;
+  font-size: 12px;
+}
+.proof-card pre span,
+.window pre span {
+  display: block;
+  padding-left: 2ch;
+  text-indent: -2ch;
+}
 .t-dim {
   color: var(--term-dim);
 }

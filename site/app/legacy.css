@@ -10,6 +10,13 @@ td code {
   border: 1px solid var(--line);
   border-radius: 6px;
   padding: 0.1em 0.35em;
+  overflow-wrap: anywhere;
+}
+pre code {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
 }
 .row {
   display: flex;
@@ -94,10 +101,10 @@ td code {
   flex: 1;
   min-width: 0;
   padding: 16px 18px;
-  overflow-x: auto;
   font: 0.9rem/1.6 var(--mono);
   color: var(--accent2);
-  white-space: pre;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .copy {
   flex: none;
@@ -128,7 +135,8 @@ td code {
 }
 
 .block {
-  padding: 64px 24px;
+  padding-top: 64px;
+  padding-bottom: 64px;
   border-top: 1px solid var(--line);
 }
 .grid4 {
@@ -249,7 +257,8 @@ td code {
 }
 
 .page-head {
-  padding: 80px 24px 32px;
+  padding-top: 80px;
+  padding-bottom: 32px;
 }
 .skill {
   scroll-margin-top: 80px;
@@ -264,7 +273,7 @@ td code {
   color: var(--accent2);
   font-size: 0.8em;
 }
-.phases {
+.skill-phases {
   list-style: none;
   padding: 0;
   margin: 20px 0 28px;
@@ -272,7 +281,7 @@ td code {
   flex-wrap: wrap;
   gap: 8px;
 }
-.phases li {
+.skill-phases li {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -281,7 +290,7 @@ td code {
   border-radius: 999px;
   font-size: 0.92rem;
 }
-.phases span {
+.skill-phases span {
   display: grid;
   place-items: center;
   width: 24px;
@@ -316,18 +325,18 @@ td code {
   transform: rotate(-45deg);
 }
 
-.steps {
+.guide-steps {
   list-style: none;
   padding-bottom: 32px;
 }
-.step {
+.guide-step {
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 56px minmax(0, 1fr);
   gap: 20px;
   padding: 32px 0;
   border-top: 1px solid var(--line);
 }
-.step .num {
+.guide-step .num {
   width: 44px;
   height: 44px;
   display: grid;
@@ -337,10 +346,10 @@ td code {
   color: var(--accent);
   font: 1.2rem var(--serif);
 }
-.step h2 {
+.guide-step h2 {
   font-size: 1.5rem;
 }
-.step .code {
+.guide-step .code {
   margin-top: 12px;
 }
 

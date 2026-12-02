@@ -9,8 +9,13 @@ export const Logo = () => (
 )
 
 export const Brand = () => (
-  <Link href="/" className="brand" aria-label="ubench home">
-    <Logo />
-    <span>ubench</span>
-  </Link>
+  <span className="brand-wrap">
+    <Link href="/" className="brand" aria-label="ubench home">
+      <Logo />
+      <span>ubench</span>
+    </Link>
+    <a className="brand-by" href="https://x.com/iuditg" target="_blank" rel="noopener noreferrer">
+      by @iuditg
+    </a>
+  </span>
 )

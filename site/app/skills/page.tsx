@@ -47,7 +47,7 @@ export default function Skills() {
             </h2>
           </div>
           <p className="lede">{s.line}</p>
-          <ol className="phases">
+          <ol className="skill-phases">
             {s.phases.map((p, i) => (
               <li key={p}>
                 <span>{i + 1}</span>

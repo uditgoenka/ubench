@@ -68,9 +68,9 @@ export default function Guide() {
           Each step ends on a number a script printed, not on the agent saying it is done.
         </p>
       </section>
-      <ol className="wrap steps">
+      <ol className="wrap guide-steps">
         {steps.map((s, i) => (
-          <li key={s.name} className="step">
+          <li key={s.name} className="guide-step">
             <span className="num">{i + 1}</span>
             <div>
               <h2>{s.name}</h2>

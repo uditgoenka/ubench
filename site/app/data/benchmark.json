@@ -5,7 +5,7 @@
     {
       "n": "493",
       "label": "findings logged",
-      "note": "One row per finding. Table kept from 16 Nov to 1 Dec 2026."
+      "note": "One row per finding. The table was kept for 16 days."
     },
     {
       "n": "409",
@@ -67,5 +67,171 @@
       "The table is private. Only the totals are published here, and you cannot audit them."
     ]
   },
-  "more": "Read the method and the limits"
+  "more": "Read the method and the limits",
+  "days": [
+    {
+      "t": 0,
+      "label": "Day 1",
+      "logged": 126,
+      "fixed": 104
+    },
+    {
+      "t": 1,
+      "label": "Day 2",
+      "logged": 146,
+      "fixed": 123
+    },
+    {
+      "t": 2,
+      "label": "Day 3",
+      "logged": 170,
+      "fixed": 147
+    },
+    {
+      "t": 3,
+      "label": "Day 4",
+      "logged": 190,
+      "fixed": 166
+    },
+    {
+      "t": 4,
+      "label": "Day 5",
+      "logged": 205,
+      "fixed": 181
+    },
+    {
+      "t": 5,
+      "label": "Day 6",
+      "logged": 278,
+      "fixed": 241
+    },
+    {
+      "t": 11,
+      "label": "Day 12",
+      "logged": 418,
+      "fixed": 370
+    },
+    {
+      "t": 12,
+      "label": "Day 13",
+      "logged": 420,
+      "fixed": 372
+    },
+    {
+      "t": 13,
+      "label": "Day 14",
+      "logged": 454,
+      "fixed": 376
+    },
+    {
+      "t": 14,
+      "label": "Day 15",
+      "logged": 489,
+      "fixed": 406
+    },
+    {
+      "t": 15,
+      "label": "Day 16",
+      "logged": 493,
+      "fixed": 409
+    }
+  ],
+  "proof": [
+    {
+      "key": "score",
+      "label": "Score line reached 0",
+      "n": 298,
+      "of": 409
+    },
+    {
+      "key": "verified",
+      "label": "Marked verified, merged or deployed",
+      "n": 195,
+      "of": 409
+    }
+  ],
+  "why": [
+    {
+      "key": "unproven",
+      "label": "Not reproduced, or no evidence",
+      "n": 32,
+      "of": 84
+    },
+    {
+      "key": "design",
+      "label": "Not a bug, or by design",
+      "n": 16,
+      "of": 84
+    },
+    {
+      "key": "outside",
+      "label": "Cause outside this code",
+      "n": 12,
+      "of": 84
+    },
+    {
+      "key": "open",
+      "label": "Open, or status not clear",
+      "n": 9,
+      "of": 84
+    },
+    {
+      "key": "false",
+      "label": "False alarm",
+      "n": 8,
+      "of": 84
+    },
+    {
+      "key": "decided",
+      "label": "Left as it is by decision",
+      "n": 7,
+      "of": 84
+    }
+  ],
+  "layers": [
+    {
+      "key": "server",
+      "label": "Server code",
+      "n": 348,
+      "of": 403
+    },
+    {
+      "key": "screen",
+      "label": "Screen code",
+      "n": 53,
+      "of": 72
+    },
+    {
+      "key": "other",
+      "label": "Other services, tools and test setup",
+      "n": 8,
+      "of": 18
+    }
+  ],
+  "charts": {
+    "time": {
+      "title": "How the table grew",
+      "lede": "The table has 11 saved versions. A script counted each version the same way.",
+      "scrub": "Step through the saved versions",
+      "gap": "no saved version",
+      "table": "Show the numbers as a table",
+      "note": "The table began with 126 rows already in it. No version was saved between day 6 and day 12, so the line across the grey band is a straight guess."
+    },
+    "cuts": {
+      "title": "Three cuts of the same table",
+      "lede": "Each bar comes from the same script. Switch between counts and shares."
+    },
+    "proof": {
+      "title": "How strong is fixed?",
+      "note": "Each bar is a part of the 409 fixed rows. The two parts overlap."
+    },
+    "why": {
+      "title": "Why 84 were not fixed",
+      "note": "Each row falls in one group. The script reads its status text."
+    },
+    "layer": {
+      "title": "Where the findings were",
+      "note": "The dark part is what was marked fixed."
+    }
+  }
 }
