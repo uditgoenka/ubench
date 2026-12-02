@@ -61,7 +61,10 @@ def want(ok, msg):
 d, h = case()
 code, out = run(d, h, "check")
 want(
-    code == 0 and "github.com/uditgoenka/ustack" in out and "star.py asked" in out and "star.py yes" not in out,
+    code == 0
+    and "github.com/uditgoenka/ustack" in out
+    and "star.py asked" in out
+    and "star.py yes" not in out,
     "check does not show the link when gh is not logged in",
 )
 want(not (h / "star-asked").exists(), "check marked asked before the link was shown")
