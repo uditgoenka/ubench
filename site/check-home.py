@@ -17,8 +17,8 @@ import scan  # noqa: E402
 import ui  # noqa: E402
 
 PORT = 3997
-PAGES = ("/", "/slop", "/skills", "/docs", "/guide")
-ORDER = ["hero", "proof-strip", "catches", "try", "in-action", "start", "why", "install"]
+PAGES = ("/", "/slop", "/skills", "/docs", "/guide", "/benchmark")
+ORDER = ["hero", "proof-strip", "catches", "try", "in-action", "start", "why", "benchmark", "install"]
 problems, ran = [], 0
 
 
@@ -104,6 +104,7 @@ def every_page(path, html):
     count(html, r'aria-current="page"', 1, f"{path} current page link")
     count(html, r'data-gh-pill', 1, f"{path} GitHub pill")
     count(html, r'href="/slop"', 1, f"{path} link to /slop")
+    count(html, r'href="/benchmark"', 1, f"{path} link to /benchmark")
 
 
 def home(html):
@@ -123,6 +124,7 @@ def home(html):
     count(html, r"data-phase=", 18, "phase chips in the try section")
     count(html, r"data-start-card", 4, "start cards")
     count(html, r"data-why-row", 6, "why rows")
+    count(html, r"data-bench-stat", 4, "benchmark numbers on home")
     count(html, r"data-install-step", 3, "install steps")
     count(html, r'role="tab"', 4, "install tabs")
 
@@ -146,6 +148,18 @@ def slop(html, sitemap):
     need(not shown - real, f"/slop shows rules no scanner has: {sorted(shown - real)[:3]}")
 
 
+def benchmark(html, sitemap):
+    for mark in ('name="description"', 'property="og:title"', "application/ld+json", "<h1"):
+        need(mark in html, f"/benchmark lacks {mark}")
+    need('rel="canonical" href="https://ubench.dev/benchmark"' in html, "/benchmark canonical link")
+    need("<loc>https://ubench.dev/benchmark</loc>" in sitemap, "/benchmark is not in the sitemap")
+
+    count(html, r"data-bench-stat", 6, "/benchmark numbers")
+    count(html, r"data-bench-chart", 1, "/benchmark chart")
+    count(html, r"data-bench-method", 1, "/benchmark method block")
+    count(html, r"data-bench-limit", 3, "/benchmark limits")
+
+
 def main():
     pages, sitemap, css = load()
     not_found(*pages.pop("404"))
@@ -153,6 +167,7 @@ def main():
         every_page(path, html)
     home(pages["/"])
     slop(pages["/slop"], sitemap)
+    benchmark(pages["/benchmark"], sitemap)
 
     count(pages["/skills"], r"data-skill-card=", 4, "/skills cards")
     count(pages["/skills"], r"data-phase=", 18, "/skills phases")
