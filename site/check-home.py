@@ -72,6 +72,7 @@ def not_found(status, html):
     count(html, r"data-notfound-link", 4, "404 page links to real pages")
     need("https://60db.ai/token-factory" in html, "404 page lacks the sponsor link")
     need("npx skills add uditgoenka/ubench" in html, "404 page lacks the install command")
+    sponsor_top("404", html)
 
 
 def load():
@@ -105,6 +106,14 @@ def every_page(path, html):
     count(html, r'data-gh-pill', 1, f"{path} GitHub pill")
     count(html, r'href="/slop"', 1, f"{path} link to /slop")
     count(html, r'href="/benchmark"', 1, f"{path} link to /benchmark")
+
+
+def sponsor_top(path, html):
+    at = html.find("data-sponsor")
+    need(html.count("data-sponsor") == 1, f"{path} sponsor tickets: {html.count('data-sponsor')}, want 1")
+    h2 = html.find("<h2")
+    need(at >= 0 and (h2 < 0 or at < h2), f"{path} sponsor is not under the hero")
+    need(at >= 0 and "<source" in html[at : at + 1500], f"{path} sponsor has no phone layout")
 
 
 def home(html):
@@ -171,6 +180,7 @@ def main():
     not_found(*pages.pop("404"))
     for path, html in pages.items():
         every_page(path, html)
+        sponsor_top(path, html)
     home(pages["/"])
     slop(pages["/slop"], sitemap)
     benchmark(pages["/benchmark"], sitemap)
