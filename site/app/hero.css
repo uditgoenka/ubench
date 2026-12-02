@@ -287,7 +287,11 @@
 .agents li:hover::after {
   opacity: 1;
 }
+.agents-note code {
+  white-space: nowrap;
+}
 .agents-note {
+  max-width: 520px;
   margin: 12px 0 0;
   font-size: 0.85rem;
   color: var(--muted);
@@ -303,6 +307,10 @@
   }
   .hero-text {
     order: -1;
+  }
+  .hero-text .code pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 }
 

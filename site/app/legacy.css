@@ -81,7 +81,9 @@ td code {
 }
 
 .code {
-  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -89,16 +91,17 @@ td code {
 }
 .code pre {
   margin: 0;
-  padding: 16px 84px 16px 18px;
+  flex: 1;
+  min-width: 0;
+  padding: 16px 18px;
   overflow-x: auto;
   font: 0.9rem/1.6 var(--mono);
   color: var(--accent2);
   white-space: pre;
 }
 .copy {
-  position: absolute;
-  top: 10px;
-  right: 10px;
+  flex: none;
+  margin-right: 10px;
   background: transparent;
   color: var(--muted);
   border: 1px solid var(--line);
@@ -418,4 +421,8 @@ td code {
   .curves img {
     animation: none;
   }
+}
+.split > *,
+.grid4 > * {
+  min-width: 0;
 }
