@@ -109,8 +109,9 @@ def every_page(path, html):
 
 
 def sponsor_top(path, html):
-    at = html.find("data-sponsor")
-    need(html.count("data-sponsor") == 1, f"{path} sponsor tickets: {html.count('data-sponsor')}, want 1")
+    tickets = [m.start() for m in re.finditer(r"<section[^>]*data-sponsor", html)]
+    at = tickets[0] if tickets else -1
+    need(len(tickets) == 1, f"{path} sponsor tickets: {len(tickets)}, want 1")
     h2 = html.find("<h2")
     need(at >= 0 and (h2 < 0 or at < h2), f"{path} sponsor is not under the hero")
     need(at >= 0 and "<source" in html[at : at + 1500], f"{path} sponsor has no phone layout")
