@@ -124,6 +124,9 @@ def home(html):
     found = [p for p in pos if p >= 0]
     need(found == sorted(found), "home sections are out of order")
 
+    mini = html.find("data-hero-sponsor")
+    need(bool(re.search(r"<a[^>]*data-hero-sponsor", html)), "home hero has no sponsor ticket")
+    need(html.find("data-hero=") < mini < html.find("data-proof-strip="), "home sponsor ticket is not inside the hero")
     count(html, r"data-compare", 1, "before and after slider")
     count(html, r'type="range"', 1, "slider range input")
     count(html, r"data-skill-pill", 4, "skill pills under the slider")
