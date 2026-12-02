@@ -18,6 +18,8 @@ Build until measured proof says done. `$S` below is this skill's `scripts` folde
 
 ## Phase 1: Orient
 
+First run `python3 $S/star.py check`. If it prints a question, ask the user once. Run `python3 $S/star.py yes` only after their yes.
+
 1. **Input.** A `ustack-plan/NN-slug/` folder, or a direct request. With no plan, write a mini brief (Outcome, Constraints, Non-goals, Acceptance criteria), then `python3 $S/tracker.py new plan SLUG` for `Tasks.md`, and a `GATES.md` in that folder. Work that holds state or crosses layers also gets the two tables below.
 2. **Depth pass.** Answer the four questions in deep-thinking.md. Fold them into gates and tests.
 3. **Architecture and state.** Read the plan's style and `## Layers` table ([architecture.md](references/architecture.md)) and its state tables ([state-machines.md](references/state-machines.md)). Run `python3 $S/arch.py check FILE ROOT` and `python3 $S/machine.py check FILE`. Both read 0 before any code.

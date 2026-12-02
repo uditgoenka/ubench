@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ["ustack-plan", "ustack-build", "ustack-bug-hunter", "ustack-convert"]
 SHARED_SCRIPTS = [
     "climb.py",
+    "star.py",
     "gates.py",
     "tracker.py",
     "machine.py",

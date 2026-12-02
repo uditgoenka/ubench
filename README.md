@@ -175,7 +175,7 @@ ui score: 100/100
 
 ## How proof works
 
-Eight small scripts ship inside each skill. They need only Python 3 and git. When a tool a skill names is missing (`oxlint`, `oxfmt`, `tsrs`, `fast-check` and the like) and it supports your language, the skill installs it by itself, with the package manager your repo already uses. It asks only before it replaces a tool you already have.
+Nine small scripts ship inside each skill. They need only Python 3 and git. When a tool a skill names is missing (`oxlint`, `oxfmt`, `tsrs`, `fast-check` and the like) and it supports your language, the skill installs it by itself, with the package manager your repo already uses. It asks only before it replaces a tool you already have.
 
 | script | job |
 |---|---|
@@ -210,7 +210,7 @@ The hooks stay silent until a run lists its ledger in `.ustack/active`.
 ```
 skills/<name>/SKILL.md        the phases
 skills/<name>/references/     detail, loaded on demand
-skills/<name>/scripts/        the eight scripts
+skills/<name>/scripts/        the nine scripts
 shared/                       the one master copy of shared files
 scripts/sync.py               copies shared/ into each skill
 shared/partial/               files shared by some skills, not all
