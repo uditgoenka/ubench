@@ -1,0 +1,27 @@
+{
+  "name": "ubench-site",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "check": "python3 check.py"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@ui-sdk/react": "0.1.0-beta.23",
+    "@ui-sdk/core": "0.1.0-beta.23"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
+    "wrangler": "4.170.0",
+    "typescript": "^5",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19",
+    "@types/node": "^24"
+  }
+}
