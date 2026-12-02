@@ -1,4 +1,5 @@
 :root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --bg: #f6f8f5;
   --bg2: #ecf0ea;
   --panel: #ffffff;
@@ -157,9 +158,11 @@ code {
   white-space: nowrap;
 }
 
-.brand-by:hover {
-  color: var(--text);
-  text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+  .brand-by:hover {
+    color: var(--text);
+    text-decoration: underline;
+  }
 }
 
 .brand {
@@ -192,12 +195,17 @@ code {
   color: var(--muted);
   text-decoration: none;
   white-space: nowrap;
-  transition: color 0.15s;
+  transition: color 150ms ease;
 }
 
-.nav a:hover,
 .nav a[aria-current] {
   color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav a:hover {
+    color: var(--text);
+  }
 }
 
 .nav a[aria-current]::before {
@@ -218,8 +226,13 @@ code {
   text-decoration: none;
   font: 500 0.95rem/1 var(--display);
   transition:
-    border-color 0.15s,
-    background-color 0.15s;
+    border-color 150ms ease,
+    background-color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+.gh-pill:active {
+  transform: scale(0.97);
 }
 
 .gh-pill svg {
@@ -228,9 +241,11 @@ code {
   fill: currentColor;
 }
 
-.gh-pill:hover {
-  border-color: var(--text);
-  background: var(--panel);
+@media (hover: hover) and (pointer: fine) {
+  .gh-pill:hover {
+    border-color: var(--text);
+    background: var(--panel);
+  }
 }
 
 /* Footer */
@@ -266,9 +281,14 @@ code {
   text-decoration: none;
 }
 
-.foot a:hover,
 .foot .brand {
   color: var(--text);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .foot a:hover {
+    color: var(--text);
+  }
 }
 
 .theme-switch {
@@ -283,11 +303,21 @@ code {
   color: var(--muted);
   font: 0.9rem var(--sans);
   cursor: pointer;
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    transform 160ms var(--ease-out);
 }
 
-.theme-switch:hover {
-  color: var(--text);
-  border-color: var(--text);
+.theme-switch:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-switch:hover {
+    color: var(--text);
+    border-color: var(--text);
+  }
 }
 
 .knob {
@@ -296,7 +326,7 @@ code {
   height: 18px;
   border-radius: 999px;
   background: var(--line2);
-  transition: background-color 0.2s;
+  transition: background-color 200ms ease;
 }
 
 .knob::after {
@@ -308,7 +338,7 @@ code {
   height: 14px;
   border-radius: 50%;
   background: var(--text);
-  transition: transform 0.2s;
+  transition: transform 200ms var(--ease-out);
 }
 
 .theme-switch[aria-pressed="true"] .knob {
@@ -390,6 +420,7 @@ code {
 
   .nav a,
   .gh-pill,
+  .theme-switch,
   .knob,
   .knob::after {
     transition: none;
@@ -445,6 +476,12 @@ code {
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+.hello-go {
+  transition: transform 160ms var(--ease-out);
+}
+.hello:active .hello-go {
+  transform: scale(0.97);
 }
 .hello-go::after {
   content: " \2192";
