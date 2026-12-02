@@ -47,27 +47,32 @@ export default function Home() {
           },
         ]}
       />
-      <section className="hero wrap">
-        <p className="eyebrow">Agent skills for Claude Code and Codex</p>
-        <h1>
-          Plan it. Build it. Hunt the bugs.
-          <br />
-          <em>With proof at every step.</em>
-        </h1>
-        <p className="lede">
-          Four skills that run a whole job from start to finish. A script owns every number, so the agent never grades
-          its own work.
-        </p>
-        <div className="hero-install">
-          <Code code="npx skills add uditgoenka/ubench" />
+      <section className="hero">
+        <div className="curves" aria-hidden="true">
+          <img src="/curves.svg" alt="" width={1700} height={440} />
         </div>
-        <div className="actions">
-          <Link href="/guide" className="btn primary">
-            Start the guide
-          </Link>
-          <a href={REPO} className="btn">
-            Star on GitHub
-          </a>
+        <div className="wrap">
+          <p className="eyebrow">Agent skills for Claude Code and Codex</p>
+          <h1>
+            Plan it. Build it. Hunt the bugs.
+            <br />
+            <em>With proof at every step.</em>
+          </h1>
+          <p className="lede">
+            Four skills that run a whole job from start to finish. A script owns every number, so the agent never grades
+            its own work.
+          </p>
+          <div className="hero-install">
+            <Code code="npx skills add uditgoenka/ubench" />
+          </div>
+          <div className="actions">
+            <Link href="/guide" className="btn primary">
+              Start the guide
+            </Link>
+            <a href={REPO} className="btn">
+              Star on GitHub
+            </a>
+          </div>
         </div>
       </section>
 

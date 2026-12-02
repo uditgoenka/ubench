@@ -4,6 +4,9 @@ import { OG_IMAGES, REPO, SITE, SPONSOR } from "./content"
 import "./globals.css"
 import { Logo } from "./logo"
 import { Pixel } from "./pixel"
+import { ThemeSwitch } from "./theme-switch"
+
+const SAVED_THEME = `try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}`
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -16,7 +19,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAVED_THEME }} />
+      </head>
       <body>
         <header className="top">
           <div className="wrap row">
@@ -41,6 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 <span>ubench</span>
               </Link>
               <p className="muted">Plan it. Build it. Hunt the bugs. With proof at every step.</p>
+              <ThemeSwitch />
             </div>
             <div>
               <h2>Resources</h2>
