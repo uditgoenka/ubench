@@ -82,6 +82,11 @@ h2,
 h3 {
   font-family: var(--display);
   margin: 0 0 0.4em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
 }
 
 h1 {
