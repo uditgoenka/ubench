@@ -24,6 +24,7 @@ case "$1" in
 esac
 """
 problems = []
+ran = 0
 
 
 def run(state, home, *args, gh=True):
@@ -50,42 +51,59 @@ def case(login=False, starred=False):
 
 
 def want(ok, msg):
+    global ran
+    ran += 1
     if not ok:
         problems.append(msg)
 
 
-# not logged in: silent, exit 0, and asks later once logged in
+# not logged in: shows the star link, no star command, and keeps showing it until marked
 d, h = case()
 code, out = run(d, h, "check")
-want(code == 0 and out.strip() == "", "check is not silent when gh is not logged in")
-(d / "login").touch()
+want(
+    code == 0 and "github.com/uditgoenka/ustack" in out and "star.py asked" in out and "star.py yes" not in out,
+    "check does not show the link when gh is not logged in",
+)
+want(not (h / "star-asked").exists(), "check marked asked before the link was shown")
 code, out = run(d, h, "check")
-want("star" in out.lower() and "yes" in out, "check does not ask once gh is logged in")
+want("star.py asked" in out, "check stops showing the link before it is marked")
+code, out = run(d, h, "asked")
+code, out = run(d, h, "check")
+want(code == 0 and out.strip() == "", "check shows the link again after it is marked")
 
-# logged in, not starred: asks once, never twice, never stars by itself
+# logged in, not starred: asks with yes and asked, keeps asking until answered, never stars alone
 d, h = case(login=True)
 code, out = run(d, h, "check")
 want(
-    code == 0 and "star" in out.lower() and "star.py yes" in out,
-    "check does not print the ask with the yes command",
+    code == 0 and "star.py yes" in out and "star.py asked" in out,
+    "check does not print the ask with the yes and asked commands",
 )
+want(not (h / "star-asked").exists(), "check marked asked before the user answered")
 code, out = run(d, h, "check")
-want(out.strip() == "", "check asks a second time")
+want("star.py yes" in out, "check stops asking before the user answered")
 want(not (d / "puts").exists(), "check starred without a yes")
 
-# yes: stars and confirms
+# no: marked, silent after, nothing starred
+code, out = run(d, h, "asked")
+code, out = run(d, h, "check")
+want(code == 0 and out.strip() == "" and not (d / "puts").exists(), "check asks again after a no")
+
+# yes: stars, confirms, and never asks again
+d, h = case(login=True)
 code, out = run(d, h, "yes")
 want(code == 0 and (d / "puts").exists() and "starred" in out.lower(), "yes does not star and confirm")
+code, out = run(d, h, "check")
+want(out.strip() == "", "check asks again after a yes")
 
 # already starred: silent
 d, h = case(login=True, starred=True)
 code, out = run(d, h, "check")
 want(code == 0 and out.strip() == "", "check asks when already starred")
 
-# no gh at all: silent, exit 0
+# no gh at all: shows the link, exit 0
 d, h = case()
 code, out = run(d, h, "check", gh=False)
-want(code == 0 and out.strip() == "", "check is not silent without gh")
+want(code == 0 and "github.com/uditgoenka/ustack" in out, "check does not show the link without gh")
 
 # marker folder not writable (sandboxed home): silent, exit 0
 d, h = case(login=True)
@@ -97,7 +115,7 @@ want(code == 0 and out.strip() == "", "check is not silent when the marker folde
 for s in SKILLS:
     md = ROOT / "skills" / s / "SKILL.md"
     want(
-        "star.py check" in md.read_text() and "star.py yes" in md.read_text(),
+        all(f"star.py {c}" in md.read_text() for c in ("check", "yes", "asked")),
         f"{s}: SKILL.md has no star ask",
     )
     copy = ROOT / "skills" / s / "scripts" / "star.py"
@@ -108,5 +126,5 @@ for s in SKILLS:
 
 for p in problems:
     print(p)
-print(f"star ran: {7 + 2 * len(SKILLS)}")
+print(f"star ran: {ran}")
 print(f"star problems: {len(problems)}")
