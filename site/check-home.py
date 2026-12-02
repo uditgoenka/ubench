@@ -155,7 +155,13 @@ def benchmark(html, sitemap):
     need("<loc>https://ubench.dev/benchmark</loc>" in sitemap, "/benchmark is not in the sitemap")
 
     count(html, r"data-bench-stat", 6, "/benchmark numbers")
-    count(html, r"data-bench-chart", 1, "/benchmark chart")
+    count(html, r"data-bench-chart", 5, "/benchmark charts")
+    count(html, r"data-bench-day=", 11, "/benchmark timeline days")
+    count(html, r"data-bench-scrub", 1, "/benchmark day slider")
+    count(html, r"data-bench-mode=", 2, "/benchmark count and share switch")
+    count(html, r"data-bench-proof=", 2, "/benchmark proof bars")
+    count(html, r"data-bench-why=", 6, "/benchmark reasons")
+    count(html, r"data-bench-layer=", 3, "/benchmark layers")
     count(html, r"data-bench-method", 1, "/benchmark method block")
     count(html, r"data-bench-limit", 3, "/benchmark limits")
 
