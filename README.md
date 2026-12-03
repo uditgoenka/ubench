@@ -187,7 +187,6 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `scan.py` | Reads touched files for hard-to-read shape, and the whole repo for known security holes, leaked keys and unsafe agent setups. |
 | `ui.py` | Scores screen source out of 100, twice: React health (`react`) and a generated look (`slop`). Standard library only. |
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
-| `star.py` | On first use, asks you once whether you want to star ubench on GitHub (with `gh` logged in), or shows you the star link once (without it). It stars only after your yes. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
 
