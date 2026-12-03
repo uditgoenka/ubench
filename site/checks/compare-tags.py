@@ -13,7 +13,7 @@ with sync_playwright() as p:
             a = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-tags li')).animationName")
             missing += 0 if a == "none" else 1
             pg.close(); continue
-        r = pg.locator(".cmp-range")
+        r = pg.locator(".cmp-range input[type=range]")
         r.evaluate("e=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'0');e.dispatchEvent(new Event('input',{bubbles:true}))}"); pg.wait_for_timeout(300)
         o0 = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-chip-before')).opacity")
         r.evaluate("e=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'100');e.dispatchEvent(new Event('input',{bubbles:true}))}"); pg.wait_for_timeout(300)
