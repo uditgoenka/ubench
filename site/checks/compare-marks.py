@@ -11,13 +11,13 @@ with sync_playwright() as p:
     else:
         r = pg.locator(".cmp-range input[type=range]")
         r.evaluate(SET % "80"); pg.wait_for_timeout(500)
-        hi = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>+getComputedStyle(m).opacity)")
+        hi = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>+m.computedStyleMap().get('opacity').toString())")
         seam = pg.evaluate("()=>document.querySelector('.cmp-seam').getBoundingClientRect().left")
         ends = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>m.getBoundingClientRect().right)")
         lefts = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark b')].map(b=>b.getBoundingClientRect().left)")
         stage = pg.evaluate("()=>document.querySelector('.cmp-stage').getBoundingClientRect().left")
         r.evaluate(SET % "20"); pg.wait_for_timeout(500)
-        lo = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>+getComputedStyle(m).opacity)")
+        lo = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>+m.computedStyleMap().get('opacity').toString())")
         missing += (min(hi) < 1) + (max(lo) > 0) + (not all(abs(e - seam) < 4 for e in ends)) + (not all(0 <= l < stage for l in lefts))
         tags = pg.evaluate("()=>{const t=document.querySelector('.cmp-tags li').getBoundingClientRect(),s=document.querySelector('.cmp-stage').getBoundingClientRect();return t.right>s.left+s.width/2}")
         missing += 0 if tags else 1
