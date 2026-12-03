@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 JS="""()=>{const p=[...document.querySelectorAll('.proof-card pre')];const rows={};
 p.forEach(e=>{const r=e.getBoundingClientRect(),k=Math.round(e.closest('li').getBoundingClientRect().top);(rows[k]=rows[k]||[]).push(r)});
 let bad=0;Object.values(rows).forEach(rs=>{bad+=new Set(rs.map(r=>Math.round(r.top))).size-1+new Set(rs.map(r=>Math.round(r.height))).size-1});
-p.forEach(e=>e.querySelectorAll('span').forEach(s=>{const lh=parseFloat(getComputedStyle(s).lineHeight);if(s.getBoundingClientRect().height>lh*1.5)bad++}));
+p.forEach(e=>e.querySelectorAll('span').forEach(s=>{const g=document.createRange();g.selectNodeContents(s);if(new Set([...g.getClientRects()].map(r=>Math.round(r.top))).size>1)bad++}));
 return bad+(document.documentElement.scrollWidth>innerWidth?1:0)}"""
 bad=0
 with sync_playwright() as p:
