@@ -291,6 +291,7 @@ const SECTIONS_RAW: Section[] = [
     id: "ex-ui",
     group: "Worked example",
     title: "Screen scan",
+    // preprgate-disable-next-line transition-all
     lede: "Four focus rings removed with nothing in their place, and transition-all on many components.",
     out: {
       cmd: "ui.py slop .",
