@@ -1,0 +1,26 @@
+from playwright.sync_api import sync_playwright
+missing = 0
+def js(pg, s): return pg.evaluate(s)
+with sync_playwright() as p:
+    b = p.chromium.launch(channel="chrome")
+    for rm in ["no-preference", "reduce"]:
+        pg = b.new_page(viewport={"width": 375, "height": 812}, reduced_motion=rm)
+        pg.goto("http://localhost:3123/", wait_until="networkidle")
+        has = js(pg, "()=>!!document.querySelector('.cmp-chip-before')&&!!document.querySelector('.cmp-chip-after')")
+        if not has:
+            missing += 3; pg.close(); continue
+        if rm == "reduce":
+            a = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-tags li')).animationName")
+            missing += 0 if a == "none" else 1
+            pg.close(); continue
+        r = pg.locator(".cmp-range")
+        r.evaluate("e=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'0');e.dispatchEvent(new Event('input',{bubbles:true}))}"); pg.wait_for_timeout(300)
+        o0 = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-chip-before')).opacity")
+        r.evaluate("e=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,'100');e.dispatchEvent(new Event('input',{bubbles:true}))}"); pg.wait_for_timeout(300)
+        o1 = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-chip-after')).opacity")
+        missing += (o0 != "0") + (o1 != "0")
+        d = js(pg, "()=>[...document.querySelectorAll('.cmp-tags li')].map(l=>getComputedStyle(l).animationName+' '+getComputedStyle(l).animationDelay)")
+        missing += 0 if len(d) > 1 and all(x.startswith("cmp-in") for x in d) and len(set(d)) == len(d) else 1
+        pg.close()
+    b.close()
+print(f"missing: {missing}")
