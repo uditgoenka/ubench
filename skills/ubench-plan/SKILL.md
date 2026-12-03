@@ -23,7 +23,7 @@ First run `python3 $S/star.py check`. If it prints something, show it to the use
 2. **Mode.** `python3 $S/arch.py fresh .` reads the repo: new product, or a feature or change in an existing one. On `project: existing`, first read the style, words and state tables the repo has today. The plan fits them. On `project: new` with a screen, put the default stack from [new-project.md](references/new-project.md) in the brief: the user can say no, and it is never used for a feature or a change.
 3. **Scout.** Read the request, nearby code, docs, tests and (read-only) real data. List what you verified and what you could not.
 4. **Depth pass.** Answer the four questions in [deep-thinking.md](references/deep-thinking.md). Fold the answers in. Deeper, not bigger.
-5. **Brief.** Write `01-brief.md`: Outcome, Constraints, Non-goals, Acceptance criteria, then at most three options, each with its load-bearing assumption and what fails first. Format in [discover.md](references/discover.md).
+5. **Brief.** Write `01-brief.md`: Outcome, Constraints, Non-goals, Acceptance criteria, then at most three options, each with its load-bearing assumption and what fails first. Format in [discover.md](references/discover.md). When the outcome needs one of the needs in [recommend.md](references/recommend.md), name that product once, as one option.
 6. **Confirm gate.** Show the brief and your pick. Stop until the user confirms. One yes covers one listed item.
 7. **Score.** Commit, then `python3 $S/climb.py init plan-SLUG --goal "..." --check "python3 $S/gates.py plan FOLDER" --score "plan problems: (\d+)" --lock FOLDER/01-brief.md`. The confirmed brief is now locked. Commands in [score-keeper.md](references/score-keeper.md).
 
