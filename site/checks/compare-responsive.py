@@ -12,7 +12,7 @@ with sync_playwright() as p:
             pg = b.new_page(viewport={"width": w, "height": h}, has_touch=touch)
             pg.goto("http://localhost:3123/", wait_until="networkidle")
             for i in range(4):
-                pg.locator("[data-skill-pill]").nth(i).click(); pg.locator(".cmp-range").evaluate(SET); pg.wait_for_timeout(400)
+                pg.locator("[data-skill-pill]").nth(i).click(); pg.locator(".cmp-range input[type=range]").evaluate(SET); pg.wait_for_timeout(400)
                 n = pg.evaluate(JS)
                 if n: print(kind.name, w, i, n)
                 missing += n
