@@ -1,6 +1,7 @@
 import { alternates } from "../page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Button } from "@ui-sdk/react/button"
 import { Code } from "../code"
 import { SITE, skills, OG_IMAGES, type Skill } from "../content"
 import "../hero.css"
@@ -66,9 +67,9 @@ export default function Skills() {
         <h2>Not sure where to start?</h2>
         <p className="lede">The guide walks one feature through all four skills.</p>
         <div className="hero-actions">
-          <Link className="cta-btn" href="/guide">
+          <Button className="cta-btn" render={<Link href="/guide" />}>
             Open the guide <span aria-hidden="true">→</span>
-          </Link>
+          </Button>
         </div>
       </section>
     </>

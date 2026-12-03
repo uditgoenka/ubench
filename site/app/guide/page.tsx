@@ -1,6 +1,8 @@
 import { alternates } from "../page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Button } from "@ui-sdk/react/button"
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible"
 import { Code } from "../code"
 import { SITE, OG_IMAGES } from "../content"
 import "../example/example.css"
@@ -90,19 +92,19 @@ const stepRow = (s: Step, i: number) => (
         <span className="pb-n">{String(i + 1).padStart(2, "0")}</span> {s.name}
       </h4>
       <p className="pb-story">{s.story}</p>
-      <details className="pb-step">
-        <summary>
+      <Collapsible className="pb-step">
+        <CollapsibleTrigger className="pb-step-trigger">
           <span className="pb-st">What happens</span>
-        </summary>
-        <div className="pb-body">
+        </CollapsibleTrigger>
+        <CollapsiblePanel className="pb-body" hiddenUntilFound>
           <p>{s.text}</p>
           <ul className="points">
             {s.get.map((g) => (
               <li key={g}>{g}</li>
             ))}
           </ul>
-        </div>
-      </details>
+        </CollapsiblePanel>
+      </Collapsible>
     </div>
     <div data-prompt>
       <Code code={s.code} />
@@ -142,9 +144,9 @@ export default function Guide() {
               ))}
             </ul>
             <div className="hero-actions">
-              <Link className="cta-btn" href="/skills">
+              <Button className="cta-btn" render={<Link href="/skills" />}>
                 See every phase <span aria-hidden="true">→</span>
-              </Link>
+              </Button>
               <Link className="text-link" href="/docs">
                 Read the docs
               </Link>

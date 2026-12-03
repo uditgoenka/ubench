@@ -1,3 +1,4 @@
+import { Button } from "@ui-sdk/react/button"
 import { REPO } from "./content"
 import icons from "./data/icons.json"
 import { Brand } from "./logo"
@@ -14,10 +15,10 @@ export const Header = () => (
     <div className="wrap top-row">
       <Brand />
       <NavLinks />
-      <a className="gh-pill" href={REPO} data-gh-pill>
+      <Button className="gh-pill" render={<a href={REPO} data-gh-pill />}>
         <GitHubMark />
         GitHub
-      </a>
+      </Button>
     </div>
   </header>
 )

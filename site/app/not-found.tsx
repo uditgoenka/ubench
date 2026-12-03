@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { Button } from "@ui-sdk/react/button"
 import { Code } from "./code"
 import "./hero.css"
 import "./not-found.css"
@@ -48,9 +49,9 @@ function Art() {
 function Actions() {
   return (
     <div className="nf-actions">
-      <Link href="/#install" className="cta-btn">
+      <Button className="cta-btn" render={<Link href="/#install" />}>
         Install ubench <span aria-hidden="true">&rarr;</span>
-      </Link>
+      </Button>
       <Link href="/" className="text-link">
         Back to home
       </Link>

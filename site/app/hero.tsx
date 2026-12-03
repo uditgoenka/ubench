@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Button } from "@ui-sdk/react/button"
 import { Code } from "./code"
 import agents from "./data/agent-icons.json"
 import "./hero.css"
@@ -41,9 +42,9 @@ const HeroText = () => (
     </h1>
     <p className="lede">{LEDE}</p>
     <div className="hero-actions">
-      <Link className="cta-btn" href="/#install">
+      <Button className="cta-btn" render={<Link href="/#install" />}>
         Install ubench <span aria-hidden="true">→</span>
-      </Link>
+      </Button>
       <Link className="text-link" href="/guide">
         How it works
       </Link>
