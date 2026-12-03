@@ -61,37 +61,37 @@
   padding: 0;
 }
 .proof-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 12px;
-}
-.proof-grid > li {
-  grid-column: span 2;
-}
-.proof-grid > li:nth-child(n + 4) {
-  grid-column: span 3;
+  border: 1px solid var(--term-line);
+  border-radius: 6px;
+  background: var(--term);
+  color: var(--term-text);
+  overflow: hidden;
 }
 .proof-card {
   display: grid;
-  grid-template-rows: auto auto 1fr;
-  padding: 16px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--panel);
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+  padding: 18px 24px;
+}
+.proof-card + .proof-card {
+  border-top: 1px solid var(--term-line);
 }
 .proof-script {
   margin: 0;
   font: 600 13px/1.2 var(--mono);
-  color: var(--accent);
+  color: var(--term-ok);
 }
 .proof-says {
-  margin: 6px 0 14px;
-  font-weight: 500;
+  margin: 6px 0 0;
+  font-size: 0.95rem;
+  color: var(--term-dim);
 }
 .proof-card pre {
-  padding: 10px 12px;
-  font-size: 12px;
-  align-self: stretch;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
 }
 
 .catch-wrap {
@@ -434,6 +434,11 @@
   }
   .try-row {
     gap: 16px;
+  }
+  .proof-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 16px;
   }
   .split-sec {
     gap: 28px;

@@ -47,8 +47,10 @@ const Sec = ({ n, head, mark, children, id }: SecProps) => (
 
 const proofCard = (c: (typeof home.proof.cards)[number]) => (
   <li key={c.script} className="proof-card" data-proof-card>
-    <p className="proof-script">{c.script}</p>
-    <p className="proof-says">{c.says}</p>
+    <div className="proof-who">
+      <p className="proof-script">{c.script}</p>
+      <p className="proof-says">{c.says}</p>
+    </div>
     <Lines lines={c.lines} />
   </li>
 )
