@@ -142,8 +142,9 @@
 .cmp-tags {
   display: flex;
   flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
-  margin: auto 0 0;
+  margin: auto 0 40px;
   padding: 0;
   list-style: none;
 }
@@ -231,6 +232,33 @@
   background: color-mix(in srgb, var(--term) 80%, transparent);
   color: var(--term-ok);
   opacity: clamp(0, (86 - var(--p)) / 10, 1);
+}
+.cmp-mark {
+  position: absolute;
+  top: var(--y);
+  right: calc(100% - var(--seam) + 14px);
+  z-index: 2;
+  padding: 5px 9px;
+  border-radius: 3px;
+  background: var(--accent3);
+  color: var(--ink);
+  font: 600 12px/1 var(--mono);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1);
+  transform: translateX(calc((1 - clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1)) * 10px));
+  transition:
+    opacity 200ms ease,
+    transform 260ms var(--ease-out);
+}
+.cmp-mark::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: 14px;
+  height: 1px;
+  background: var(--accent3);
 }
 .cmp-stage:active .cmp-chip {
   transform: translateY(2px);
@@ -422,6 +450,7 @@
   .cmp-thumb,
   .cmp-pills button,
   .cmp-chip,
+  .cmp-mark,
   .agents li,
   .agents svg,
   .agents li::after {
