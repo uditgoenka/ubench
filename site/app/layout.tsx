@@ -18,6 +18,7 @@ const satoshi = localFont({
 })
 
 const THEME = { __html: inline.theme }
+const WEBMCP = { __html: inline.webmcp }
 
 const DESCRIPTION =
   "Four open source skills for Claude Code and Codex. " +
@@ -33,6 +34,7 @@ export const metadata: Metadata = {
   openGraph: { type: "website", siteName: "ubench", images: OG_IMAGES },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
   alternates: alternates("home"),
+  keywords: ["agent skills","Claude Code","Codex","planning","bug hunting","test-first","proof scripts"],
   other: {
     "agent:instructions": AGENT.instructions,
     "agent:endpoint": AGENT.endpoint,
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={satoshi.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={THEME} /* ubench-ignore: a fixed string */ />
+        <script dangerouslySetInnerHTML={WEBMCP} /* ubench-ignore: a fixed string */ />
       </head>
       <body>
         <HelloBar />

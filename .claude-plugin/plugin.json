@@ -1,4 +1,5 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ubench",
   "version": "0.1.0",
   "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",

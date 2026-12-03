@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server"
 import { queryFromBody, searchResponse } from "./app/agent/search"
 
-const KNOWN = /^\/(|skills|docs|guide|slop|benchmark|(index|skills|docs|guide|slop|benchmark)\.md|md\/[a-z]+|llms\.txt|llms-full\.txt|rss\.xml|sitemap\.xml|robots\.txt|icon\.svg|\.well-known\/search)$/
+const KNOWN = /^\/(|skills|docs|guide|slop|benchmark|(index|skills|docs|guide|slop|benchmark)\.md|md\/[a-z]+|llms\.txt|llms-full\.txt|rss\.xml|sitemap\.xml|robots\.txt|icon\.svg|\.well-known\/search|\.well-known\/(ard|ai-catalog)\.json|\.well-known\/agent-skills\/.+)$/
 
 const NOT_FOUND_MD =
   "# Page not found\n\nThis page does not exist on ubench.dev.\n\n" +

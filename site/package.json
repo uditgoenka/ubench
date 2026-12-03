@@ -3,10 +3,10 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node gen-dates.mjs && next build",
+    "build": "node gen-dates.mjs && node gen-agent-files.mjs && next build",
     "start": "next start",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "deploy": "node gen-agent-files.mjs && opennextjs-cloudflare build && opennextjs-cloudflare deploy",
     "check": "python3 check.py"
   },
   "dependencies": {

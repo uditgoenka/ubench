@@ -93,7 +93,7 @@ const FILES: [string, string][] = [
 const Main = () => (
   <div className="slop-main">
     <Sec id="install" head="Install">
-      <p className="lede">Pick one way.</p>
+      <p className="lede">Free. No account. No keys. Pick one way.</p>
       <div className="slop-run">{installs.map(install)}</div>
       <p className="muted">
         Other agents that read SKILL.md folders can load the skills too, for example with{" "}

@@ -52,7 +52,7 @@ const skillsBody = () => [
 
 const docsBody = () => [
   "# " + PAGES.docs.title, "Everything ubench needs is Python 3 and git. The scripts use the standard library only.",
-  "## Install", ...installs.map((i) => "### " + i.label + "\n\n" + code(i.code) + "\n\n" + i.note),
+  "## Install", "Free. No account. No keys. Pick one way.", ...installs.map((i) => "### " + i.label + "\n\n" + code(i.code) + "\n\n" + i.note),
   "## Update and remove", table(["Way", "Update", "Remove"], UPDATES.map(([w, u, r]) => [w, "`" + u + "`", "`" + r + "`"])),
   "## The nine scripts", SCRIPTS_LEDE, list(scripts.map(([n, t]) => "`" + n + "`: " + t)),
   "## Hooks", HOOKS,

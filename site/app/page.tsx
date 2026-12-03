@@ -31,6 +31,7 @@ const APP_LD = {
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   codeRepository: REPO,
   sameAs: [REPO],
+  keywords: "agent skills, Claude Code, Codex, planning, bug hunting, test-first, proof scripts",
   description:
     "Four agent skills for Claude Code and Codex that plan, build and hunt bugs, " +
     "with a script that checks every claim.",
