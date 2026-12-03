@@ -2,6 +2,13 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import {
+  NavigationMenu,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+} from "@ui-sdk/react/navigation-menu"
 
 const LINKS = [
   { href: "/", label: "Home" },
@@ -13,23 +20,20 @@ const LINKS = [
   { href: "/benchmark", label: "Benchmark" },
 ]
 
-const current = { "aria-current": "page", "data-active-nav": true } as const
-
-type Item = { href: string; label: string; on: boolean }
-
-const NavLink = ({ href, label, on }: Item) => (
-  <Link href={href} {...(on ? current : {})}>
-    {label}
-  </Link>
-)
-
 export function NavLinks() {
   const path = usePathname()
   return (
-    <nav className="nav" aria-label="Main">
-      {LINKS.map((l) => (
-        <NavLink key={l.href} {...l} on={path === l.href} />
-      ))}
-    </nav>
+    <NavigationMenu className="nav" aria-label="Main">
+      <NavigationMenuList className="nav-list">
+        {LINKS.map((l) => (
+          <NavigationMenuItem key={l.href}>
+            <NavigationMenuLink render={<Link href={l.href} />} current={path === l.href}>
+              {l.label}
+            </NavigationMenuLink>
+          </NavigationMenuItem>
+        ))}
+      </NavigationMenuList>
+      <NavigationMenuIndicator className="nav-line" />
+    </NavigationMenu>
   )
 }
