@@ -29,6 +29,7 @@ const LD = {
   description,
   url: SITE + "/benchmark",
   creator: { "@type": "Organization", name: "ubench" },
+  license: "https://www.apache.org/licenses/LICENSE-2.0",
 }
 
 const line = (t: string) => <li key={t}>{t}</li>
