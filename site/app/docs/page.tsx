@@ -1,3 +1,4 @@
+import { AGENTS_DOC, alternates } from "../page-data"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Code } from "../code"
@@ -14,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/docs" },
+  alternates: alternates("docs"),
   openGraph: { title, description, url: "/docs", images: OG_IMAGES },
 }
 
@@ -34,6 +35,7 @@ const TOC = [
   ["files", "Files on disk"],
   ["ignore", "Silencing a false alarm"],
   ["layout", "Repo layout"],
+  ["agents", "For AI agents"],
 ]
 
 const LAYOUT = `skills/<name>/SKILL.md        the phases
@@ -186,6 +188,16 @@ const Main = () => (
 
     <Sec id="layout" head="Repo layout">
       <Code copy={false} code={LAYOUT} />
+    </Sec>
+
+    <Sec id="agents" head="For AI agents">
+      <ul className="points">
+        {AGENTS_DOC.map(([path, what]) => (
+          <li key={path}>
+            <code>{path}</code>: {what}
+          </li>
+        ))}
+      </ul>
     </Sec>
   </div>
 )

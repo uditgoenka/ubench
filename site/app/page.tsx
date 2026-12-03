@@ -1,3 +1,4 @@
+import { alternates } from "./page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Code } from "./code"
@@ -11,7 +12,7 @@ import { Sponsor } from "./sponsor"
 
 export const metadata: Metadata = {
   title: { absolute: "ubench: agent skills to plan, build and hunt bugs with proof" },
-  alternates: { canonical: "/" },
+  alternates: alternates("home"),
   openGraph: {
     title: "ubench: agent skills to plan, build and hunt bugs with proof",
     url: "/",

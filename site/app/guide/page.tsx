@@ -1,3 +1,4 @@
+import { alternates } from "../page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Code } from "../code"
@@ -14,7 +15,7 @@ const description =
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
-  alternates: { canonical: "/guide" },
+  alternates: alternates("guide"),
   openGraph: { title, description, url: "/guide", images: OG_IMAGES },
 }
 

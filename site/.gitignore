@@ -3,4 +3,5 @@ node_modules/
 .open-next/
 .wrangler/
 next-env.d.ts
+app/data/dates.json
 *.tsbuildinfo

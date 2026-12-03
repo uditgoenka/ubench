@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { REPO, SPONSOR } from "./content"
+import { AgentLinks } from "./agent-links"
 import { Brand } from "./logo"
 import { ThemeSwitch } from "./theme-switch"
 
@@ -32,6 +33,9 @@ export const Footer = () => (
         <a href={REPO + "/blob/main/LICENSE"}>Apache 2.0 license</a>
         <a href={SPONSOR}>Sponsor: 60dB</a>
       </Col>
+    </div>
+    <div className="wrap foot-bottom">
+      <AgentLinks />
     </div>
   </footer>
 )

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import localFont from "next/font/local"
 import { OG_IMAGES, SITE } from "./content"
+import { AGENT, alternates } from "./page-data"
 import inline from "./data/inline.json"
 import { Footer } from "./footer"
 import "./globals.css"
@@ -31,6 +32,13 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   openGraph: { type: "website", siteName: "ubench", images: OG_IMAGES },
   twitter: { card: "summary_large_image", images: ["/og.png"] },
+  alternates: alternates("home"),
+  other: {
+    "agent:instructions": AGENT.instructions,
+    "agent:endpoint": AGENT.endpoint,
+    "agent:method": AGENT.method,
+    "agent:documentation": AGENT.documentation,
+  },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -496,3 +496,8 @@ code {
     display: none;
   }
 }
+
+.foot-bottom { display: flex; justify-content: flex-end; padding-top: 1rem; }
+.foot-agents { display: flex; gap: 0.5rem; }
+.foot-agents a { display: inline-flex; padding: 0.4rem; border-radius: 6px; color: var(--muted); }
+.foot-agents a:hover, .foot-agents a:focus-visible { color: var(--text); }
