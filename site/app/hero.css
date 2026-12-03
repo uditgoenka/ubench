@@ -67,7 +67,8 @@
 .cmp {
   --pos: 46%;
   --i: 0;
-  --seam: clamp(24%, var(--pos), 76%);
+  --keep: 280px;
+  --seam: clamp(var(--keep), var(--pos), calc(100% - var(--keep)));
 }
 .cmp-stage {
   position: relative;
@@ -164,19 +165,25 @@
   background: var(--accent3);
 }
 .cmp-seam::after {
-  content: "\2194";
+  content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  display: grid;
-  place-items: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: var(--accent3);
-  color: var(--on-accent);
-  font: 600 16px/1 var(--sans);
+  width: 22px;
+  height: 40px;
+  border: 1px solid var(--line2);
+  border-radius: 7px;
+  background:
+    linear-gradient(var(--muted), var(--muted)) 7px 50% / 1px 14px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) 10.5px 50% / 1px 14px no-repeat,
+    linear-gradient(var(--muted), var(--muted)) 14px 50% / 1px 14px no-repeat,
+    var(--panel);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.18);
   transform: translate(-50%, -50%);
+  transition: transform 160ms var(--ease-out);
+}
+.cmp-stage:active .cmp-seam::after {
+  transform: translate(-50%, -50%) scale(1.08);
 }
 .cmp-range {
   position: absolute;
@@ -230,6 +237,23 @@
 }
 .cmp-pills button[aria-pressed="true"] {
   color: var(--on-ink);
+}
+@media (max-width: 640px) {
+  .cmp-stage {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+  .cmp-seam,
+  .cmp-range,
+  .cmp-hint {
+    display: none;
+  }
+  .cmp-after {
+    padding-left: 18px;
+  }
+  .cmp-claim {
+    margin: 8px 0 0;
+  }
 }
 .cmp-hint {
   margin: 10px 0 0;
