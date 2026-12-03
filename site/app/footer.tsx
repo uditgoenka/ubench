@@ -32,10 +32,8 @@ export const Footer = () => (
         <a href={REPO}>GitHub</a>
         <a href={REPO + "/blob/main/LICENSE"}>Apache 2.0 license</a>
         <a href={SPONSOR}>Sponsor: 60dB</a>
+        <AgentLinks />
       </Col>
-    </div>
-    <div className="wrap foot-bottom">
-      <AgentLinks />
     </div>
   </footer>
 )
