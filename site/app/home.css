@@ -85,7 +85,7 @@
 .proof-card pre {
   padding: 10px 12px;
   font-size: 12px;
-  align-self: end;
+  align-self: stretch;
 }
 
 .catch-wrap {
