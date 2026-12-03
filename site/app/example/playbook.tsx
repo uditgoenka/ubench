@@ -1,5 +1,8 @@
 "use client"
 import { useEffect, useState } from "react"
+import { Button } from "@ui-sdk/react/button"
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible"
+import { Tabs, TabsIndicator, TabsList, TabsPanel, TabsTab } from "@ui-sdk/react/tabs"
 import { Code } from "../code"
 import type { Part } from "./parts"
 import type { Section } from "./sections"
@@ -42,24 +45,19 @@ export function Playbook({ parts, sections }: { parts: Part[]; sections: Section
   }
 
   return (
-    <div className="wrap pb">
-      <nav className="pb-nav" aria-label="Skills">
+    <Tabs className="wrap pb" value={active} onValueChange={(v) => go(String(v))}>
+      <TabsList className="pb-nav" aria-label="Skills">
+        <TabsIndicator className="pb-nav-thumb" />
         {parts.map((p) => (
-          <button
-            key={p.id}
-            type="button"
-            data-part-link
-            aria-current={p.id === active ? "true" : undefined}
-            onClick={() => go(p.id)}
-          >
+          <TabsTab key={p.id} value={p.id} data-part-link>
             <span className="pb-tag">{p.tag}</span>
             {p.group}
-          </button>
+          </TabsTab>
         ))}
-      </nav>
+      </TabsList>
       <div className="pb-main">
         {parts.map((p, i) => (
-          <section key={p.id} id={p.id} data-part hidden={p.id !== active} className="pb-part">
+          <TabsPanel key={p.id} value={p.id} keepMounted id={p.id} data-part className="pb-part">
             <nav className="pb-side" aria-label={p.group + " sections"}>
               <a href={"#" + p.id + "-prompt"}>Prompt</a>
               <a href={"#" + p.id + "-cases"}>Use cases</a>
@@ -106,18 +104,18 @@ export function Playbook({ parts, sections }: { parts: Part[]; sections: Section
               {sections
                 .filter((s) => s.group === p.group)
                 .map((s, n) => (
-                  <details
+                  <Collapsible
                     key={s.id}
                     id={s.id}
                     className="pb-step"
                     open={open === s.id}
-                    onToggle={(e) => (e.currentTarget.open ? setOpen(s.id) : open === s.id && setOpen(null))}
+                    onOpenChange={(o) => (o ? setOpen(s.id) : open === s.id && setOpen(null))}
                   >
-                    <summary>
+                    <CollapsibleTrigger className="pb-step-trigger">
                       <span className="pb-n">{String(n + 1).padStart(2, "0")}</span>
                       <span className="pb-st">{s.title}</span>
-                    </summary>
-                    <div className="pb-body">
+                    </CollapsibleTrigger>
+                    <CollapsiblePanel className="pb-body" hiddenUntilFound>
                       <p>{s.lede}</p>
                       {s.steps ? (
                         <ol className="ex-steps">
@@ -128,20 +126,20 @@ export function Playbook({ parts, sections }: { parts: Part[]; sections: Section
                       ) : null}
                       {s.code ? <Code code={s.code} /> : null}
                       {s.out ? <Out out={s.out} /> : null}
-                    </div>
-                  </details>
+                    </CollapsiblePanel>
+                  </Collapsible>
                 ))}
             </div>
 
             {parts[i + 1] ? (
-              <button type="button" className="pb-next" onClick={() => go(parts[i + 1].id)}>
+              <Button className="pb-next" onClick={() => go(parts[i + 1].id)}>
                 Next: {parts[i + 1].group}
-              </button>
+              </Button>
             ) : null}
             </div>
-          </section>
+          </TabsPanel>
         ))}
       </div>
-    </div>
+    </Tabs>
   )
 }
