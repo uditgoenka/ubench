@@ -12,10 +12,10 @@ type RangeProps = { pos: number; onPos: (n: number) => void }
 const RANGE_LABEL = "Move the line between the agent's claim and the script's proof"
 
 const MARKS = [
-  { text: "Unchecked label", y: 6 },
+  { text: "No check", y: 6 },
   { text: "Claims done", y: 52 },
-  { text: "No command run", y: 62 },
-  { text: "No proof shown", y: 74 },
+  { text: "No command", y: 62 },
+  { text: "No proof", y: 74 },
 ]
 
 const Marks = () => (
@@ -27,7 +27,7 @@ const Marks = () => (
         aria-hidden="true"
         style={{ "--y": m.y + "%", "--n": i } as CSSProperties}
       >
-        {m.text}
+        <b>{m.text}</b>
       </span>
     ))}
   </>

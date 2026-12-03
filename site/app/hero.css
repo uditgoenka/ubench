@@ -77,7 +77,6 @@
   touch-action: pan-y;
   border: 1px solid var(--line2);
   border-radius: 6px;
-  overflow: hidden;
   background: var(--panel);
 }
 .cmp-stage:has(.cmp-range:focus-visible) {
@@ -90,13 +89,14 @@
   gap: 14px;
   min-width: 0;
   grid-area: 1 / 1;
+  border-radius: 6px;
   padding: 16px 18px 18px;
   overflow: hidden;
 }
 .cmp-before {
   z-index: 1;
   background: var(--panel);
-  clip-path: inset(0 calc(100% - var(--seam)) 0 0);
+  clip-path: inset(0 calc(100% - var(--seam)) 0 0 round 6px 0 0 6px);
 }
 .cmp-after {
   background: var(--term);
@@ -236,30 +236,33 @@
 .cmp-mark {
   position: absolute;
   top: var(--y);
-  right: calc(100% - var(--seam) + 14px);
+  left: -18px;
   z-index: 2;
+  width: calc(var(--seam) + 18px);
+  height: 1px;
+  background: var(--term-ok);
+  pointer-events: none;
+  opacity: clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1);
+  transition: opacity 200ms ease;
+}
+.cmp-mark b {
+  position: absolute;
+  top: 50%;
+  right: 100%;
   padding: 6px 10px;
   border-radius: 4px;
   background: var(--term-ok);
   color: var(--term);
   font: 600 13px/1 var(--mono);
-  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
   white-space: nowrap;
-  pointer-events: none;
-  opacity: clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1);
-  transform: translateX(calc((1 - clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1)) * 10px));
-  transition:
-    opacity 200ms ease,
-    transform 260ms var(--ease-out);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  transform: translate(calc((1 - clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1)) * -10px), -50%);
+  transition: transform 260ms var(--ease-out);
 }
-.cmp-mark::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 100%;
-  width: 14px;
-  height: 1px;
-  background: var(--term-ok);
+@media (max-width: 1419px) {
+  .cmp-mark {
+    display: none;
+  }
 }
 .cmp-stage:active .cmp-chip {
   transform: translateY(2px);
