@@ -1,6 +1,7 @@
 "use client"
 
 import { useSyncExternalStore } from "react"
+import { Switch, SwitchThumb } from "@ui-sdk/react/switch"
 
 const root = () => document.documentElement
 
@@ -17,26 +18,22 @@ export function ThemeSwitch() {
     () => false,
   )
 
-  function toggle() {
-    if (dark) delete root().dataset.theme
-    else root().dataset.theme = "dark"
+  function toggle(next: boolean) {
+    if (next) root().dataset.theme = "dark"
+    else delete root().dataset.theme
     try {
-      localStorage.setItem("theme", dark ? "light" : "dark")
+      localStorage.setItem("theme", next ? "dark" : "light")
     } catch {
       // storage blocked: the switch still works for this visit
     }
   }
 
   return (
-    <button
-      type="button"
-      className="theme-switch"
-      data-theme-switch
-      aria-pressed={dark}
-      onClick={toggle}
-    >
-      <span className="knob" aria-hidden="true" />
+    <label className="theme-switch">
+      <Switch className="knob" data-theme-switch checked={dark} onCheckedChange={toggle}>
+        <SwitchThumb className="knob-thumb" />
+      </Switch>
       Dark mode
-    </button>
+    </label>
   )
 }
