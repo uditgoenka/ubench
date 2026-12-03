@@ -238,11 +238,12 @@
   top: var(--y);
   right: calc(100% - var(--seam) + 14px);
   z-index: 2;
-  padding: 5px 9px;
-  border-radius: 3px;
-  background: var(--accent3);
-  color: var(--ink);
-  font: 600 12px/1 var(--mono);
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--term-ok);
+  color: var(--term);
+  font: 600 13px/1 var(--mono);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
   white-space: nowrap;
   pointer-events: none;
   opacity: clamp(0, (var(--p) - 34 - var(--n) * 4) / 8, 1);
@@ -258,7 +259,7 @@
   left: 100%;
   width: 14px;
   height: 1px;
-  background: var(--accent3);
+  background: var(--term-ok);
 }
 .cmp-stage:active .cmp-chip {
   transform: translateY(2px);
