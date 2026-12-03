@@ -30,6 +30,7 @@ const APP_LD = {
   license: "https://www.apache.org/licenses/LICENSE-2.0",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   codeRepository: REPO,
+  sameAs: [REPO],
   description:
     "Four agent skills for Claude Code and Codex that plan, build and hunt bugs, " +
     "with a script that checks every claim.",
