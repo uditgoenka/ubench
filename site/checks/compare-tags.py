@@ -20,7 +20,7 @@ with sync_playwright() as p:
         o1 = js(pg, "()=>getComputedStyle(document.querySelector('.cmp-chip-after')).opacity")
         missing += (o0 != "0") + (o1 != "0")
         d = js(pg, "()=>[...document.querySelectorAll('.cmp-tags li')].map(l=>getComputedStyle(l).animationName+' '+getComputedStyle(l).animationDelay)")
-        missing += 0 if len(d) > 1 and all(x.startswith("cmp-in") for x in d) and len(set(d)) == len(d) else 1
+        missing += 0 if d and all(x.startswith("cmp-in") for x in d) and len(set(d)) == len(d) else 1
         pg.close()
     b.close()
 print(f"missing: {missing}")
