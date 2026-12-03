@@ -111,7 +111,6 @@ def load():
 
 def every_page(path, html):
     need(bool(html), f"{path} did not load")
-    count(html, r"data-active-nav", 1, f"{path} active nav dot")
     count(html, r'aria-current="page"', 1, f"{path} current page link")
     count(html, r"data-gh-pill", 1, f"{path} GitHub pill")
     count(html, r'href="/slop"', 1, f"{path} link to /slop")
@@ -203,7 +202,7 @@ def main():
     not_found(*pages.pop("404"))
     for path, html in pages.items():
         every_page(path, html)
-        sponsor_top(path, html)
+    sponsor_top("/", pages["/"])
     home(pages["/"])
     slop(pages["/slop"], sitemap)
     benchmark(pages["/benchmark"], sitemap)

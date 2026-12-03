@@ -22,25 +22,23 @@ const Lines = ({ lines }: { lines: Line[] }) => (
   </pre>
 )
 
-const SecHead = ({ n, head }: { n: string; head: Head }) => (
+const SecHead = ({ head }: { head: Head }) => (
   <header className="sec-head">
-    <p className="sec-n">{n}</p>
     <h2>{head.title}</h2>
     <p className="lede">{head.lede}</p>
   </header>
 )
 
 type SecProps = {
-  n: string
   head: Head
   mark: string
   children: ReactNode
   id?: string
 }
 
-const Sec = ({ n, head, mark, children, id }: SecProps) => (
+const Sec = ({ head, mark, children, id }: SecProps) => (
   <section className="wrap sec" id={id} {...{ ["data-" + mark]: true }}>
-    <SecHead n={n} head={head} />
+    <SecHead head={head} />
     {children}
   </section>
 )
@@ -56,7 +54,7 @@ const proofCard = (c: (typeof home.proof.cards)[number]) => (
 )
 
 export const ProofStrip = () => (
-  <Sec mark="proof-strip" head={home.proof} n="01">
+  <Sec mark="proof-strip" head={home.proof}>
     <ul className="proof-grid">{home.proof.cards.map(proofCard)}</ul>
   </Sec>
 )
@@ -83,7 +81,7 @@ const catchCard = (c: CatchItem) => (
 )
 
 export const Catches = () => (
-  <Sec mark="catches" head={home.catches} n="02">
+  <Sec mark="catches" head={home.catches}>
     <ChecksToggle>
       <ul className="catch-grid">{home.catches.items.map(catchCard)}</ul>
     </ChecksToggle>
@@ -114,7 +112,7 @@ const tryRow = (s: Skill) => (
 )
 
 export const TryIt = () => (
-  <Sec mark="try" head={home.tryIt} n="03">
+  <Sec mark="try" head={home.tryIt}>
     <ul className="try-list">{skills.map(tryRow)}</ul>
   </Sec>
 )
@@ -152,7 +150,7 @@ const Window = ({ children }: { children: ReactNode }) => (
 
 const ActionText = () => (
   <div>
-    <SecHead n="04" head={home.action} />
+    <SecHead head={home.action} />
     <ul className="points">
       {home.action.points.map((p) => (
         <li key={p}>{p}</li>
@@ -180,7 +178,7 @@ const startCard = (c: (typeof home.start.cards)[number]) => (
 )
 
 export const Start = () => (
-  <Sec mark="start" head={home.start} n="05">
+  <Sec mark="start" head={home.start}>
     <div className="start-grid">{home.start.cards.map(startCard)}</div>
   </Sec>
 )
@@ -194,13 +192,13 @@ const whyRow = (r: (typeof home.why.rows)[number], i: number) => (
 )
 
 export const Why = () => (
-  <Sec mark="why" head={home.why} n="06">
+  <Sec mark="why" head={home.why}>
     <ol className="why-list">{home.why.rows.map(whyRow)}</ol>
   </Sec>
 )
 
 export const Benchmark = () => (
-  <Sec mark="benchmark" head={bench} n="07">
+  <Sec mark="benchmark" head={bench}>
     <BenchStats take={4} cols="four" />
     <p className="bench-more">
       <Link href="/benchmark" className="text-link">
@@ -229,7 +227,7 @@ const installStep = (s: Step, i: number) => (
 )
 
 export const Install = () => (
-  <Sec mark="install" head={home.install} id="install" n="08">
+  <Sec mark="install" head={home.install} id="install">
     <ol className="steps">{home.install.steps.map(installStep)}</ol>
   </Sec>
 )

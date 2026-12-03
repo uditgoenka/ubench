@@ -365,13 +365,14 @@
 .bench-modes-thumb {
   position: absolute;
   top: var(--segmented-control-indicator-top);
-  left: var(--segmented-control-indicator-left);
+  left: 0;
+  transform: translateX(var(--segmented-control-indicator-left));
   width: var(--segmented-control-indicator-width);
   height: var(--segmented-control-indicator-height);
   border-radius: 999px;
   background: var(--accent);
   opacity: 0;
-  transition: left 0.24s var(--ease-out), width 0.24s var(--ease-out);
+  transition: transform 0.24s var(--ease-out);
 }
 .bench-modes-thumb[data-visible] {
   opacity: 1;

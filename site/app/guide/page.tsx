@@ -88,9 +88,9 @@ const LD = {
 const stepRow = (s: Step, i: number) => (
   <article key={s.id} id={s.id} className="pb-case" data-guide-step={i + 1}>
     <div>
-      <h4>
+      <h3>
         <span className="pb-n">{String(i + 1).padStart(2, "0")}</span> {s.name}
-      </h4>
+      </h3>
       <p className="pb-story">{s.story}</p>
       <Collapsible className="pb-step">
         <CollapsibleTrigger className="pb-step-trigger">

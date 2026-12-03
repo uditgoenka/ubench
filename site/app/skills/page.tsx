@@ -36,9 +36,9 @@ const LD = {
 const card = (s: Skill, i: number) => (
   <article key={s.name} id={s.name} className="pb-case" data-skill-card={s.name}>
     <div>
-      <h4>
+      <h3>
         <span className="pb-n">{String(i + 1).padStart(2, "0")}</span> <code>{s.name}</code>
-      </h4>
+      </h3>
       <p className="pb-story">
         {s.verb}. {s.line}
       </p>
