@@ -41,6 +41,7 @@ with sync_playwright() as p:
         pg.goto("http://localhost:3123/example", wait_until="networkidle"); pg.wait_for_timeout(500)
         links = pg.locator("[data-part-link]")
         n = links.count()
+        if pg.evaluate("getComputedStyle(document.querySelector('.pb-nav')).scrollbarWidth") != "none": print(w, "tab pill can flash a scrollbar"); bad += 1
         if n < 5 or n > 6: print(w, "part links:", n); bad += 1
         for i in range(n):
             links.nth(i).click(); pg.wait_for_timeout(300)
