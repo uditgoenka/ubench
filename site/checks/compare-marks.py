@@ -9,7 +9,7 @@ with sync_playwright() as p:
     if n < 3:
         missing += 4
     else:
-        r = pg.locator(".cmp-range")
+        r = pg.locator(".cmp-range input[type=range]")
         r.evaluate(SET % "80"); pg.wait_for_timeout(500)
         hi = pg.evaluate("()=>[...document.querySelectorAll('.cmp-mark')].map(m=>+getComputedStyle(m).opacity)")
         seam = pg.evaluate("()=>document.querySelector('.cmp-seam').getBoundingClientRect().left")
