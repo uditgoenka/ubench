@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg = b.new_page(viewport={"width": w, "height": h})
         pg.goto(URL, wait_until="networkidle")
         for v in ["0", "100"]:
-            pg.eval_on_selector(".cmp-range", "(e,v)=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}", v)
+            pg.eval_on_selector(".cmp-range input[type=range]", "(e,v)=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}", v)
             pg.wait_for_timeout(100)
             for sel in [".cmp-before", ".cmp-after"]:
                 box = pg.eval_on_selector(sel, "e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e).clipPath;return {w:r.width,clip:c}}")
