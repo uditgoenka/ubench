@@ -212,17 +212,6 @@ def check_release():
         bad("LICENSE and README must both say Apache 2.0")
 
 
-# Next.js requires these file names under site/app, so only their folder path and content are scanned
-NEXT_FILE = re.compile(r"(page|layout)\.tsx|(robots|sitemap)\.ts")
-
-
-def scanned_name(f):
-    p = Path(f)
-    if f.startswith("site/app/") and NEXT_FILE.fullmatch(p.name):
-        return str(p.parent).lower()
-    return f.lower()
-
-
 def check_terms():
     path = os.environ.get("UBENCH_DENYLIST", str(Path.home() / ".ubench-private" / "denylist.txt"))
     if not os.path.isfile(path):
@@ -242,7 +231,7 @@ def check_terms():
             body = p.read_text(errors="replace").lower()
         except OSError:
             continue
-        name = scanned_name(f)
+        name = f.lower()
         hits = sorted({t for t in terms if t in body or t in name})
         if hits:
             bad(f"{f}: {len(hits)} private or source term(s), first: {hits[0][:3]}***")
