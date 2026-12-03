@@ -41,7 +41,7 @@ with sync_playwright() as p:
         pg.goto("http://localhost:3123/example", wait_until="networkidle"); pg.wait_for_timeout(500)
         links = pg.locator("[data-part-link]")
         n = links.count()
-        if pg.evaluate("getComputedStyle(document.querySelector('.pb-nav')).scrollbarWidth") != "none": print(w, "tab pill can flash a scrollbar"); bad += 1
+        if pg.locator(".pb-nav").evaluate("e => e.computedStyleMap().get('scrollbar-width').toString()") != "none": print(w, "tab pill can flash a scrollbar"); bad += 1
         if pg.evaluate("(() => { const n = document.querySelector('.pb-nav').getBoundingClientRect(); return [...document.querySelectorAll('.pb-nav [data-part-link]')].some(a => { const r = a.getBoundingClientRect(); return r.left < n.left - 1 || r.right > n.right + 1 }) })()"): print(w, "a part tab is hidden off the pill"); bad += 1
         if n < 5 or n > 6: print(w, "part links:", n); bad += 1
         for i in range(n):
