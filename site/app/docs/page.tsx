@@ -5,6 +5,7 @@ import { Code } from "../code"
 import { installs, scripts, SITE, OG_IMAGES, type Install } from "../content"
 import { JsonLd } from "../json-ld"
 import { PageHead } from "../page-head"
+import "../example/example.css"
 import "../slop/slop.css"
 
 const title = "ubench docs: install, proof scripts, hooks and run folders"
@@ -45,8 +46,7 @@ scripts/sync.py               copies shared/ into each skill
 scripts/check.py              the repo's own check`
 
 const Menu = () => (
-  <nav className="slop-menu" aria-label="On this page" data-doc-menu>
-    <p>Docs</p>
+  <nav className="pb-side" aria-label="On this page" data-doc-menu>
     {TOC.map(([id, label]) => (
       <a key={id} href={"#" + id}>
         {label}
@@ -56,26 +56,30 @@ const Menu = () => (
 )
 
 const Sec = ({ id, head, children }: { id: string; head: string; children: ReactNode }) => (
-  <section className="slop-sec" id={id}>
-    <h2>{head}</h2>
+  <section className="pb-sec" id={id}>
+    <h3 className="pb-h3">{head}</h3>
     {children}
   </section>
 )
 
 const install = (i: Install) => (
-  <div key={i.id} className="slop-run-item">
-    <p>{i.label}</p>
-    <Code code={i.code} />
-    <span className="muted">{i.note}</span>
-  </div>
+  <article key={i.id} className="pb-case">
+    <div>
+      <h4>{i.label}</h4>
+      <p className="pb-story">{i.note}</p>
+    </div>
+    <div data-prompt>
+      <Code code={i.code} />
+    </div>
+  </article>
 )
 
 const script = ([name, job]: [string, string]) => (
-  <article key={name} className="slop-card" data-script={name}>
-    <h3>
+  <article key={name} className="pb-case" data-script={name}>
+    <h4>
       <code>{name}</code>
-    </h3>
-    <p>{job}</p>
+    </h4>
+    <p className="pb-story">{job}</p>
   </article>
 )
 
@@ -90,10 +94,11 @@ const FILES: [string, string][] = [
 ]
 
 const Main = () => (
-  <div className="slop-main">
+  <div className="pb-content">
+    <h2 className="pb-title">Install, run and look inside</h2>
+    <p className="pb-when">Free. No account. No keys. Pick one install way, then read only the part you need.</p>
     <Sec id="install" head="Install">
-      <p className="lede">Free. No account. No keys. Pick one way.</p>
-      <div className="slop-run">{installs.map(install)}</div>
+      <div className="pb-cases">{installs.map(install)}</div>
       <p className="muted">
         Other agents that read SKILL.md folders can load the skills too, for example with{" "}
         <code>npx skills add uditgoenka/ubench -a opencode</code>.
@@ -157,7 +162,7 @@ const Main = () => (
         Each skill ships its own copy. When a tool a skill names is missing, the skill installs it
         with the package manager your repo already uses.
       </p>
-      <div className="slop-grid">{scripts.map(script)}</div>
+      <div className="pb-cases">{scripts.map(script)}</div>
     </Sec>
 
     <Sec id="hooks" head="Hooks">
@@ -210,9 +215,11 @@ export default function Docs() {
         title="Reference"
         lede="Everything ubench needs is Python 3 and git. The scripts use the standard library only."
       />
-      <div className="wrap slop-body">
-        <Menu />
-        <Main />
+      <div className="wrap pb">
+        <div className="pb-part">
+          <Menu />
+          <Main />
+        </div>
       </div>
     </>
   )

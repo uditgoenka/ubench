@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Button } from "@ui-sdk/react/button"
 import { Code } from "../code"
 import { SITE, skills, OG_IMAGES, type Skill } from "../content"
+import "../example/example.css"
 import "../hero.css"
 import { Phases } from "../home-sections"
 import { JsonLd } from "../json-ld"
@@ -32,22 +33,25 @@ const LD = {
   })),
 }
 
-const card = (s: Skill) => (
-  <article key={s.name} id={s.name} className="skill-card" data-skill-card={s.name}>
-    <header className="skill-card-head">
-      <p className="try-verb">{s.verb}</p>
-      <h2>
-        <code>{s.name}</code>
-      </h2>
-    </header>
-    <p className="skill-card-line">{s.line}</p>
-    <Phases list={s.phases} />
-    <ul className="points">
-      {s.leaves.map((l) => (
-        <li key={l}>{l}</li>
-      ))}
-    </ul>
-    <Code code={s.prompt} />
+const card = (s: Skill, i: number) => (
+  <article key={s.name} id={s.name} className="pb-case" data-skill-card={s.name}>
+    <div>
+      <h4>
+        <span className="pb-n">{String(i + 1).padStart(2, "0")}</span> <code>{s.name}</code>
+      </h4>
+      <p className="pb-story">
+        {s.verb}. {s.line}
+      </p>
+      <Phases list={s.phases} />
+      <ul className="points">
+        {s.leaves.map((l) => (
+          <li key={l}>{l}</li>
+        ))}
+      </ul>
+    </div>
+    <div data-prompt>
+      <Code code={s.prompt} />
+    </div>
   </article>
 )
 
@@ -57,21 +61,32 @@ export default function Skills() {
       <JsonLd data={LD} />
       <PageHead
         n="Skills"
-        title="Four skills, one rule: a script decides when it is done"
+        title="Four skills. A script decides when each is done"
         lede="Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build."
       />
-      <section className="wrap sec">
-        <div className="skill-grid">{skills.map(card)}</div>
-      </section>
-      <section className="wrap sec page-next">
-        <h2>Not sure where to start?</h2>
-        <p className="lede">The guide walks one feature through all four skills.</p>
-        <div className="hero-actions">
-          <Button className="cta-btn" render={<Link href="/guide" />}>
-            Open the guide <span aria-hidden="true">→</span>
-          </Button>
+      <div className="wrap pb">
+        <div className="pb-part">
+          <nav className="pb-side" aria-label="Skills">
+            {skills.map((s) => (
+              <a key={s.name} href={"#" + s.name}>
+                {s.name}
+              </a>
+            ))}
+          </nav>
+          <div className="pb-content">
+            <h2 className="pb-title">What each skill does</h2>
+            <p className="pb-when">Phases in order, what it leaves on disk, and the prompt to start it.</p>
+            <div className="pb-cases">{skills.map(card)}</div>
+            <h3 className="pb-h3">Not sure where to start?</h3>
+            <p className="pb-when">The guide walks one feature through all four skills.</p>
+            <div className="hero-actions">
+              <Button className="cta-btn" render={<Link href="/guide" />}>
+                Open the guide <span aria-hidden="true">→</span>
+              </Button>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
     </>
   )
 }

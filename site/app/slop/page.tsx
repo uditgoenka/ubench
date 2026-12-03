@@ -87,17 +87,20 @@ const stat = (n: number, label: string) => (
 )
 
 const Top = () => (
-  <PageHead
-    n="Slop"
-    title="What coding slop looks like, and the script that catches each kind"
-    lede="Agent-written code can run and still be wrong to keep: a ladder of branches, SQL built from a string, a click on a plain box. ubench has a rule for each kind. Every rule on this page is read from the scanner source."
-  >
-    <ul className="slop-stats">
-      {stat(rules.length, "rules")}
-      {stat(FAMILIES.length, "families")}
-      {stat(specimens.length, "measured examples")}
-    </ul>
-  </PageHead>
+  <>
+    <PageHead
+      n="Slop"
+      title="What slop looks like, and the rule that catches it"
+      lede="Agent code can run and still be wrong to keep. ubench has a rule for each kind, read from the scanner source."
+    />
+    <section className="wrap" aria-label="Scanner totals">
+      <ul className="slop-stats">
+        {stat(rules.length, "rules")}
+        {stat(FAMILIES.length, "families")}
+        {stat(specimens.length, "measured examples")}
+      </ul>
+    </section>
+  </>
 )
 
 const menuLink = (f: Family) => (
