@@ -6,7 +6,6 @@ import { installs, scripts, SITE, OG_IMAGES, type Install } from "../content"
 import { JsonLd } from "../json-ld"
 import { PageHead } from "../page-head"
 import "../slop/slop.css"
-import { Sponsor } from "../sponsor"
 
 const title = "ubench docs: install, proof scripts, hooks and run folders"
 const description =
@@ -211,7 +210,6 @@ export default function Docs() {
         title="Reference"
         lede="Everything ubench needs is Python 3 and git. The scripts use the standard library only."
       />
-      <Sponsor />
       <div className="wrap slop-body">
         <Menu />
         <Main />

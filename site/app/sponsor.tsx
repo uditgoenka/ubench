@@ -3,12 +3,14 @@ import { SPONSOR } from "./content"
 const ALT = "60dB Token Factory: unlimited tokens, one flat price, no token metering"
 
 export const HelloBar = () => (
+  <aside aria-label="Sponsor">
   <a className="hello" href={SPONSOR} rel="sponsored">
     <span className="hello-tag">Sponsor</span>
     <b>60dB Token Factory</b>
     <span className="hello-more">Unlimited tokens. One flat price.</span>
     <span className="hello-go">Buy seats</span>
   </a>
+  </aside>
 )
 
 export const HeroTicket = () => (

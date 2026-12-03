@@ -7,7 +7,6 @@ import "../hero.css"
 import { Phases } from "../home-sections"
 import { JsonLd } from "../json-ld"
 import { PageHead } from "../page-head"
-import { Sponsor } from "../sponsor"
 
 const title = "The four ubench skills"
 const description =
@@ -60,7 +59,6 @@ export default function Skills() {
         title="Four skills, one rule: a script decides when it is done"
         lede="Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build."
       />
-      <Sponsor />
       <section className="wrap sec">
         <div className="skill-grid">{skills.map(card)}</div>
       </section>

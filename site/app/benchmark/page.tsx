@@ -8,7 +8,7 @@ import { OG_IMAGES, SITE } from "../content"
 import bench from "../data/benchmark.json"
 import "../home.css"
 import { JsonLd } from "../json-ld"
-import { Sponsor } from "../sponsor"
+import { PageHead } from "../page-head"
 
 const title = "ubench benchmark: 493 findings on one real rebuild"
 const description =
@@ -40,15 +40,7 @@ const limit = (t: string) => (
   </li>
 )
 
-const Top = () => (
-  <section className="wrap sec bench-page">
-    <header className="sec-head">
-      <p className="sec-n">Benchmark</p>
-      <h1>{bench.title}</h1>
-      <p className="lede">{bench.lede}</p>
-    </header>
-  </section>
-)
+const Top = () => <PageHead n="Benchmark" title={bench.title} lede={bench.lede} />
 
 const Numbers = () => (
   <section className="wrap sec">
@@ -95,7 +87,6 @@ export default function Benchmark() {
     <>
       <JsonLd data={LD} />
       <Top />
-      <Sponsor />
       <Numbers />
       {chartSec(bench.charts.time, <BenchTimeline />)}
       {chartSec(bench.charts.cuts, <BenchCuts />)}

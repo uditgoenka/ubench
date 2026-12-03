@@ -1,57 +1,46 @@
-.ex-menu-group + .ex-menu-group { margin-top: 14px; }
-.ex-intro {
-  display: grid;
-  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
-  gap: 32px;
-  align-items: end;
-  margin: 72px 0 8px;
-  scroll-margin-top: 120px;
-}
-.ex-card {
-  aspect-ratio: 0.8 / 1;
-  border-radius: 18px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background:
-    radial-gradient(120% 90% at 85% 100%, var(--accent) 0%, transparent 55%),
-    radial-gradient(90% 80% at 10% 0%, var(--accent3) 0%, transparent 60%),
-    var(--ink);
-  color: var(--on-ink);
-}
-.ex-card-tag { font: 500 12px/1 var(--mono); opacity: 0.8; }
-.ex-card-name { font: 600 20px/1.15 var(--mono); overflow-wrap: anywhere; }
-.ex-intro-text h2 { margin: 0 0 10px; font-family: var(--display); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
-.ex-intro-text p { margin: 0; color: var(--muted); }
-.ex-sec {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding: 36px 0;
-  border-top: 1px solid var(--line);
-  scroll-margin-top: 120px;
-}
-.ex-n { margin: 0 0 12px; font: 500 12px/1 var(--mono); color: var(--muted); }
-.ex-sec h2 { margin: 0 0 12px; font-family: var(--display); font-size: 26px; letter-spacing: -0.01em; }
-.ex-sec .lede { max-width: 62ch; }
-.ex-steps { display: grid; gap: 10px; margin: 6px 0 20px; padding: 0; list-style: none; counter-reset: step; }
-.ex-steps li { position: relative; padding-left: 36px; line-height: 1.55; counter-increment: step; }
-.ex-steps li::before {
-  content: counter(step);
-  position: absolute; left: 0; top: 1px;
-  width: 24px; height: 24px;
-  border: 1px solid var(--line2); border-radius: 50%;
-  font: 600 12px/22px var(--mono); text-align: center; color: var(--accent);
-}
-.ex-out {
-  margin: 12px 0 0; padding: 16px 18px; border-radius: 12px;
-  background: var(--term); color: var(--term-text);
-  font: 400 13px/1.7 var(--mono);
-  white-space: pre-wrap; overflow-wrap: anywhere;
-}
+.pb { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 96px; }
+.pb-part:not([hidden]) { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 48px; }
+.pb-side { position: sticky; top: 150px; align-self: start; display: grid; gap: 2px; }
+.pb-side a { padding: 7px 12px; border-radius: 8px; font-size: 14px; color: var(--muted); text-decoration: none; }
+.pb-side a:hover { background: var(--bg2); color: var(--text); }
+.pb-content { min-width: 0; max-width: 860px; }
+.pb-nav { position: sticky; top: 86px; z-index: 3; display: flex; gap: 2px; width: max-content; max-width: 100%; overflow-x: auto; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg2); }
+.pb-nav button { display: flex; gap: 8px; align-items: center; padding: 8px 16px; border: 0; border-radius: 999px; background: none; font: 500 14px/1 var(--display); color: var(--muted); white-space: nowrap; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.pb-nav button[aria-current] { background: var(--panel); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08); }
+.pb-tag { font: 500 12px/1 var(--mono); }
+.pb-part[hidden] { display: none; }
+.pb-title { margin: 0 0 8px; font-family: var(--display); font-size: clamp(28px, 3vw, 40px); line-height: 1.08; letter-spacing: -0.02em; }
+.pb-when { margin: 0 0 28px; color: var(--muted); }
+.pb-label { margin: 0 0 10px; font: 500 12px/1 var(--mono); color: var(--muted); }
+.pb-h3 { margin: 48px 0 16px; font: 500 12px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.pb-cases { display: grid; border-top: 1px solid var(--line); }
+.pb-case { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 24px; align-items: start; padding: 24px 0; border-bottom: 1px solid var(--line); }
+.pb-case h4 { margin: 0 0 8px; font-size: 16px; }
+.pb-story { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--muted); }
+.pb .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.pb-case .code pre { padding: 12px 14px; font-size: 0.8rem; }
+.pb-main, .pb-part { min-width: 0; }
+.pb-steps { border-top: 1px solid var(--line); }
+.pb-step { border-bottom: 1px solid var(--line); }
+.pb-step summary { display: flex; gap: 16px; align-items: baseline; padding: 16px 0; cursor: pointer; list-style: none; }
+.pb-step summary::-webkit-details-marker { display: none; }
+.pb-step summary::after { content: "+"; margin-left: auto; font: 400 18px/1 var(--mono); color: var(--muted); }
+.pb-step[open] summary::after { content: "−"; }
+.pb-n { font: 500 12px/1 var(--mono); color: var(--muted); }
+.pb-st { font-weight: 600; }
+.pb-body { padding: 0 0 24px 36px; }
+.pb-body > p { margin: 0 0 14px; max-width: 62ch; color: var(--muted); }
+.ex-steps { display: grid; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; counter-reset: step; }
+.ex-steps li { position: relative; padding-left: 34px; line-height: 1.55; counter-increment: step; }
+.ex-steps li::before { content: counter(step); position: absolute; left: 0; top: 1px; width: 22px; height: 22px; border: 1px solid var(--line2); border-radius: 50%; font: 600 11px/20px var(--mono); text-align: center; color: var(--accent); }
+.ex-out { margin: 12px 0 0; padding: 14px 16px; border-radius: 12px; background: var(--term); color: var(--term-text); font: 400 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 .ex-out span { display: block; }
-.slop-main pre { max-width: 100%; overflow-x: auto; }
-@media (max-width: 720px) {
-  .ex-intro { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 18px; margin-top: 48px; }
-  .ex-card-name { font-size: 15px; }
+.pb-body pre { max-width: 100%; overflow-x: auto; }
+.pb-next { margin-top: 40px; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font: inherit; cursor: pointer; }
+@media (max-width: 900px) {
+  .pb-nav { top: 0; border-radius: 14px; }
+  .pb-case { grid-template-columns: minmax(0, 1fr); }
+  .pb-part:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pb-side { display: none; }
+  .pb-body { padding-left: 0; }
 }

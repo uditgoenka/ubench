@@ -7,7 +7,7 @@ import rules from "../data/rules.json"
 import specimens from "../data/specimens.json"
 import "../home.css"
 import { JsonLd } from "../json-ld"
-import { Sponsor } from "../sponsor"
+import { PageHead } from "../page-head"
 import { Detector } from "./detector"
 import "./slop.css"
 
@@ -87,22 +87,17 @@ const stat = (n: number, label: string) => (
 )
 
 const Top = () => (
-  <section className="wrap sec slop-hero">
-    <header className="sec-head">
-      <p className="sec-n">Slop</p>
-      <h1>What coding slop looks like, and the script that catches each kind</h1>
-      <p className="lede">
-        Agent-written code can run and still be wrong to keep: a ladder of branches, SQL built from
-        a string, a click on a plain box. ubench has a rule for each kind. Every rule on this page
-        is read from the scanner source.
-      </p>
-    </header>
+  <PageHead
+    n="Slop"
+    title="What coding slop looks like, and the script that catches each kind"
+    lede="Agent-written code can run and still be wrong to keep: a ladder of branches, SQL built from a string, a click on a plain box. ubench has a rule for each kind. Every rule on this page is read from the scanner source."
+  >
     <ul className="slop-stats">
       {stat(rules.length, "rules")}
       {stat(FAMILIES.length, "families")}
       {stat(specimens.length, "measured examples")}
     </ul>
-  </section>
+  </PageHead>
 )
 
 const menuLink = (f: Family) => (
@@ -237,7 +232,6 @@ export default function SlopPage() {
     <>
       <JsonLd data={LD} />
       <Top />
-      <Sponsor />
       <div className="wrap slop-body">
         <Menu />
         <Main />
