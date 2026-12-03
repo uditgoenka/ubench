@@ -1,0 +1,57 @@
+.ex-menu-group + .ex-menu-group { margin-top: 14px; }
+.ex-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: end;
+  margin: 72px 0 8px;
+  scroll-margin-top: 120px;
+}
+.ex-card {
+  aspect-ratio: 0.8 / 1;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    radial-gradient(120% 90% at 85% 100%, var(--accent) 0%, transparent 55%),
+    radial-gradient(90% 80% at 10% 0%, var(--accent3) 0%, transparent 60%),
+    var(--ink);
+  color: var(--on-ink);
+}
+.ex-card-tag { font: 500 12px/1 var(--mono); opacity: 0.8; }
+.ex-card-name { font: 600 20px/1.15 var(--mono); overflow-wrap: anywhere; }
+.ex-intro-text h2 { margin: 0 0 10px; font-family: var(--display); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
+.ex-intro-text p { margin: 0; color: var(--muted); }
+.ex-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 36px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 120px;
+}
+.ex-n { margin: 0 0 12px; font: 500 12px/1 var(--mono); color: var(--muted); }
+.ex-sec h2 { margin: 0 0 12px; font-family: var(--display); font-size: 26px; letter-spacing: -0.01em; }
+.ex-sec .lede { max-width: 62ch; }
+.ex-steps { display: grid; gap: 10px; margin: 6px 0 20px; padding: 0; list-style: none; counter-reset: step; }
+.ex-steps li { position: relative; padding-left: 36px; line-height: 1.55; counter-increment: step; }
+.ex-steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 1px;
+  width: 24px; height: 24px;
+  border: 1px solid var(--line2); border-radius: 50%;
+  font: 600 12px/22px var(--mono); text-align: center; color: var(--accent);
+}
+.ex-out {
+  margin: 12px 0 0; padding: 16px 18px; border-radius: 12px;
+  background: var(--term); color: var(--term-text);
+  font: 400 13px/1.7 var(--mono);
+  white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.ex-out span { display: block; }
+.slop-main pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 720px) {
+  .ex-intro { grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 18px; margin-top: 48px; }
+  .ex-card-name { font-size: 15px; }
+}

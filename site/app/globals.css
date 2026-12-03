@@ -356,12 +356,12 @@ code {
 
 @media (max-width: 900px) {
   .top-row {
-    gap: 14px;
+    gap: 10px;
   }
 
   .nav {
-    gap: 14px;
-    font-size: 0.95rem;
+    gap: 10px;
+    font-size: 0.9rem;
   }
 
   .brand-wrap {
