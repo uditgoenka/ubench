@@ -1,6 +1,9 @@
 "use client"
 
 import { useState, type CSSProperties, type PointerEvent } from "react"
+import { Collapsible, CollapsiblePanel, CollapsibleTrigger } from "@ui-sdk/react/collapsible"
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control"
+import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from "@ui-sdk/react/slider"
 import bench from "./data/benchmark.json"
 
 type Day = (typeof bench.days)[number]
@@ -62,7 +65,7 @@ const column = (on: number) => (d: Day, i: number) => (
 )
 
 const Readout = ({ d }: { d: Day }) => (
-  <p className="bt-read" aria-live="polite">
+  <p className="bt-read" id="bt-read" aria-live="polite">
     <b>{d.label}</b>
     <span className="bt-k">{d.logged} logged</span>
     <span className="bt-k bt-k-fixed">{d.fixed} marked fixed</span>
@@ -87,13 +90,15 @@ const TABLE_HEAD = (
 )
 
 const Table = () => (
-  <details className="bt-table">
-    <summary>{bench.charts.time.table}</summary>
-    <table>
-      <thead>{TABLE_HEAD}</thead>
-      <tbody>{DAYS.map(tableRow)}</tbody>
-    </table>
-  </details>
+  <Collapsible className="bt-table">
+    <CollapsibleTrigger className="bt-table-trigger">{bench.charts.time.table}</CollapsibleTrigger>
+    <CollapsiblePanel className="bt-table-panel" hiddenUntilFound>
+      <table>
+        <thead>{TABLE_HEAD}</thead>
+        <tbody>{DAYS.map(tableRow)}</tbody>
+      </table>
+    </CollapsiblePanel>
+  </Collapsible>
 )
 
 const GRID = [0, TOP / 2, TOP]
@@ -130,19 +135,25 @@ const Plot = ({ at, setAt }: Scrubber) => (
 )
 
 const Scrub = ({ at, setAt }: Scrubber) => (
-  <label className="bt-scrub">
-    <span>{bench.charts.time.scrub}</span>
-    <input
-      type="range"
+  <div className="bt-scrub">
+    <span aria-hidden="true">{bench.charts.time.scrub}</span>
+    <Slider
+      className="bt-scrub-slider"
       data-bench-scrub
+      value={at}
       min={0}
       max={LAST}
       step={1}
-      value={at}
-      aria-valuetext={DAYS[at].label}
-      onChange={(e) => setAt(Number(e.target.value))}
-    />
-  </label>
+      onValueChange={(v) => setAt(Array.isArray(v) ? v[0] : v)}
+    >
+      <SliderControl className="bt-scrub-control">
+        <SliderTrack className="bt-scrub-track">
+          <SliderIndicator className="bt-scrub-fill" />
+          <SliderThumb className="bt-scrub-thumb" aria-label={bench.charts.time.scrub} aria-describedby="bt-read" />
+        </SliderTrack>
+      </SliderControl>
+    </Slider>
+  </div>
 )
 
 const Axis = () => <p className="bt-axis">{TICKS.map(tick)}</p>
@@ -213,22 +224,22 @@ export function BenchCuts() {
   const [mode, setMode] = useState<Mode>("count")
 
   const pick = (m: (typeof MODES)[number]) => (
-    <button
-      key={m.key}
-      type="button"
-      data-bench-mode={m.key}
-      aria-pressed={mode === m.key}
-      onClick={() => setMode(m.key)}
-    >
+    <SegmentedControlItem key={m.key} value={m.key} data-bench-mode={m.key}>
       {m.label}
-    </button>
+    </SegmentedControlItem>
   )
 
   return (
     <>
-      <div className="bench-modes" role="group" aria-label="Show bars as">
+      <SegmentedControl
+        className="bench-modes"
+        aria-label="Show bars as"
+        value={mode}
+        onValueChange={(v) => v !== null && setMode(v as Mode)}
+      >
+        <SegmentedControlIndicator className="bench-modes-thumb" />
         {MODES.map(pick)}
-      </div>
+      </SegmentedControl>
       <div className="bench-cols">{GROUPS.map(group(mode))}</div>
     </>
   )
