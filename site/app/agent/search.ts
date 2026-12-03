@@ -3,7 +3,7 @@ import { body, pageUrl } from "./markdown"
 
 type Hit = { title: string; url: string; text: string; score: number }
 
-const words = (s: string) => s.toLowerCase().match(/[a-z0-9.\-]+/g) ?? []
+const words = (s: string) => s.toLowerCase().match(/[a-z0-9.-]+/g) ?? []
 const slug = (h: string) => h.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")
 
 const sections = () =>
