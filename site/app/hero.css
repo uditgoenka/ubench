@@ -195,6 +195,75 @@
 .cmp-stage:active .cmp-seam::after {
   transform: translate(-50%, -50%) scale(1.08);
 }
+.cmp-chip {
+  position: absolute;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font: 600 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  transition: opacity 180ms ease, transform 220ms var(--ease-out);
+}
+.cmp-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.cmp-chip-before {
+  left: 12px;
+  border: 1px solid var(--line2);
+  background: color-mix(in srgb, var(--panel) 80%, transparent);
+  color: var(--muted);
+  opacity: clamp(0, (var(--p) - 14) / 10, 1);
+}
+.cmp-chip-after {
+  right: 12px;
+  border: 1px solid color-mix(in srgb, var(--term-ok) 40%, transparent);
+  background: color-mix(in srgb, var(--term) 80%, transparent);
+  color: var(--term-ok);
+  opacity: clamp(0, (86 - var(--p)) / 10, 1);
+}
+.cmp-stage:active .cmp-chip {
+  transform: translateY(2px);
+}
+.cmp-claim,
+.cmp-note,
+.cmp-term,
+.cmp-tags li {
+  animation: cmp-in 360ms var(--ease-out) both;
+}
+.cmp-note {
+  animation-delay: 60ms;
+}
+.cmp-term {
+  animation-delay: 40ms;
+}
+.cmp-tags li {
+  animation-delay: calc(160ms + var(--n, 0) * 60ms);
+}
+@keyframes cmp-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+    filter: blur(2px);
+  }
+}
+.cmp-seam::after {
+  animation: cmp-nudge 1.4s var(--ease-out) 600ms 1 both;
+}
+@keyframes cmp-nudge {
+  30% { transform: translate(calc(-50% - 10px), -50%); }
+  60% { transform: translate(calc(-50% + 6px), -50%); }
+}
 .cmp-range {
   position: absolute;
   inset: 0;
@@ -352,9 +421,17 @@
   .cta-btn span,
   .cmp-thumb,
   .cmp-pills button,
+  .cmp-chip,
   .agents li,
   .agents svg,
   .agents li::after {
     transition: none;
+  }
+  .cmp-claim,
+  .cmp-note,
+  .cmp-term,
+  .cmp-tags li,
+  .cmp-seam::after {
+    animation: none;
   }
 }

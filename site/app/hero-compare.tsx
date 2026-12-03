@@ -30,8 +30,8 @@ const After = ({ p }: PaneProps) => (
       ))}
     </pre>
     <ul className="cmp-tags">
-      {p.tags.map((t) => (
-        <li key={t}>{t}</li>
+      {p.tags.map((t, i) => (
+        <li key={t} style={{ "--n": i } as CSSProperties}>{t}</li>
       ))}
     </ul>
   </div>
@@ -70,13 +70,15 @@ export function HeroCompare() {
   const [skill, setSkill] = useState(0)
   const [pos, setPos] = useState(46)
   const panel = data.panels[skill]
-  const vars = { "--pos": pos + "%", "--i": skill } as CSSProperties
+  const vars = { "--pos": pos + "%", "--p": pos, "--i": skill } as CSSProperties
 
   return (
     <div className="cmp" style={vars} data-compare>
       <div className="cmp-stage">
-        <Before p={panel} />
-        <After p={panel} />
+        <Before key={"b" + panel.id} p={panel} />
+        <After key={"a" + panel.id} p={panel} />
+        <span className="cmp-chip cmp-chip-before" aria-hidden="true">Before</span>
+        <span className="cmp-chip cmp-chip-after" aria-hidden="true">After</span>
         <span className="cmp-seam" aria-hidden="true" />
         <Range pos={pos} onPos={setPos} />
       </div>
