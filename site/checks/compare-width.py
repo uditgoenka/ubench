@@ -14,7 +14,7 @@ with sync_playwright() as p:
             pg.eval_on_selector(".cmp-range input[type=range]", "(e,v)=>{const s=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set;s.call(e,v);e.dispatchEvent(new Event('input',{bubbles:true}))}", v)
             pg.wait_for_timeout(100)
             for sel in [".cmp-before", ".cmp-after"]:
-                box = pg.eval_on_selector(sel, "e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e).clipPath;return {w:r.width,clip:c}}")
+                box = pg.eval_on_selector(sel, "e=>{const r=e.getBoundingClientRect(),c=e.computedStyleMap().get('clip-path').toString();return {w:r.width,clip:c}}")
                 if box["clip"] == "none" and box["w"] < MIN:
                     bad += 1
                     print(f"squeezed {sel} {box['w']:.0f}px at {w}px slider {v}")
