@@ -40,7 +40,7 @@
 .pb-body pre { max-width: 100%; overflow-x: auto; }
 .pb-next { margin-top: 40px; padding: 12px 20px; border: 0; border-radius: 999px; background: var(--ink); color: var(--on-ink); font: inherit; cursor: pointer; }
 @media (max-width: 900px) {
-  .pb-nav { top: 0; border-radius: 14px; }
+  .pb-nav { top: 0; flex-wrap: wrap; width: auto; border-radius: 14px; }
   .pb-case { grid-template-columns: minmax(0, 1fr); }
   .pb-part:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .pb-side { display: none; }
