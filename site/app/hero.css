@@ -261,7 +261,13 @@
 }
 @media (max-width: 1419px) {
   .cmp-mark {
-    display: none;
+    left: auto;
+    right: calc(100% - var(--seam));
+    width: 12px;
+  }
+  .cmp-mark b {
+    padding: 5px 8px;
+    font-size: 12px;
   }
 }
 .cmp-stage:active .cmp-chip {
