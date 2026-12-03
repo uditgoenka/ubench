@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 import type { CSSProperties } from "react"
+import { SegmentedControl, SegmentedControlIndicator, SegmentedControlItem } from "@ui-sdk/react/segmented-control"
+import { Slider, SliderControl, SliderThumb, SliderTrack } from "@ui-sdk/react/slider"
 import data from "./data/hero.json"
 
 type Panel = (typeof data.panels)[number]
@@ -55,32 +57,35 @@ const After = ({ p }: PaneProps) => (
 )
 
 const Range = ({ pos, onPos }: RangeProps) => (
-  <input
+  <Slider
     className="cmp-range"
-    type="range"
+    value={pos}
     min={0}
     max={100}
-    value={pos}
-    aria-label={RANGE_LABEL}
-    onChange={(e) => onPos(Number(e.target.value))}
-  />
+    onValueChange={(v) => onPos(Array.isArray(v) ? v[0] : v)}
+  >
+    <SliderControl className="cmp-range-control">
+      <SliderTrack className="cmp-range-track">
+        <SliderThumb className="cmp-range-thumb" aria-label={RANGE_LABEL} />
+      </SliderTrack>
+    </SliderControl>
+  </Slider>
 )
 
 const Pills = ({ skill, onSkill }: PillsProps) => (
-  <div className="cmp-pills" role="group" aria-label="Skill">
-    <span className="cmp-thumb" aria-hidden="true" />
+  <SegmentedControl
+    className="cmp-pills"
+    aria-label="Skill"
+    value={String(skill)}
+    onValueChange={(v) => v !== null && onSkill(Number(v))}
+  >
+    <SegmentedControlIndicator className="cmp-thumb" />
     {data.panels.map((p, i) => (
-      <button
-        key={p.id}
-        type="button"
-        data-skill-pill
-        aria-pressed={i === skill}
-        onClick={() => onSkill(i)}
-      >
+      <SegmentedControlItem key={p.id} value={String(i)} data-skill-pill>
         {p.label}
-      </button>
+      </SegmentedControlItem>
     ))}
-  </div>
+  </SegmentedControl>
 )
 
 export function HeroCompare() {
