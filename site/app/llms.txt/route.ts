@@ -1,4 +1,3 @@
-import { body } from "../agent/markdown"
 import { SITE } from "../content"
 import { PAGES, PAGE_KEYS } from "../page-data"
 
@@ -22,6 +21,5 @@ export function GET() {
     "- [Source code](https://github.com/uditgoenka/ubench)",
     "",
   ]
-  void body
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } })
 }
