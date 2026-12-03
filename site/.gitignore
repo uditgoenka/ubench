@@ -5,3 +5,6 @@ node_modules/
 next-env.d.ts
 app/data/dates.json
 *.tsbuildinfo
+public/.well-known/ard.json
+public/.well-known/ai-catalog.json
+public/.well-known/agent-skills/
