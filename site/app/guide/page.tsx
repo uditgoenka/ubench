@@ -1,4 +1,4 @@
-import { alternates } from "../page-data"
+import { alternates, HEADS } from "../page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@ui-sdk/react/button"
@@ -118,8 +118,8 @@ export default function Guide() {
       <JsonLd data={LD} />
       <PageHead
         n="Guide"
-        title="From idea to proven code in five steps"
-        lede="Each step ends on a number a script printed, not on the agent saying it is done."
+        title={HEADS.guide.title}
+        lede={HEADS.guide.lede}
       />
       <div className="wrap pb">
         <div className="pb-part">
@@ -132,8 +132,8 @@ export default function Guide() {
             <a href="#tips">Tips</a>
           </nav>
           <div className="pb-content">
-            <h2 className="pb-title">One feature, start to finish</h2>
-            <p className="pb-when">Copy each prompt in order. Open a step only when you want the detail.</p>
+            <h2 className="pb-title">{HEADS.guide.part}</h2>
+            <p className="pb-when">{HEADS.guide.when}</p>
             <div className="pb-cases">{steps.map(stepRow)}</div>
             <h3 className="pb-h3" id="tips">
               Tips

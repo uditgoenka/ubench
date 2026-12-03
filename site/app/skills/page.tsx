@@ -1,4 +1,4 @@
-import { alternates } from "../page-data"
+import { alternates, HEADS } from "../page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Button } from "@ui-sdk/react/button"
@@ -61,8 +61,8 @@ export default function Skills() {
       <JsonLd data={LD} />
       <PageHead
         n="Skills"
-        title="Four skills. A script decides when each is done"
-        lede="Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build."
+        title={HEADS.skills.title}
+        lede={HEADS.skills.lede}
       />
       <div className="wrap pb">
         <div className="pb-part">
@@ -74,8 +74,8 @@ export default function Skills() {
             ))}
           </nav>
           <div className="pb-content">
-            <h2 className="pb-title">What each skill does</h2>
-            <p className="pb-when">Phases in order, what it leaves on disk, and the prompt to start it.</p>
+            <h2 className="pb-title">{HEADS.skills.part}</h2>
+            <p className="pb-when">{HEADS.skills.when}</p>
             <div className="pb-cases">{skills.map(card)}</div>
             <h3 className="pb-h3">Not sure where to start?</h3>
             <p className="pb-when">The guide walks one feature through all four skills.</p>

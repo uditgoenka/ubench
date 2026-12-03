@@ -1,4 +1,4 @@
-import { alternates } from "../page-data"
+import { alternates, HEADS } from "../page-data"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Code } from "../code"
@@ -90,8 +90,8 @@ const Top = () => (
   <>
     <PageHead
       n="Slop"
-      title="What slop looks like, and the rule that catches it"
-      lede="Agent code can run and still be wrong to keep. ubench has a rule for each kind, read from the scanner source."
+      title={HEADS.slop.title}
+      lede={HEADS.slop.lede}
     />
     <section className="wrap" aria-label="Scanner totals">
       <ul className="slop-stats">
@@ -210,19 +210,19 @@ const LEDES = {
 
 const Main = () => (
   <div className="slop-main">
-    <Sec id="detector" head="Pick a kind. See what the scanner says." lede={LEDES.detector}>
+    <Sec id="detector" head={HEADS.slop.detector} lede={LEDES.detector}>
       <Detector />
     </Sec>
 
-    <Sec id="examples" head="Six files, before and after" lede={LEDES.examples}>
+    <Sec id="examples" head={HEADS.slop.examples} lede={LEDES.examples}>
       <div className="slop-grid">{specimens.map(example)}</div>
     </Sec>
 
-    <Sec id="process" head="How ubench stops slop from shipping" lede={LEDES.process}>
+    <Sec id="process" head={HEADS.slop.process} lede={LEDES.process}>
       <div className="slop-grid">{GUARDS.map(guard)}</div>
     </Sec>
 
-    <Sec id="run" head="Run it on your repo" lede={LEDES.run}>
+    <Sec id="run" head={HEADS.slop.run} lede={LEDES.run}>
       <div className="slop-run">{RUNS.map(run)}</div>
     </Sec>
 

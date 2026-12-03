@@ -1,6 +1,6 @@
 import type { NextConfig } from "next"
 
-const PAGES = "skills|docs|guide|slop|benchmark"
+const PAGES = "skills|docs|guide|example|slop|benchmark"
 const MD = [{ type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" }]
 
 const config: NextConfig = {

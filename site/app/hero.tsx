@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { HEADS } from "./page-data"
 import { Button } from "@ui-sdk/react/button"
 import { Code } from "./code"
 import agents from "./data/agent-icons.json"
@@ -38,7 +39,7 @@ const AgentRow = () => (
 const HeroText = () => (
   <div className="hero-text">
     <h1>
-      Plan it. Build it. Hunt the bugs. <em>With proof at every step.</em>
+      {HEADS.home.lead} <em>{HEADS.home.em}</em>
     </h1>
     <p className="lede">{LEDE}</p>
     <div className="hero-actions">

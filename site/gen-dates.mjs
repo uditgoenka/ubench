@@ -7,6 +7,7 @@ const FILES = {
   skills: ["app/skills/page.tsx", "app/content.ts"],
   docs: ["app/docs/page.tsx", "app/page-data.ts", "app/content.ts"],
   guide: ["app/guide/page.tsx", "app/page-data.ts"],
+  example: ["app/example/page.tsx", "app/example/parts.ts", "app/example/sections.ts", "app/example/playbook.tsx"],
   slop: ["app/slop/page.tsx", "app/page-data.ts", "app/data/rules.json", "app/data/specimens.json"],
   benchmark: ["app/benchmark/page.tsx", "app/data/benchmark.json"],
 }

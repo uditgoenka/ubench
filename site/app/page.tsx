@@ -1,4 +1,4 @@
-import { alternates } from "./page-data"
+import { alternates, HEADS } from "./page-data"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Code } from "./code"
@@ -81,8 +81,8 @@ export default function Home() {
       </section>
 
       <section className="wrap block cta">
-        <h2>Try it on your next feature</h2>
-        <p className="muted">Install, then give the plan skill one sentence about what you want.</p>
+        <h2>{HEADS.cta.title}</h2>
+        <p className="muted">{HEADS.cta.lede}</p>
         <Code code="/ubench-plan add a weekly summary email for team admins" />
         <CtaLinks />
       </section>

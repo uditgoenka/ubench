@@ -109,10 +109,45 @@ export const SCRIPTS_LEDE =
 export const AGENTS_DOC: [string, string][] = [
   ["/llms.txt", "a short map of the site for AI tools, with a link to each page as Markdown."],
   ["/llms-full.txt", "every page as Markdown in one file."],
-  ["/index.md, /skills.md, /docs.md, /guide.md, /slop.md, /benchmark.md", "each page as Markdown. Asking a page with Accept: text/markdown gives the same text."],
+  ["/index.md, /skills.md, /docs.md, /guide.md, /example.md, /slop.md, /benchmark.md", "each page as Markdown. Asking a page with Accept: text/markdown gives the same text."],
   ["/.well-known/search?q=", "search across the site. GET with q, or QUERY with a text or JSON body. Results come back as Markdown with a source link and a score."],
   ["/rss.xml and /sitemap.xml", "every page with the date it last changed."],
 ]
+
+export const HEADS = {
+  home: { lead: "Plan it. Build it. Hunt the bugs.", em: "With proof at every step." },
+  skills: {
+    title: "Four skills. A script decides when each is done",
+    lede: "Use them alone or in a chain. Plan hands to build. Convert hands to plan, then build.",
+    part: "What each skill does",
+    when: "Phases in order, what it leaves on disk, and the prompt to start it.",
+  },
+  docs: {
+    title: "Reference",
+    lede: "Everything ubench needs is Python 3 and git. The scripts use the standard library only.",
+    part: "Install, run and look inside",
+    when: "Free. No account. No keys. Pick one install way, then read only the part you need.",
+  },
+  guide: {
+    title: "From idea to proven code in five steps",
+    lede: "Each step ends on a number a script printed, not on the agent saying it is done.",
+    part: "One feature, start to finish",
+    when: "Copy each prompt in order. Open a step only when you want the detail.",
+  },
+  slop: {
+    title: "What slop looks like, and the rule that catches it",
+    lede: "Agent code can run and still be wrong to keep. ubench has a rule for each kind, read from the scanner source.",
+    detector: "Pick a kind. See what the scanner says.",
+    examples: "Six files, before and after",
+    process: "How ubench stops slop from shipping",
+    run: "Run it on your repo",
+  },
+  example: {
+    title: "Get started with ubench, one skill at a time",
+    lede: "Pick a skill. Copy the prompt. Open a step only when you need it.",
+  },
+  cta: { title: "Try it on your next feature", lede: "Install, then give the plan skill one sentence about what you want." },
+}
 
 const slopTitle = "Coding slop: " + rules.length + " kinds, and the scripts that catch each one"
 
@@ -148,6 +183,14 @@ export const PAGES: Record<PageKey, { path: string; md: string; name: string; ti
     title: "ubench guide: one feature through all four skills",
     description:
       "A step-by-step walk from an idea to shipped, proven code with ubench: plan, build, hunt bugs and convert.",
+  },
+  example: {
+    path: "/example",
+    md: "/example.md",
+    name: "Playbook",
+    title: "ubench playbook: get started with each skill, step by step",
+    description:
+      "A detailed guide to ubench, split by skill: get started, ubench-plan, ubench-build, ubench-bug-hunter and ubench-convert, with a worked example on shadcn-ui/taxonomy.",
   },
   slop: {
     path: "/slop",

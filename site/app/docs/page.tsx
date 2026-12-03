@@ -1,4 +1,4 @@
-import { AGENTS_DOC, alternates } from "../page-data"
+import { AGENTS_DOC, alternates, HEADS } from "../page-data"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
 import { Code } from "../code"
@@ -95,8 +95,8 @@ const FILES: [string, string][] = [
 
 const Main = () => (
   <div className="pb-content">
-    <h2 className="pb-title">Install, run and look inside</h2>
-    <p className="pb-when">Free. No account. No keys. Pick one install way, then read only the part you need.</p>
+    <h2 className="pb-title">{HEADS.docs.part}</h2>
+    <p className="pb-when">{HEADS.docs.when}</p>
     <Sec id="install" head="Install">
       <div className="pb-cases">{installs.map(install)}</div>
       <p className="muted">
@@ -212,8 +212,8 @@ export default function Docs() {
       <JsonLd data={LD} />
       <PageHead
         n="Docs"
-        title="Reference"
-        lede="Everything ubench needs is Python 3 and git. The scripts use the standard library only."
+        title={HEADS.docs.title}
+        lede={HEADS.docs.lede}
       />
       <div className="wrap pb">
         <div className="pb-part">
