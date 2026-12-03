@@ -11,23 +11,18 @@ type RangeProps = { pos: number; onPos: (n: number) => void }
 
 const RANGE_LABEL = "Move the line between the agent's claim and the script's proof"
 
-const MARKS = [
-  { text: "No check", y: 6 },
-  { text: "Claims done", y: 52 },
-  { text: "No command", y: 62 },
-  { text: "No proof", y: 74 },
-]
+const MARK_Y = [6, 52, 62, 74]
 
-const Marks = () => (
+const Marks = ({ p }: PaneProps) => (
   <>
-    {MARKS.map((m, i) => (
+    {p.marks.map((text, i) => (
       <span
-        key={m.text}
+        key={p.id + text}
         className="cmp-mark"
         aria-hidden="true"
-        style={{ "--y": m.y + "%", "--n": i } as CSSProperties}
+        style={{ "--y": MARK_Y[i] + "%", "--n": i } as CSSProperties}
       >
-        <b>{m.text}</b>
+        <b>{text}</b>
       </span>
     ))}
   </>
@@ -101,7 +96,7 @@ export function HeroCompare() {
         <After key={"a" + panel.id} p={panel} />
         <span className="cmp-chip cmp-chip-before" aria-hidden="true">Before</span>
         <span className="cmp-chip cmp-chip-after" aria-hidden="true">After</span>
-        <Marks />
+        <Marks p={panel} />
         <span className="cmp-seam" aria-hidden="true" />
         <Range pos={pos} onPos={setPos} />
       </div>

@@ -26,7 +26,15 @@
           "tone": "bad"
         }
       ],
-      "tags": ["a hole in the state table"]
+      "tags": [
+        "a hole in the state table"
+      ],
+      "marks": [
+        "Self-graded",
+        "Says done",
+        "No check",
+        "No proof"
+      ]
     },
     {
       "id": "ubench-build",
@@ -50,7 +58,16 @@
           "tone": "ok"
         }
       ],
-      "tags": ["a loss is undone", "a win is kept"]
+      "tags": [
+        "a loss is undone",
+        "a win is kept"
+      ],
+      "marks": [
+        "Self-graded",
+        "Says works",
+        "No test run",
+        "No output"
+      ]
     },
     {
       "id": "ubench-bug-hunter",
@@ -66,7 +83,15 @@
           "tone": "bad"
         }
       ],
-      "tags": ["no proof, no fixed"]
+      "tags": [
+        "no proof, no fixed"
+      ],
+      "marks": [
+        "Self-graded",
+        "Says fixed",
+        "No repro",
+        "No proof"
+      ]
     },
     {
       "id": "ubench-convert",
@@ -90,7 +115,15 @@
           "tone": "bad"
         }
       ],
-      "tags": ["a layer break"]
+      "tags": [
+        "a layer break"
+      ],
+      "marks": [
+        "Self-graded",
+        "Says clean",
+        "No scan",
+        "No proof"
+      ]
     }
   ]
 }
