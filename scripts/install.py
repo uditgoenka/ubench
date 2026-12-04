@@ -76,7 +76,9 @@ def main():
             merge(cfg_path, skills_dir, False, data)  # hooks go first, so none points at a removed script
         for name in SKILLS:
             dest = skills_dir / name
-            if dest.exists():
+            if dest.is_symlink():
+                dest.unlink()  # a link made by another installer: remove the link, never its target
+            elif dest.exists():
                 shutil.rmtree(dest)
             if mode == "install":
                 shutil.copytree(HERE / "skills" / name, dest, ignore=shutil.ignore_patterns("__pycache__"))
