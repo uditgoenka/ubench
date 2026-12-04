@@ -252,6 +252,7 @@ if __name__ == "__main__":
         print(add(a[1], a[2], a[3]))
     elif len(a) in (4, 5) and a[0] == "set":
         set_task(a[1], a[2], a[3], *a[4:5])
+        print(f"{a[2]} is now {a[3]}")
     elif len(a) == 2 and a[0] == "status":
         sys.exit(task_status(a[1]))
 
