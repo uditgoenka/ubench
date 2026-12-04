@@ -1,0 +1,2 @@
+{"name":"command","elapsed_seconds":7.909,"budget_seconds":480,"exit_code":0,"limit":"command","timed_out":false}
+{"name":"python3 tests/run.py","elapsed_seconds":10.614,"budget_seconds":480,"exit_code":0,"limit":"command","timed_out":false}

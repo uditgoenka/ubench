@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "generated_at": "2026-12-04T13:01:46Z",
+  "repository": {
+    "name_with_owner": "uditgoenka/ubench",
+    "git_remote_identity": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f"
+  },
+  "base": {
+    "ref": "origin/main",
+    "commit": "8ee842348ce56d577840296a00a72452636e4d1c",
+    "tree": "908271ecdd126288782e8837f7a0e161e019519f",
+    "tip": "8ee842348ce56d577840296a00a72452636e4d1c",
+    "source": "explicit"
+  },
+  "head": {
+    "ref": "fix/build-lessons",
+    "commit": "355e3190e2a24476537095ec3428e4cdae3acc85",
+    "tree": "e795e5ebbc8e83ce6f7569bba8d83614a917d804"
+  },
+  "diff": {
+    "digest": "e870f170faba6f86400fd9d8c75f5349f6b58d95f57a42b581d9fd7cd8848df0"
+  },
+  "phases": [
+    {
+      "number": 0,
+      "name": "preflight",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 1,
+      "name": "spec",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/spec.md"
+    },
+    {
+      "number": 2,
+      "name": "static",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 3,
+      "name": "tests",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 4,
+      "name": "regression",
+      "verdict": "SKIP",
+      "evidence": ".preprgate/evidence/regression.md"
+    },
+    {
+      "number": 5,
+      "name": "review",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review.md"
+    },
+    {
+      "number": 6,
+      "name": "zero-tech-debt",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/debt.md"
+    },
+    {
+      "number": 7,
+      "name": "react-health",
+      "verdict": "SKIP",
+      "evidence": "no React detected"
+    },
+    {
+      "number": 8,
+      "name": "security",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/security.md"
+    },
+    {
+      "number": 9,
+      "name": "adversarial",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/hunt.md"
+    },
+    {
+      "number": 10,
+      "name": "review-verification",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/verify.md"
+    },
+    {
+      "number": 11,
+      "name": "final-verification",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    }
+  ],
+  "commands": [
+    {
+      "command": "run-checks.out (gate deterministic checks)",
+      "exit_code": 0,
+      "duration_ms": 35000,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": "[REPO]/.preprgate/published-pr/run-checks.out.safe",
+        "digest": "8ad3a5bbbb087270ff4822b994820014fe9fc06d3b85645f152bef267f34d0f6",
+        "excerpt": "== preprgate deterministic checks ==\n→ secret grep\n  ✓ ok\n→ hermeticity (CI-parity) probe\n  ✓ hermeticity probe done\n== SEALED at 355e3190e2a2 — push is now authorized for this exact HEAD: git push origin fix/build-lessons ==\n── preprgate heartbeat 2026-12-04 13:01:46 UTC ──\n  [████████████████████████] 100%  13/13 phases\n  lane:   full: 32 files, 360 diff lines (exceeds fast-lane budget)\n  HEAD:   355e3190e2a2\n  status: ✅ SEALED — awaiting draft/CI publication\n  completed: 0 preflight, 1 spec, 2 static, 3 tests, 4 regression, 5 review, 6 quality, 7 react-health, 8 security, 9 bug-hunt, 10 verify-review, 11 final-verify\n  active:    —\n  failed:    —\n  next:      —\n  budget:    114s elapsed · 786s remaining (900s shared attempt)\n  phase budgets: 0:900s 1:900s 2:900s 3:900s 4:900s 5:900s 6:900s 7:900s 8:900s 9:900s 10:900s 11:900s\n  0:✓ 1:✓ 2:✓ 3:✓ 4:s 5:✓ 6:✓ 7:s 8:✓ 9:✓ 10:✓ 11:✓ 12:✓\ntiming: .preprgate/timing.md (script 18.5s, idle 73.7s)\n== all deterministic checks passed ==\nexit 0\n"
+      }
+    }
+  ],
+  "narrative": {
+    "problem": "A long build run with helper agents showed four holes: a wrong check could not be replaced, a long task looked stuck, the user had no progress bar, and nothing said what a helper agent may touch.",
+    "scope": "Three shared scripts (climb.py relock, tracker.py status and progress, hook.py stop), three reference texts, the build skill text, the readme and the version strings. No change to the plan, convert or bug-hunter flows.",
+    "zero_debt": "The bar is built once in tracker.progress and the stop hook calls it. Nothing kept for compatibility, no new config.",
+    "security": "Local files only. No network, credentials or new dependency. Secret, static, dependency and filesystem scans are clean.",
+    "regression": "Base: 37 tests, 0 failed. Head: 42 tests, 0 failed. check.py problems: 0 and e2e problems: 0 on both sides.",
+    "compatibility": "relock with no new flag behaves as before. tracker status prints the same lines, plus a note in brackets when a row has one.",
+    "rollback": "Revert this one commit. No stored data changes shape.",
+    "requirements": [
+      "relock can replace a wrong check command or regex, with a logged reason",
+      "tracker status shows the note of a task in progress",
+      "tracker progress prints one bar line and exits 0 at 100%",
+      "the stop hook shows the bar and still blocks when the tracker cannot be read",
+      "the build skill shows the bar every 5 to 10 minutes until 100%",
+      "a helper agent never marks its own work done",
+      "version 0.1.03"
+    ],
+    "changes": [
+      "climb.py: relock takes --check, --score and --ran",
+      "tracker.py: progress subcommand; status shows the row note",
+      "hook.py: stop adds the bar line of each active plan",
+      "score-keeper.md, field-lessons.md (lessons 31 and 32), ubench-build SKILL.md",
+      "README.md and version files to 0.1.03",
+      "five new tests"
+    ],
+    "decisions": [
+      "The timer belongs to the host: the skill names the command and the 5 to 10 minute interval, and ships no scheduler",
+      "A tracker that cannot be read costs the bar, never the block"
+    ],
+    "risks": [
+      "The bar counts dropped rows as closed, the same rule as open: 0"
+    ],
+    "gaps": [
+      "The base and head comparison was run by hand: the gate has no declared test command for this repository type"
+    ]
+  },
+  "telemetry": {
+    "elapsed_ms": 35000,
+    "unique_trees": 1,
+    "command_runs": 1,
+    "avoided_runs": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "unique_slices": 0,
+    "context_bytes": 1947,
+    "judgment_dispatches": 0,
+    "token_usage": null
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f",
+  "base": {
+    "ref": "origin/main",
+    "commit": "8ee842348ce56d577840296a00a72452636e4d1c",
+    "tree": "908271ecdd126288782e8837f7a0e161e019519f",
+    "tip": "8ee842348ce56d577840296a00a72452636e4d1c",
+    "source": "explicit"
+  },
+  "head": {
+    "ref": "fix/build-lessons",
+    "commit": "355e3190e2a24476537095ec3428e4cdae3acc85",
+    "tree": "e795e5ebbc8e83ce6f7569bba8d83614a917d804"
+  },
+  "diff": {
+    "digest": "e870f170faba6f86400fd9d8c75f5349f6b58d95f57a42b581d9fd7cd8848df0"
+  },
+  "lane": "full",
+  "gate_rules": {
+    "version": 1,
+    "digest": "03487e2f2338babfc858e02e14d1b0aca6e1797827f7c7f2622a4b6ab4ce6237"
+  },
+  "project_profile": {
+    "schema_version": 1,
+    "package_manager": "[REDACTED]",
+    "react": 0,
+    "node": 0,
+    "python": 0,
+    "go": 0,
+    "rust": 0
+  },
+  "context": {
+    "complete": true,
+    "prepared_at": "2026-12-04T12:59:53.767Z",
+    "cache_ttl_hours": 1,
+    "cache_bucket": "2026-12-04T12"
+  },
+  "records": {
+    "base.txt": "8737c4dd577a96a8b2e7557ca102ad41e459de985855f6e94105133a70a7b6c9",
+    "project-profile.json": "2df20a11c3e122eaec71d51896fc0abe4fd125a433d0ea67f7ffdd2f2fa5dc65",
+    "commands.txt": "51f5c92b84629af6bd9ff2dccbda5f2c430f0549e2062e5c5f0a402f6652bb71",
+    "diff.patch": "e870f170faba6f86400fd9d8c75f5349f6b58d95f57a42b581d9fd7cd8848df0",
+    "diff.index.json": "7098ecb1a7f78093dc36f374a07562be9d3b78f0dc2c155311f7ee743ee95eb4",
+    "changed-files.nul": "a236573c8a7739443b56e962b293afa9e6055b7db313f8d8e2bdfc544b39e0c5",
+    "changed-files.json": "4f54961a6d9158bf645098124bfb0cccb4e1a31c53ffeddefaffe9057785e23b",
+    "digest.txt": "c111a1602dc2ec167cb710cacab4750c6943a1470e364aa11812438022c3a466",
+    "blast-radius.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "lane.txt": "385149b289758bbe548d5aabb4a57b1cc0fcb8c206270ad805b5aa568489265d"
+  }
+}
