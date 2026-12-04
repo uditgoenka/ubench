@@ -8,7 +8,7 @@
 
 Four skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.0-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.02-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.0`.
+Pick **one** way. Version `0.1.02`.
 
 ### Claude Code plugin
 
@@ -180,15 +180,28 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | script | job |
 |---|---|
 | `climb.py` | Keeps the score across all four skills (17 of the 18 phases; the hunt phase only collects suspects, so it has no number yet). Locks the check, keeps a win, undoes a loss, says `STUCK` after three losses. A new finding is a new locked test, so the score goes up first. |
-| `gates.py` | The done ledger. Runs each gate and writes the proof line itself. |
+| `gates.py` | The done ledger. Runs each gate and writes the proof line itself. Also scores a plan folder: a missing file, a table hole, a story with no task or no gate, a state table no story names, an open decision with no owner. |
 | `tracker.py` | Makes run folders. Tracks tasks and bugs. A bug cannot be "fixed" without proof fields. |
-| `machine.py` | Checks state tables for holes and writes a starter model for the model checker. |
+| `machine.py` | Checks state tables for holes, counts the rows marked `inferred` (guessed, not read from code), and writes a starter model for the model checker. |
 | `arch.py` | Checks the layer table against the real imports. |
 | `scan.py` | Reads touched files for hard-to-read shape, and the whole repo for known security holes, leaked keys and unsafe agent setups. |
 | `ui.py` | Scores screen source out of 100, twice: React health (`react`) and a generated look (`slop`). Standard library only. |
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
+
+## What is new in 0.1.02
+
+Six holes found by running the plan and convert skills on a large codebase:
+
+- The plan score now counts a state table that no story names, a story with no gate and an open decision with no owner. Before, a plan with these holes read 0.
+- `machine.py check` prints `inferred rows: N of M`, so a well-formed table is not taken for a confirmed one.
+- `climb.py try` says when work was thrown away because the score did not move, and names `--fix`.
+- `tracker.py set` prints the row it changed.
+- The state machine reference asks for a second pass: state kept in dates, flag pairs or nested fields, found by reading what write filters read.
+- The same reference lists the raw writes a literal search misses, and asks for one planted case of each in the counter's self-test.
+
+A plan that read 0 before can read higher now. Each new problem is a real hole in the plan.
 
 ## What is built in
 

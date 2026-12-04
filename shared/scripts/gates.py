@@ -223,7 +223,9 @@ def plan(folder):
                 if not re.search(rf"\b{n}\b", text)
             ]
     if (d / "02-decisions.md").is_file():
-        loose = re.findall(r"(?m)^\s*Status:\s*open\b(?!\s*\(owner:\s*\S)", (d / "02-decisions.md").read_text())
+        loose = re.findall(
+            r"(?m)^\s*Status:\s*open\b(?!\s*\(owner:\s*\S)", (d / "02-decisions.md").read_text()
+        )
         found += ["02-decisions.md: an open item has no owner"] * len(loose)
     return tally(found, "plan")
 
