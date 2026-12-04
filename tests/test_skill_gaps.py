@@ -9,11 +9,7 @@ from pathlib import Path
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "shared" / "scripts"
 ENV = dict(
-    os.environ,
-    GIT_AUTHOR_NAME="t",
-    GIT_AUTHOR_EMAIL="t@t",
-    GIT_COMMITTER_NAME="t",
-    GIT_COMMITTER_EMAIL="t@t",
+    os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t"
 )
 
 MACHINES = """## Machine: Order
@@ -52,7 +48,12 @@ PLAN = {
 
 def script(name, *args, cwd=None):
     run = subprocess.run(
-        [sys.executable, str(SCRIPTS / name), *args], cwd=cwd, capture_output=True, text=True, env=ENV, check=False
+        [sys.executable, str(SCRIPTS / name), *args],
+        cwd=cwd,
+        capture_output=True,
+        text=True,
+        env=ENV,
+        check=False,
     )
     return run.returncode, run.stdout + run.stderr
 
@@ -81,7 +82,9 @@ def test_story_with_no_gate_is_a_plan_problem(tmp_path):
 def test_open_decision_with_no_owner_is_a_plan_problem(tmp_path):
     code, out = plan_score(tmp_path, **{"02-decisions.md": "D1. Pay by card.\nStatus: open\n"})
     assert code == 1 and "plan problems: 1" in out and "owner" in out, out
-    code, out = plan_score(tmp_path, **{"02-decisions.md": "D1. Pay by card.\nStatus: open (owner: the user)\n"})
+    code, out = plan_score(
+        tmp_path, **{"02-decisions.md": "D1. Pay by card.\nStatus: open (owner: the user)\n"}
+    )
     assert code == 0, out
 
 
@@ -109,8 +112,20 @@ def test_an_equal_score_names_the_fix_flag(tmp_path):
     git("add", "-A")
     git("commit", "-q", "-m", "base")
     code, out = script(
-        "climb.py", "init", "t", "--goal", "g", "--check", "sh check.sh", "--score", r"problems: (\d+)",
-        "--target", "0", "--lock", "check.sh", cwd=tmp_path,
+        "climb.py",
+        "init",
+        "t",
+        "--goal",
+        "g",
+        "--check",
+        "sh check.sh",
+        "--score",
+        r"problems: (\d+)",
+        "--target",
+        "0",
+        "--lock",
+        "check.sh",
+        cwd=tmp_path,
     )
     assert code == 0, out
     Path(tmp_path, "notes.txt").write_text("work that does not move the score\n")
