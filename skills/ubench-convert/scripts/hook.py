@@ -2,6 +2,8 @@
 """Hooks. 'stop' blocks the end of a turn while an active run has unmet gates.
 'pretool' blocks an edit to a locked check file. Both are silent when no run is active."""
 
+import contextlib
+import io
 import json
 import os
 import re
@@ -11,6 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gates
+import tracker
 
 RELEASE_AFTER = 6
 
@@ -32,12 +35,25 @@ def cards(root):
     return out
 
 
+def bars(root, names):
+    """The progress line of each Tasks.md that sits beside an active ledger."""
+    out = []
+    for name in names:
+        tasks = (root / name).parent / "Tasks.md"
+        # A tracker that cannot be read costs the bar, never the block.
+        with contextlib.suppress(OSError, ValueError), contextlib.redirect_stdout(io.StringIO()) as buf:
+            tracker.progress(tasks)
+            out.append(buf.getvalue().strip())
+    return out
+
+
 def stop(event):
     root = find_root(event.get("cwd"))
     if not root or not (root / ".ubench" / "active").is_file():
         return None
     unmet = []
-    for name in filter(None, map(str.strip, (root / ".ubench" / "active").read_text().splitlines())):
+    active = list(filter(None, map(str.strip, (root / ".ubench" / "active").read_text().splitlines())))
+    for name in active:
         if not (root / name).is_file():
             unmet.append(
                 f"{name}: the ledger is missing. Restore it, or "
@@ -61,6 +77,7 @@ def stop(event):
     if count > RELEASE_AFTER:
         return None
     lines = [f"{len(unmet)} gate(s) unmet. Do the work, then run gates.py run on the ledger:"] + unmet[:12]
+    lines += [f"Show the user this line: {b}" for b in bars(root, active)]
     lines.append("A ledger you did not write this session: show the user its RUN lines and get a yes first.")
     lines += [
         f"Climb '{c['name']}' lost {c['losses']} tries in a row: run the 25-option pass first."

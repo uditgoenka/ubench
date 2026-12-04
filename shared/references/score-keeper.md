@@ -16,7 +16,7 @@
 |---|---|
 | `init` | `--check` (repeat it and the scores add up), `--score`, `--ran` (count of cases that ran; zero is a failure), `--target`, `--direction min\|max`, `--lock` (repeat; file or folder), `--guard "CMD"` (must exit 0 on every try, for example the full tests), `--runs N` (median, for a noisy number), `--holdout "CMD"`, `--max-steps N` |
 | `try NAME "idea" [--fix]` | One step. `--fix` also keeps an equal score: for cleanup, where behaviour must not move. Without it, work that leaves the score equal is undone, also when the score is already at the bar: commit such work yourself or use `--fix`. |
-| `relock NAME --why "..." [--lock FILE]` | The only way to change a locked check or add one. It commits the check and measures again. The score may go up: that is a found bug, not a loss. |
+| `relock NAME --why "..." [--lock FILE] [--check CMD] [--score REGEX] [--ran REGEX]` | The only way to change a locked check or add one. It commits the check and measures again. `--check`, `--score` and `--ran` replace a wrong check command or regex: never edit the card by hand. The score may go up: that is a found bug, not a loss. |
 | `holdout NAME` | `python3 $S/climb.py holdout NAME` runs the held-out check again. A climb with a holdout is not proven until it passes. |
 | `raise NAME TARGET --why "..."` | Sets a harder bar. Never an easier one. |
 | `budget NAME --steps N` | Adds steps after `Budget used`. Ask the user first. |
@@ -41,6 +41,7 @@ One failing test per finding: a review note, a mutation survivor, a counterexamp
 - Never edit a locked file to pass. Never write, round or guess a score.
 - Never weaken a check, skip a case or mock the thing under test to get a win.
 - Never start a second climb in the same working tree while one has uncommitted work: a loss undoes it. Work in parallel only in separate git worktrees, one climb each.
+- Never let a helper agent run `climb.py`, `tracker.py` or `gates.py`, or edit `GATES.md` or `Tasks.md`. It commits its slice; the main session merges it and runs the score keeper.
 - Never report `PROVEN` from memory. Run `status` in this run and quote it.
 
 ## Stuck

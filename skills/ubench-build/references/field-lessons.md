@@ -45,6 +45,8 @@ Cheap methods found the most. Formal methods found few, but those few were the o
 28. **Not every suspect is a bug.** A fair share were rejected. Reject with evidence, then pin the intended behaviour with a test so the finding does not return. Keep a test that passes before the fix when it locks behaviour that was right by luck.
 29. **A swapped provider is checked against saved real responses.** Replay them through the new adapter before you trust the field mapping, the retry rules and the cost numbers.
 30. **Label a time-compressed run.** A run with its waits shortened is a different proof. The real-time run is still owed.
+31. **A test runner that skips is not a pass.** A selective runner can run zero files and exit 0. Give every check a `--ran` regex, and take proof from a run that names how many cases ran.
+32. **A helper never marks its own work done.** A build helper ticked a gate by itself. Only the main session writes the ledger, the tracker and the score.
 
 ## How a suspect became a proven bug
 
