@@ -15,7 +15,7 @@
 | Command | Use |
 |---|---|
 | `init` | `--check` (repeat it and the scores add up), `--score`, `--ran` (count of cases that ran; zero is a failure), `--target`, `--direction min\|max`, `--lock` (repeat; file or folder), `--guard "CMD"` (must exit 0 on every try, for example the full tests), `--runs N` (median, for a noisy number), `--holdout "CMD"`, `--max-steps N` |
-| `try NAME "idea" [--fix]` | One step. `--fix` also keeps an equal score: for cleanup, where behaviour must not move. |
+| `try NAME "idea" [--fix]` | One step. `--fix` also keeps an equal score: for cleanup, where behaviour must not move. Without it, work that leaves the score equal is undone, also when the score is already at the bar: commit such work yourself or use `--fix`. |
 | `relock NAME --why "..." [--lock FILE]` | The only way to change a locked check or add one. It commits the check and measures again. The score may go up: that is a found bug, not a loss. |
 | `holdout NAME` | `python3 $S/climb.py holdout NAME` runs the held-out check again. A climb with a holdout is not proven until it passes. |
 | `raise NAME TARGET --why "..."` | Sets a harder bar. Never an easier one. |

@@ -243,6 +243,8 @@ def cmd_try(a):
         sh(["git", "clean", "-fdq", "-e", ".ubench", *[x for r in RECORDS for x in ("-e", r)]], base)
         card["losses"] += 1
         shown = why or f"{score:g} is not better than {card['best']:g}"
+        if not why and score == card["best"]:
+            shown += f'. The score did not move, so the work was thrown away. To keep work at an equal score: try {a.name} "..." --fix'
         print(f"UNDONE step {card['steps']}: {shown}. {a.idea}")
 
     save(a.name, card)

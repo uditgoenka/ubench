@@ -121,6 +121,10 @@ def run_check(path):
         print(f"{m['name']}: {len(m['moves'])} moves, {len(found)} problem(s)")
         for f in found:
             print(f"  PROBLEM {f}")
+    rows = [mv for m in machines for mv in m["moves"]]
+    guessed = sum(mv[2].lower().startswith("inferred") for mv in rows)
+    if guessed:
+        print(f"inferred rows: {guessed} of {len(rows)} (not read from code: confirm each with a test)")
     print(f"machine problems: {total}")
     return 1 if total else 0
 

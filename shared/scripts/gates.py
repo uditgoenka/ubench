@@ -210,6 +210,23 @@ def plan(folder):
         ]
         if not stories:
             found.append("06-user-stories.md has no story with an id like S1")
+        text = (d / "06-user-stories.md").read_text()
+        for block in re.split(r"(?m)^\s*(?=S\d+\b)", text):
+            sid = re.match(r"S\d+", block)
+            if sid and not re.search(r"\bGate:\s*G\d+", block):
+                found.append(f"story {sid.group()} names no gate")
+        if (d / "05-state-machines.md").is_file():
+            names = re.findall(r"(?m)^#+\s*Machine:\s*(\w+)", (d / "05-state-machines.md").read_text())
+            found += [
+                f"machine {n} is in no story (name it there, with its events or as system events only)"
+                for n in dict.fromkeys(names)
+                if not re.search(rf"\b{n}\b", text)
+            ]
+    if (d / "02-decisions.md").is_file():
+        loose = re.findall(
+            r"(?m)^\s*Status:\s*open\b(?!\s*\(owner:\s*\S)", (d / "02-decisions.md").read_text()
+        )
+        found += ["02-decisions.md: an open item has no owner"] * len(loose)
     return tally(found, "plan")
 
 
