@@ -8,7 +8,7 @@
 
 Four skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.02-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.03-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.02`.
+Pick **one** way. Version `0.1.03`.
 
 ### Claude Code plugin
 
@@ -190,18 +190,15 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
 
-## What is new in 0.1.02
+## What is new in 0.1.03
 
-Six holes found by running the plan and convert skills on a large codebase:
+Five holes found by running the build skill on a large codebase with helper agents:
 
-- The plan score now counts a state table that no story names, a story with no gate and an open decision with no owner. Before, a plan with these holes read 0.
-- `machine.py check` prints `inferred rows: N of M`, so a well-formed table is not taken for a confirmed one.
-- `climb.py try` says when work was thrown away because the score did not move, and names `--fix`.
-- `tracker.py set` prints the row it changed.
-- The state machine reference asks for a second pass: state kept in dates, flag pairs or nested fields, found by reading what write filters read.
-- The same reference lists the raw writes a literal search misses, and asks for one planted case of each in the counter's self-test.
-
-A plan that read 0 before can read higher now. Each new problem is a real hole in the plan.
+- `climb.py relock` takes `--check`, `--score` and `--ran`, so a wrong check command is replaced with a logged reason. Before, the only way was to edit the card by hand.
+- `tracker.py status` shows the note of a task in progress, for example `[slice 3 of 7]`. Before, a long task looked stuck.
+- `tracker.py progress` prints one bar line, for example `progress: [##########----------] 6/12 50%`. The stop hook shows it, and the build skill shows it on a timer of 5 to 10 minutes until 100%.
+- The build skill says what a helper agent may touch: its own slice, and nothing else. The main session merges, runs the score keeper and writes the ledger.
+- Two new field lessons: a test runner that skips every file is not a pass, and a helper never marks its own work done.
 
 ## What is built in
 

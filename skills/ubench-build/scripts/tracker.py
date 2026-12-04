@@ -91,10 +91,20 @@ def task_status(path):
     count = {s: sum(r[3] == s for r in rows) for s in TASK_STATES}
     for r in rows:
         if r[3] != "done":
-            print(f"{r[3]:8} {r[0]} {r[2]}")
+            print(f"{r[3]:8} {r[0]} {r[2]}" + (f" [{r[4]}]" if r[4] else ""))
     print(f"tasks: {len(rows)}  done: {count['done']}  dropped: {count['dropped']}")
     print(f"open: {count['todo'] + count['doing']}")
     return 0 if rows and count["todo"] + count["doing"] == 0 else 1
+
+
+def progress(path):
+    """One line a user can read at a glance. Done and dropped tasks are closed."""
+    rows = tasks(path)
+    closed = sum(r[3] in ("done", "dropped") for r in rows)
+    fill = 20 * closed // len(rows) if rows else 0
+    pct = 100 * closed // len(rows) if rows else 0
+    print(f"progress: [{'#' * fill}{'-' * (20 - fill)}] {closed}/{len(rows)} {pct}%")
+    return 0 if rows and closed == len(rows) else 1
 
 
 def bugs(path):
@@ -237,6 +247,7 @@ USAGE = """usage:
   tracker.py add TASKS.md PHASE "TASK"
   tracker.py set TASKS.md ID todo|doing|done|dropped ["PROOF"]
   tracker.py status TASKS.md
+  tracker.py progress TASKS.md  prints one bar line; exits 0 at 100%
   tracker.py bug BUGS.csv area=.. origin=.. issue=..
   tracker.py bugset BUGS.csv ID field=value ...
   tracker.py bugs BUGS.csv
@@ -253,8 +264,8 @@ if __name__ == "__main__":
     elif len(a) in (4, 5) and a[0] == "set":
         set_task(a[1], a[2], a[3], *a[4:5])
         print(f"{a[2]} is now {a[3]}")
-    elif len(a) == 2 and a[0] == "status":
-        sys.exit(task_status(a[1]))
+    elif len(a) == 2 and a[0] in ("status", "progress"):
+        sys.exit((task_status if a[0] == "status" else progress)(a[1]))
 
     elif len(a) >= 3 and a[0] == "bug":
         print(bug_add(a[1], a[2:]))
