@@ -8,7 +8,7 @@
 
 Five skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.04-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.05-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The five skills](#the-five-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Five skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.04`.
+Pick **one** way. Version `0.1.05`.
 
 ### Claude Code plugin
 
@@ -198,6 +198,20 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
+
+## What is new in 0.1.05
+
+Hardening the security-audit skill:
+
+- **The consent gate can no longer open itself.** Three ignored asks now return a stop
+  message; only a clear yes or no from the user opens or closes the gate.
+- **A missing or broken scanner never scores clean.** `security-check.sh` counts a
+  missing or failing semgrep as a problem, like the dependency scan already did.
+- **No paid tool is a gate.** The audit runs on free stand-ins (OpenVAS, ZAP) when a paid
+  scanner ends at a license wall; the tracker row records it.
+- **Vendor-neutral model consent.** The disclosure names the model via `UBENCH_AUDIT_MODEL`
+  (default "a capable model that stays stable through long runs") instead of one fixed vendor.
+- **Reinstall warning.** The installer warns before replacing an existing skill folder.
 
 ## What is new in 0.1.04
 
