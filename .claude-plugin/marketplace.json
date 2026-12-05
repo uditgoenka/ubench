@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Five skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
-    "version": "0.1.06"
+    "version": "0.1.07"
   },
   "plugins": [
     {
       "name": "ubench",
       "source": "./",
       "description": "Five skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
-      "version": "0.1.06",
+      "version": "0.1.07",
       "category": "productivity"
     }
   ]
