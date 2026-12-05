@@ -266,18 +266,21 @@ def audit(folder):
             found.append("00-scope.md has no '- Out of scope:' line")
 
     if (d / "02-findings.csv").is_file():
-        rows = list(csv.DictReader((d / "02-findings.csv").open()))
+        with (d / "02-findings.csv").open(newline="") as f:
+            rows = list(csv.DictReader(f))
         for r in rows:
-            if not r.get("reproduction", "").strip():
-                found.append(f"finding {r.get('id', '?')} has no reproduction")
-            if not r.get("severity", "").strip():
-                found.append(f"finding {r.get('id', '?')} has no severity")
-        if not rows:
-            found.append("02-findings.csv has no finding row (write a row, or the line 'none')")
+            if not (r.get("reproduction") or "").strip():
+                found.append(f"finding {r.get('id') or '?'} has no reproduction")
+            if not (r.get("severity") or "").strip():
+                found.append(f"finding {r.get('id') or '?'} has no severity")
+        if not rows and (d / "02-findings.csv").read_text().strip().lower() != "none":
+            found.append("02-findings.csv has no finding row")
     if (d / "tracker.csv").is_file():
-        for r in csv.DictReader((d / "tracker.csv").open()):
-            if not (r.get("status") or "").strip():
-                found.append(f"tracker test {r.get('test', '?')} has no status")
+        with (d / "tracker.csv").open(newline="") as f:
+            for r in csv.DictReader(f):
+                r = {(k or "").strip().lower(): (v or "") for k, v in r.items()}
+                if not r.get("status", "").strip():
+                    found.append(f"tracker test {r.get('test') or '?'} has no status")
     return tally(found, "audit")
 
 
@@ -317,10 +320,12 @@ def self_test():
         assert audit(d) > 0, "a scope with no in-scope line is a problem"
         Path(d, "00-scope.md").write_text("- In scope: the repo\n- Out of scope: third-party SaaS\n")
         assert audit(d) > 0, "a tracker row with no status is a problem"
-        Path(d, "tracker.csv").write_text("test,status\nnmap,not run\n")
+        Path(d, "tracker.csv").write_text("Test,Status\nnmap,\n")
         Path(d, "02-findings.csv").write_text(
             "id,severity,reproduction\nF001,high,first send a request then read the log\n"
         )
+        assert audit(d) > 0, "a tracker row with no status is a problem"
+        Path(d, "tracker.csv").write_text("Test,Status\nnmap,not run\n")
         assert audit(d) == 0
     print("self-test ok")
 
