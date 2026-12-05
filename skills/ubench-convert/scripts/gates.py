@@ -2,6 +2,7 @@
 """Done-checker. Reads a GATES.md ledger. A gate is met only when its command
 exits 0, its output matches WANT, and the proof belongs to the current wording."""
 
+import csv
 import hashlib
 import re
 import subprocess
@@ -240,6 +241,46 @@ def redesign(folder):
     return tally(found, "redesign")
 
 
+AUDIT_FILES = [
+    "00-scope.md",
+    "01-attack-surface.md",
+    "02-findings.csv",
+    "03-executive-summary.md",
+    "04-remediation.md",
+    "05-re-test.md",
+    "tracker.csv",
+]
+
+
+def audit(folder):
+    """The audit score: a missing deliverable, a finding row with no reproduction or
+    severity, a tracker row with no status and a scope with no in-scope line are one problem."""
+    d = Path(folder)
+    found = [f"{f} is missing" for f in AUDIT_FILES if not (d / f).is_file()]
+
+    if (d / "00-scope.md").is_file():
+        scope = (d / "00-scope.md").read_text()
+        if not re.search(r"^- In scope: \S", scope, re.MULTILINE):
+            found.append("00-scope.md has no '- In scope:' line")
+        if not re.search(r"^- Out of scope: \S", scope, re.MULTILINE):
+            found.append("00-scope.md has no '- Out of scope:' line")
+
+    if (d / "02-findings.csv").is_file():
+        rows = list(csv.DictReader((d / "02-findings.csv").open()))
+        for r in rows:
+            if not r.get("reproduction", "").strip():
+                found.append(f"finding {r.get('id', '?')} has no reproduction")
+            if not r.get("severity", "").strip():
+                found.append(f"finding {r.get('id', '?')} has no severity")
+        if not rows:
+            found.append("02-findings.csv has no finding row (write a row, or the line 'none')")
+    if (d / "tracker.csv").is_file():
+        for r in csv.DictReader((d / "tracker.csv").open()):
+            if not (r.get("status") or "").strip():
+                found.append(f"tracker test {r.get('test', '?')} has no status")
+    return tally(found, "audit")
+
+
 def self_test():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d, "GATES.md")
@@ -270,6 +311,17 @@ def self_test():
         assert redesign(d) == 1, "a core issue with no path:line is a problem"
         Path(d, "02-core-issues.md").write_text("| C1 | five writers | no owner | src/a.py:8 | bugs |\n")
         assert redesign(d) == 0
+        assert audit(d) > 0, "an empty folder is not an audit"
+        for f in AUDIT_FILES:
+            Path(d, f).write_text("placeholder\n")
+        assert audit(d) > 0, "a scope with no in-scope line is a problem"
+        Path(d, "00-scope.md").write_text("- In scope: the repo\n- Out of scope: third-party SaaS\n")
+        assert audit(d) > 0, "a tracker row with no status is a problem"
+        Path(d, "tracker.csv").write_text("test,status\nnmap,not run\n")
+        Path(d, "02-findings.csv").write_text(
+            "id,severity,reproduction\nF001,high,first send a request then read the log\n"
+        )
+        assert audit(d) == 0
     print("self-test ok")
 
 
@@ -283,7 +335,8 @@ if __name__ == "__main__":
             print("\n".join(found) or "lint ok")
             sys.exit(2 if found else 0)
         sys.exit(run(sys.argv[2]) if sys.argv[1] == "run" else report(sys.argv[2]))
-    elif len(sys.argv) == 3 and sys.argv[1] in ("plan", "redesign"):
-        sys.exit((plan if sys.argv[1] == "plan" else redesign)(sys.argv[2]))
+    elif len(sys.argv) == 3 and sys.argv[1] in ("plan", "redesign", "audit"):
+        fn = {"plan": plan, "redesign": redesign, "audit": audit}[sys.argv[1]]
+        sys.exit(fn(sys.argv[2]))
     else:
-        sys.exit("usage: gates.py lint|run|status GATES.md | gates.py plan|redesign FOLDER")
+        sys.exit("usage: gates.py lint|run|status GATES.md | gates.py plan|redesign|audit FOLDER")
