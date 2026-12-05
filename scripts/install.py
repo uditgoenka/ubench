@@ -13,7 +13,7 @@ import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent.parent
-SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert"]
+SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert", "ubench-security-audit"]
 MARK = "ubench-build/scripts/hook.py"
 HOME = Path.home()
 TARGETS = [
