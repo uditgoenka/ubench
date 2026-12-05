@@ -28,6 +28,8 @@ First run `python3 $S/star.py check`. If it prints something, show it to the use
 
 ## Phase 2: Build slices
 
+With a host timer, every 5 to 10 minutes (random): show the user `python3 $S/tracker.py progress Tasks.md`. Stop at 100%.
+
 For each `todo` row in `Tasks.md`, in order:
 
 1. `tracker.py set Tasks.md ID doing`.
@@ -36,7 +38,7 @@ For each `todo` row in `Tasks.md`, in order:
 4. **Architecture.** Keep the dependency direction: rules never import delivery or infrastructure code. One owner per piece of data.
 5. **Screens.** Follow [frontend.md](references/frontend.md): the design system first, empty, loading and error states, then a real browser check. `python3 $S/ui.py react .` and `python3 $S/ui.py slop .` must both read 100 per [ui-audit.md](references/ui-audit.md).
 6. `python3 $S/climb.py try NAME "idea"` keeps a win and undoes a loss. One climb at a time in one tree: a loss undoes every uncommitted change outside the run folders. Slices with no shared files may run side by side, each in its own git worktree with its own climb.
-7. **Four passes** on the slice: implement, re-read as an expert, hunt defects, polish. Then `tracker.py set Tasks.md ID done "PROOF"`.
+7. **Four passes** on the slice: implement, re-read as an expert, hunt defects, polish. After each slice of a long task: `tracker.py set Tasks.md ID doing "slice 3 of 7"`. Then `tracker.py set Tasks.md ID done "PROOF"`.
 
 ## Phase 3: Prove
 

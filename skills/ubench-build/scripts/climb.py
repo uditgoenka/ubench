@@ -243,6 +243,8 @@ def cmd_try(a):
         sh(["git", "clean", "-fdq", "-e", ".ubench", *[x for r in RECORDS for x in ("-e", r)]], base)
         card["losses"] += 1
         shown = why or f"{score:g} is not better than {card['best']:g}"
+        if not why and score == card["best"]:
+            shown += f'. The score did not move, so the work was thrown away. To keep work at an equal score: try {a.name} "..." --fix'
         print(f"UNDONE step {card['steps']}: {shown}. {a.idea}")
 
     save(a.name, card)
@@ -299,18 +301,18 @@ def cmd_relock(a):
             "Only the locked check files may differ at a relock. Commit or undo the other changes first."
         )
 
-    old = card["lock"], card["fingerprint"]
     card["lock"], card["fingerprint"] = locks, prints(locks, base)
+    card["check"], card["score"] = a.check or card["check"], a.score or card["score"]
+    card["ran"] = a.ran or card["ran"]
     score, why = measure(card, base)
     if score is None:
-        card["lock"], card["fingerprint"] = old
         sys.exit(f"Cannot relock: {why}")
     sh(["git", "add", "--", *locks], base)
     sh(["git", "commit", "-q", "-m", f"climb({a.name}): relock {a.why}"], base)
     card["best"], card["losses"] = score, 0
     card["holdout_ok"] = not card.get("holdout")
     save(a.name, card)
-    note(a.name, event="relock", why=a.why, score=score)
+    note(a.name, event="relock", why=a.why, score=score, check=card["check"])
     print(f"Relocked. Score is now {score:g}. Reason logged.")
 
 
@@ -488,6 +490,9 @@ def main():
         q.add_argument("name")
         if n == "relock":
             q.add_argument("--lock", action="append", default=[])
+            q.add_argument("--check", action="append", default=[], help="replace the check commands")
+            q.add_argument("--score", default="", help="replace the score regex")
+            q.add_argument("--ran", default="", help="replace the regex for the count of cases that ran")
 
         if n in ("relock", "raise"):
             q.add_argument("--why", required=True)

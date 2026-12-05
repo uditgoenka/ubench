@@ -6,6 +6,8 @@ An implicit state machine is a thing whose stored value changes in steps (a stat
 
 Look for: status and stage fields, boolean pairs that cannot both be true, date fields that mean "done", counters with limits, locks, job claims, retry counts, anything a queue or a timer touches. A thing with a lifecycle is a machine even when nobody named it.
 
+Do two passes. The first pass finds fields named status, state or stage. The second pass finds what that search cannot see: a state kept in dates or in a flag pair, a state nested in a list or in an untyped object, and a model the first list left out. Search the write filters for it: a field that a write filter reads is a state, whatever its name.
+
 ## 2. List what is really stored
 
 Read real data, read-only, and count the distinct values of each state field. Old values, misspelt values and empty values are states too. A table that leaves out a stored value is wrong on day one. If there is no data yet, write `stored: none yet`.
@@ -25,6 +27,8 @@ stored: draft, sent, paid, cancelled
 ```
 
 Run `python3 scripts/machine.py check FILE.md`. It prints `machine problems: N` and names each hole: a state nobody can reach, a state with no way out, an end state with a way out, a state that can never finish, two rows for one trigger, a stored value with no row. Below the table write the "never" sentences in plain words ("a paid order is never charged again"). They become invariants and tests.
+
+A row you did not read in the code is a guess. Start its guard with `inferred:` and say what to confirm. The check prints `inferred rows: N of M`; zero problems with inferred rows is a well-formed table, not a confirmed one. A machine with no status field (its state is read from dates or flags) is written the same way: name the fields that give the state, and write `stored: none yet`.
 
 ## 4. One owner function per machine
 
@@ -47,6 +51,8 @@ All writes to the state field go through one function. It:
 ## 6. Where raw writes hide
 
 A raw write changes the state field without the owner. Search beyond the main code path: one-off scripts, cleanup and archive jobs, retry and recovery paths, counters, upserts, job claims, bulk updates, admin tools, tests that set up data, migrations.
+
+A search for the literal `status: "value"` is a floor, not a count. It misses a nested or dotted key, a value held in a variable, a model called by another name, a write through the raw collection, and a write of the dates or flags that carry a derived state. Count each of these forms too, and plant one case of each in the counter's self-test, so a zero is not a blind probe.
 
 Keep them out with two guards:
 
