@@ -14,7 +14,7 @@ for skill in sorted(p for p in (ROOT / "skills").iterdir() if p.is_dir()):
     print(f"synced {skill.name}")
 
 PARTIAL = {
-    "safety.md": ["ubench-build", "ubench-bug-hunter"],
+    "safety.md": ["ubench-build", "ubench-bug-hunter", "ubench-security-audit"],
     "ui-audit.md": ["ubench-build", "ubench-bug-hunter"],
 }  # shared by some skills, not all
 for name, skills in PARTIAL.items():

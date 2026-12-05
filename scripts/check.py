@@ -31,7 +31,7 @@ SHARED_REFS = [
     "score-keeper.md",
 ]
 PARTIAL = {
-    "safety.md": ["ubench-build", "ubench-bug-hunter"],
+    "safety.md": ["ubench-build", "ubench-bug-hunter", "ubench-security-audit"],
     "ui-audit.md": ["ubench-build", "ubench-bug-hunter"],
 }  # shared by some skills only
 MAX_LINES, MAX_BYTES, MAX_REF_LINES = 100, 6500, 160

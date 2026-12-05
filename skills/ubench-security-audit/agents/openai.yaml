@@ -1,0 +1,3 @@
+interface:
+  display_name: "ubench-security-audit"
+  short_description: "Authorized security audit: consent gate first, recon, static scans, staging-only dynamic checks, LLM red team, findings with CVSS and OWASP mapping, remediation and re-test checklist"
