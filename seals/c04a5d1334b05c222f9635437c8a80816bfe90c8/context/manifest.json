@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f",
+  "base": {
+    "ref": "origin/main",
+    "commit": "4a4761c3b57e7353955a4da8926690b9e4798eff",
+    "tree": "1499bbd437c525d51d976e7890a692daf32c4c93",
+    "tip": "2a777dd6a7a29da6c110a73ca1935334254f3bbd",
+    "source": "remote-default"
+  },
+  "head": {
+    "ref": "feat/security-audit",
+    "commit": "c04a5d1334b05c222f9635437c8a80816bfe90c8",
+    "tree": "28eaca03f9a060922ed8283a2e6fdd6be56a12a6"
+  },
+  "diff": {
+    "digest": "371b4a5bbe0dd6154a14701c6b56793f97ef4463cfb377f4eaf0c93209a16330"
+  },
+  "lane": "full",
+  "gate_rules": {
+    "version": 1,
+    "digest": "03487e2f2338babfc858e02e14d1b0aca6e1797827f7c7f2622a4b6ab4ce6237"
+  },
+  "project_profile": {
+    "schema_version": 1,
+    "package_manager": "[REDACTED]",
+    "react": 0,
+    "node": 0,
+    "python": 0,
+    "go": 0,
+    "rust": 0
+  },
+  "context": {
+    "complete": true,
+    "prepared_at": "2026-12-05T08:56:26.879Z",
+    "cache_ttl_hours": 1,
+    "cache_bucket": "2026-12-05T08"
+  },
+  "records": {
+    "base.txt": "5541d32a82561aabcb929c82da9b9c99d937a1945c3b11edc29b0f9a6f8e7d66",
+    "project-profile.json": "2df20a11c3e122eaec71d51896fc0abe4fd125a433d0ea67f7ffdd2f2fa5dc65",
+    "commands.txt": "51f5c92b84629af6bd9ff2dccbda5f2c430f0549e2062e5c5f0a402f6652bb71",
+    "diff.patch": "371b4a5bbe0dd6154a14701c6b56793f97ef4463cfb377f4eaf0c93209a16330",
+    "diff.index.json": "c2c6c4e9e30eb17ac28aa9fe5bc47fe3f3f8f959f29bcf2119138b0bdd40a368",
+    "changed-files.nul": "893ce3c761efb2daf0f510392302bd23ecaa9f4be701e130198bed0d7af96b4b",
+    "changed-files.json": "adcb3124de158f9d577e034d09b39003310e480cdf35bdb923e5803fa29b330e",
+    "digest.txt": "9d9e21b445e387d93600337828af0ed518d32fc657e6f16e2d56d6711247740f",
+    "blast-radius.json": "1d4e170522b59282bc9e5555dd4dc7526b69fdfb18fe5cc1aabe6c0a27f1b7d3",
+    "lane.txt": "c0796dbb3f220a9ef016818ef9b51760d7df7adba8b47b029b332cd3986ec0d3"
+  }
+}

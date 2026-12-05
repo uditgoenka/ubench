@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "generated_at": "2026-12-05T09:03:06Z",
+  "repository": {
+    "name_with_owner": "uditgoenka/ubench",
+    "git_remote_identity": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f"
+  },
+  "base": {
+    "ref": "origin/main",
+    "commit": "4a4761c3b57e7353955a4da8926690b9e4798eff",
+    "tree": "1499bbd437c525d51d976e7890a692daf32c4c93",
+    "tip": "2a777dd6a7a29da6c110a73ca1935334254f3bbd",
+    "source": "remote-default"
+  },
+  "head": {
+    "ref": "feat/security-audit",
+    "commit": "c04a5d1334b05c222f9635437c8a80816bfe90c8",
+    "tree": "28eaca03f9a060922ed8283a2e6fdd6be56a12a6"
+  },
+  "diff": {
+    "digest": "371b4a5bbe0dd6154a14701c6b56793f97ef4463cfb377f4eaf0c93209a16330"
+  },
+  "phases": [
+    {
+      "number": 0,
+      "name": "preflight",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 1,
+      "name": "spec",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/spec.md"
+    },
+    {
+      "number": 2,
+      "name": "static",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 3,
+      "name": "tests",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 4,
+      "name": "regression",
+      "verdict": "SKIP",
+      "evidence": ".preprgate/evidence/regression.md"
+    },
+    {
+      "number": 5,
+      "name": "review",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review.md"
+    },
+    {
+      "number": 6,
+      "name": "zero-tech-debt",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/zero-debt.md"
+    },
+    {
+      "number": 7,
+      "name": "react-health",
+      "verdict": "SKIP",
+      "evidence": "no React changed: project profile reads react:0; site tsx files were last touched by other branches, not this diff"
+    },
+    {
+      "number": 8,
+      "name": "security",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/security.md"
+    },
+    {
+      "number": 9,
+      "name": "adversarial",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/hunt.md"
+    },
+    {
+      "number": 10,
+      "name": "review-verification",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review-verification.md"
+    },
+    {
+      "number": 11,
+      "name": "final-verification",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    }
+  ],
+  "commands": [
+    {
+      "command": "run-checks.out (gate deterministic checks)",
+      "exit_code": 0,
+      "duration_ms": 293000,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": "[REPO]/.preprgate/published-pr/run-checks.out.safe",
+        "digest": "8c3501dc270d619c8c2f781287244271cbc7582a6589e068ff6b55232ce079e1",
+        "excerpt": "== preprgate deterministic checks ==\n→ secret grep\n  ✓ ok\n→ hermeticity (CI-parity) probe\n  ✓ hermeticity probe done\n== SEALED at c04a5d1334b0 — push is now authorized for this exact HEAD: git push origin feat/security-audit ==\n── preprgate heartbeat 2026-12-05 09:03:06 UTC ──\n  [████████████████████████] 100%  13/13 phases\n  lane:   full: risk-sensitive path in diff\n  HEAD:   c04a5d1334b0\n  status: ✅ SEALED — awaiting draft/CI publication\n  completed: 0 preflight, 1 spec, 2 static, 3 tests, 4 regression, 5 review, 6 quality, 7 react-health, 8 security, 9 bug-hunt, 10 verify-review, 11 final-verify\n  active:    —\n  failed:    —\n  next:      —\n  budget:    401s elapsed · 499s remaining (900s shared attempt)\n  phase budgets: 0:900s 1:900s 2:900s 3:900s 4:900s 5:900s 6:900s 7:900s 8:900s 9:900s 10:900s 11:900s\n  0:✓ 1:✓ 2:✓ 3:✓ 4:s 5:✓ 6:✓ 7:s 8:✓ 9:✓ 10:✓ 11:✓ 12:✓\ntiming: .preprgate/timing.md (script 26.4s, idle 0s)\n== all deterministic checks passed ==\nexit 0\n"
+      }
+    }
+  ],
+  "narrative": {
+    "problem": "ubench shipped four skills; a security audit needs its own skill with a consent gate, a seeded tracker and proof-backed deliverables, and every repo surface still counted four.",
+    "scope": "feat/security-audit vs main: new skills/ubench-security-audit (SKILL.md, 13 references, agents/openai.yaml, scripts/audit.py and consent.py), a gates.py audit subcommand in the shared done-checker, and count/mark updates in scripts/check.py, scripts/sync.py, README.md and the site.",
+    "zero_debt": "No diff-introduced debt: no new suppressions, no dead code (ast scan), shared rules keep one owner (gates.py audit() in shared/, byte-identical per-skill copies, drift-checked), no compatibility shims; the 3 remaining check.py hits are pre-existing private-denylist term matches in site files that reproduce on main.",
+    "security": "gitleaks, semgrep, osv-scanner, trivy all clean; no new network calls, subprocesses, crypto or auth; STRIDE walk and ten trust controls walked in .preprgate/evidence/security.md; the one inherited finding (tls-verification-disabled in a site specimen fixture) reproduces on main and is report-only.",
+    "regression": "No declared test runner (no package.json), so Phase 4 recorded SKIP with the gap named; verification ran directly: property tests 28 ran 0 failed, e2e 0 problems, all 10 shared script self-tests pass, check.py problems 3 (all pre-existing on main).",
+    "compatibility": "No behavior change to existing skills: plan and redesign gate paths untouched, their self-tests pass; the new audit subcommand follows the same usage shape; PARTIAL sync adds one file for the new skill only.",
+    "rollback": "Revert the branch; check.py drops the fifth skill and repo counts return to four.",
+    "requirements": [
+      "Phase 0 authorization gate: in-scope/out-of-scope, staging default, maintenance window, all in writing",
+      "Per-run consent gate: the disclosure names 60db.ai Token Factory Cyber Model and the risk that other models may ban or downgrade the session",
+      "Numbered run folders security-audit/NN-slug/ each with a tracker.csv pre-seeded with the current VAPT, pen-test and OWASP results",
+      "Findings register 02-findings.csv with CVSS and OWASP Top 10 2025 and LLM Top 10 mapping",
+      "Phase 5 deliverables: executive summary, remediation plan, re-test checklist, checked by gates.py audit",
+      "Phase 6 fix-and-verify loop: report first, user approval, failing check per fix, climb proof printing PROVEN before a tracker row moves to pass",
+      "ARTEX named as an optional Phase 3 orchestrator with its autonomy brakes on",
+      "Repo surfaces move to five skills consistently"
+    ],
+    "changes": [
+      "skills/ubench-security-audit: SKILL.md (65 lines), references/consent.md, phases.md, tooling.md, tracker.md, fix.md, report.md, agents/openai.yaml, scripts/audit.py, scripts/consent.py (both with self-tests)",
+      "shared/scripts/gates.py: audit() done-check over run folders, with self-test coverage of the real Test,Status header and the empty-status branch",
+      "scripts/check.py and scripts/sync.py: fifth skill with its OWN and COVER marks, safety.md partial for the new skill",
+      "README.md: five skills, table row, example, script count kept at nine (audit.py/consent.py are skill-local)",
+      "site surfaces carrying the four->five counts"
+    ],
+    "decisions": [
+      "audit.py and consent.py stay skill-local so the shared script count stays nine",
+      "the tracker is seeded by script so known results are never re-reported as new findings",
+      "the consent gate remembers the answer per run folder, never across runs",
+      "ARTEX stays optional with its autonomy brakes on"
+    ],
+    "risks": [
+      "The external reviewer's 12 timed-out file groups were covered only by self-tests, property tests and e2e; a reviewer rerun would raise confidence",
+      "The consent gate is a skill-text requirement, not a technical gate: an agent that skips reading SKILL.md bypasses it"
+    ],
+    "gaps": [
+      "Phase 4 regression comparison ran as SKIP: the repo declares no test runner, so base/HEAD receipts come from direct runs this session instead of the comparison contract"
+    ],
+    "closes": []
+  },
+  "telemetry": {
+    "elapsed_ms": 293000,
+    "unique_trees": 1,
+    "command_runs": 1,
+    "avoided_runs": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "unique_slices": 0,
+    "context_bytes": 1955,
+    "judgment_dispatches": 0,
+    "token_usage": null
+  }
+}

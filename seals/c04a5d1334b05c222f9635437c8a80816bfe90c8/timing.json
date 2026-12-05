@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "head": "c04a5d1334b05c222f9635437c8a80816bfe90c8",
+  "phases": [
+    {
+      "phase": "0",
+      "name": "preflight",
+      "verdict": "PASS",
+      "seconds": 4,
+      "started_at": "2026-12-05T08:56:37.660Z",
+      "finished_at": "2026-12-05T08:56:41.328Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "1",
+      "name": "spec",
+      "verdict": "PASS",
+      "seconds": 15,
+      "started_at": "2026-12-05T08:56:45.367Z",
+      "finished_at": "2026-12-05T08:57:00.724Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "2",
+      "name": "static",
+      "verdict": "PASS",
+      "seconds": 0,
+      "started_at": "2026-12-05T08:57:10.233Z",
+      "finished_at": "2026-12-05T08:57:10.234Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "3",
+      "name": "tests",
+      "verdict": "PASS",
+      "seconds": 0,
+      "started_at": "2026-12-05T08:57:14.258Z",
+      "finished_at": "2026-12-05T08:57:14.259Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "4",
+      "name": "regression",
+      "verdict": "SKIP",
+      "seconds": 40,
+      "started_at": "2026-12-05T08:57:14.671Z",
+      "finished_at": "2026-12-05T08:57:54.911Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "5",
+      "name": "review",
+      "verdict": "PASS",
+      "seconds": 14,
+      "started_at": "2026-12-05T08:57:58.492Z",
+      "finished_at": "2026-12-05T08:58:12.225Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "6",
+      "name": "zero-tech-debt",
+      "verdict": "PASS",
+      "seconds": 41,
+      "started_at": "2026-12-05T08:58:16.357Z",
+      "finished_at": "2026-12-05T08:58:57.609Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "7",
+      "name": "react-health",
+      "verdict": "SKIP",
+      "seconds": 0,
+      "started_at": "2026-12-05T08:58:57.934Z",
+      "finished_at": "2026-12-05T08:58:57.935Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "8",
+      "name": "security",
+      "verdict": "PASS",
+      "seconds": 0,
+      "started_at": "2026-12-05T08:59:55.655Z",
+      "finished_at": "2026-12-05T08:59:55.656Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "9",
+      "name": "adversarial",
+      "verdict": "PASS",
+      "seconds": 19,
+      "started_at": "2026-12-05T08:59:59.570Z",
+      "finished_at": "2026-12-05T09:00:18.245Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "10",
+      "name": "review-verification",
+      "verdict": "PASS",
+      "seconds": 37,
+      "started_at": "2026-12-05T09:00:21.718Z",
+      "finished_at": "2026-12-05T09:00:59.128Z",
+      "attempt_id": "1796460985000-10384"
+    },
+    {
+      "phase": "11",
+      "name": "final-verification",
+      "verdict": "PASS",
+      "seconds": 123,
+      "started_at": "2026-12-05T09:00:59.453Z",
+      "finished_at": "2026-12-05T09:03:01.978Z",
+      "attempt_id": "1796460985000-10384"
+    }
+  ],
+  "commands": [
+    {
+      "name": "command",
+      "seconds": 26.4,
+      "exit_code": 0,
+      "timed_out": false
+    }
+  ],
+  "script_seconds": 26.4,
+  "phase_seconds": 293,
+  "idle_gaps": [],
+  "idle_seconds": 0,
+  "attempts": 1,
+  "current_attempt": "1796460985000-10384",
+  "budget_status": "WITHIN_BUDGET"
+}

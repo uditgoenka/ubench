@@ -1,0 +1,35 @@
+{
+  "head": "c04a5d1334b05c222f9635437c8a80816bfe90c8",
+  "base": {
+    "ref": "origin/main",
+    "commit": "4a4761c3b57e7353955a4da8926690b9e4798eff",
+    "tree": "1499bbd437c525d51d976e7890a692daf32c4c93",
+    "tip": "2a777dd6a7a29da6c110a73ca1935334254f3bbd",
+    "source": "remote-default"
+  },
+  "sealed_at": "2026-12-05T09:03:33.859Z",
+  "version": "",
+  "files": {
+    "phases.json": "16829da17812fe96515f4a9207308440a7c74c3e7ecdfc8af6c81e20efaa0b58",
+    "findings.jsonl": "7ce1190cbf341e0a6e78097f6f84c297f269b1f71c1aed46d5a87c6725753cc2",
+    "command-times.jsonl": "14cbc6adad1f40a0a234a13843da5ac7d4c3ccd641c90b91b2db2fda0d88793d",
+    "timing.md": "4f84656b676b2dcb56d4175effbeb23fe0148c41b1530b6ad90ed4e91702cbf6",
+    "timing.json": "5a53adecf280683a98a06a38731ace2045343b3224eb794520d2ed3699fa38a0",
+    "report.md": "6049ddef6048d19369027b196f380feb921f29caff76a640d3b1cf082e39fcf4",
+    "context/manifest.json": "9677ccc8217e66da5e04ce09700761007ba199e76e5b4fd2f3fc4d0f35a53342",
+    "evidence/adversarial.md": "4c59bd5c9b3074b12d40579865c751633d348b895fb8e6abcc2deb71385d0aeb",
+    "evidence/debt.md": "cdc539c54df695dd09524bd3c96a69c934c7a496e344a83ee1ac15f6a1f8fac1",
+    "evidence/hunt.md": "9f9292fdda8af7874d97e40dae01b6d108967378a2f68d6a56b91d3bd4aa5e2d",
+    "evidence/react-health.md": "60306739293475263fa026b2c49df3ecb51c157535fe23d2e00c61d0e6a0b8ad",
+    "evidence/react.md": "d94707a35edd95e93c9c322a53a846683b98b1cd460371dfcdb2e6fe24ecb8dc",
+    "evidence/regression.md": "edb87d639772c64dd343c7857185cdf1e9ad375a8d5d526846e4c1392506b9ab",
+    "evidence/review-verification.md": "42b79e02226ebf91353cc9a2dde3c66384bdd58aacca0235f60aed5aa7c383ff",
+    "evidence/review.md": "7bbdb1932c40b3d272c93739b480118dfc5998e0bae2346fd8ddb1fcd529aa45",
+    "evidence/security.md": "847912255ae840599f89cc335562671581b70e2681c7f867cf72579a449706fa",
+    "evidence/spec.md": "d59489b2d3db45416bbc21536fb458c0eac6fa161e9a0be5a397bbbc5ed3271b",
+    "evidence/verify.md": "64f52778452e5c7e138ba451bf71e74c9dddf1e6d7026757cc3a35cf66a4e28f",
+    "evidence/zero-debt.md": "b0ce960759db2c6511931e25c14ffc5cfdd274b9c1dde618e57cd2ed387b227f",
+    "evidence.json": "0d87b3a01e68e1ba1a184d9f046b59da4630323e054374d99d504781a4e80b66"
+  },
+  "truncated": []
+}
