@@ -37,9 +37,8 @@ for path, pattern in [
     text = path.read_text()
     if path.name == "VERSION" and text.strip() != VERSION:
         bad(f"VERSION at {text.strip()}, want {VERSION}")
-    if path.name == ".claude-plugin/marketplace.json":
-        if VERSION not in text:
-            bad(f"{path.name} lacks {VERSION}")
+    if path.name == ".claude-plugin/marketplace.json" and VERSION not in text:
+        bad(f"{path.name} lacks {VERSION}")
     if pattern:
         m = re.search(pattern, text)
         if not m or m.group(1) != VERSION:
@@ -59,20 +58,22 @@ consent = ROOT / "skills" / "ubench-security-audit" / "scripts" / "consent.py"
 
 def consent_limit_runs():
     """Runs needed to pass the ask limit: parse LIMIT from consent.py."""
-    m = re.search(r"^LIMIT = (\d+)", consent.read_text(), re.M)
+    m = re.search(r"^LIMIT = (\d+)", consent.read_text(), re.MULTILINE)
     return int(m.group(1)) if m else 3
 
 
-r = subprocess.run(
-    [sys.executable, str(consent), "--self-test"],
-    capture_output=True, text=True,
-)
+r = subprocess.run([sys.executable, str(consent), "--self-test"], capture_output=True, text=True, check=False)
 if "self-test ok" not in r.stdout:
     bad("consent self-test failed: " + (r.stderr.strip()[-120:] or r.stdout.strip()[-120:]))
 
 with tempfile.TemporaryDirectory() as d:
     run = str(Path(d) / "run")
-    outs = [subprocess.run([sys.executable, str(consent), "check", run], capture_output=True, text=True).stdout.strip() for _ in range(consent_limit_runs() + 1)]
+    outs = [
+        subprocess.run(
+            [sys.executable, str(consent), "check", run], capture_output=True, text=True, check=False
+        ).stdout.strip()
+        for _ in range(consent_limit_runs() + 1)
+    ]
     if any(not o for o in outs[:3]):
         bad("consent ask vanished before any answer")
     if not outs[-1]:
@@ -85,7 +86,9 @@ fake = tmp / "semgrep"
 fake.write_text("#!/bin/sh\nfalse\n")
 fake.chmod(0o755)
 env_dir = str(tmp)
-r = subprocess.run(["sh", str(script)], capture_output=True, text=True, env={"PATH": env_dir + ":/usr/bin:/bin"})
+r = subprocess.run(
+    ["sh", str(script)], capture_output=True, text=True, env={"PATH": env_dir + ":/usr/bin:/bin"}, check=False
+)
 m = re.search(r"security problems: (\d+)", r.stdout)
 if not m or int(m.group(1)) < 1:
     bad("broken semgrep scored clean")
@@ -102,7 +105,7 @@ if "UBENCH_AUDIT_MODEL" not in cscript or "UBENCH_AUDIT_MODEL" not in skill:
 
 def consent_limit_runs():
     """Runs needed to pass the ask limit: parse LIMIT from consent.py."""
-    m = re.search(r"^LIMIT = (\d+)", consent.read_text(), re.M)
+    m = re.search(r"^LIMIT = (\d+)", consent.read_text(), re.MULTILINE)
     return int(m.group(1)) if m else 3
 
 
