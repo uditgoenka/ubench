@@ -47,19 +47,184 @@ SEED = [
         "OWASP report",
     ),
     ("SAST", "Code & build", "scan.py security", "not run", "-", "audit", "", ""),
-    ("SCA dependency CVEs", "Code & build", "npm audit / pip-audit / cargo audit", "not run", "-", "audit", "", ""),
+    (
+        "SCA dependency CVEs",
+        "Code & build",
+        "npm audit / pip-audit / cargo audit",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
     ("Secrets in code and git history", "Code & build", "scan.py security", "not run", "-", "audit", "", ""),
     ("IaC misconfigurations", "Code & build", "trivy config if installed", "not run", "-", "audit", "", ""),
     ("Container image CVEs", "Code & build", "trivy image if installed", "not run", "-", "audit", "", ""),
     ("SBOM / supply chain", "Code & build", "syft / cyclonedx if installed", "not run", "-", "audit", "", ""),
-    ("DAST crawl of the staging app", "Dynamic (staging)", "zap baseline scan if installed", "not run", "-", "audit", "", ""),
-    ("API authz / IDOR probes", "Dynamic (staging)", "manual + scan.py security", "not run", "-", "audit", "", ""),
+    (
+        "DAST crawl of the staging app",
+        "Dynamic (staging)",
+        "zap baseline scan if installed",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "API authz / IDOR probes",
+        "Dynamic (staging)",
+        "manual + scan.py security",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
     ("SQL injection probes", "Dynamic (staging)", "manual, non-destructive", "not run", "-", "audit", "", ""),
-    ("TLS and security headers", "Dynamic (staging)", "testssl.sh / curl -I", "not run", "-", "audit", "", ""),
+    (
+        "TLS and security headers",
+        "Dynamic (staging)",
+        "testssl.sh / curl -I",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
     ("Host port and service scan", "Infrastructure", "nmap if installed", "not run", "-", "audit", "", ""),
-    ("Cloud posture (buckets, SGs, IAM)", "Infrastructure", "cloud CLI read-only", "not run", "-", "audit", "", ""),
+    (
+        "Cloud posture (buckets, SGs, IAM)",
+        "Infrastructure",
+        "cloud CLI read-only",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
     ("Sensitive data in logs and stores", "Infrastructure", "grep + manual", "not run", "-", "audit", "", ""),
-    ("LLM/agent red-team (prompt injection)", "AI product", "manual per OWASP LLM Top 10", "not run", "-", "audit", "", ""),
+    (
+        "LLM/agent red-team (prompt injection)",
+        "AI product",
+        "manual per OWASP LLM Top 10",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    # --- from an external pentest of a live SaaS (Dec 2026) ---
+    (
+        "DNS hygiene: dangling CNAMEs and lapsed services",
+        "Infrastructure",
+        "dig + manual (dnstwist if installed)",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "Email spoofing: DKIM/SPF/DMARC triple",
+        "Infrastructure",
+        "dig TXT on selectors, mxtoolbox or dmarcian if installed",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "WAF/CDN presence and origin exposure",
+        "Infrastructure",
+        "curl -I on apex vs API; cf-ray header check",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "OAuth client registration and consent scopes",
+        "Dynamic (staging)",
+        "manual sessionless-registration probe",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "Rate limiting and lockout on auth paths",
+        "Dynamic (staging)",
+        "manual <=5 req/s probes",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "NoSQL operator injection ($regex, $ne, $where)",
+        "Dynamic (staging)",
+        "manual, non-destructive",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "SSRF via connector/webhook URL fetchers",
+        "Dynamic (staging)",
+        "manual, internal-host probes PoC only",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "Enum/validation leaks on invites and consent links",
+        "Dynamic (staging)",
+        "manual",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "Signup duplicate-email and auth-backend split",
+        "Dynamic (staging)",
+        "manual, no bulk account creation",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "User enumeration oracle (timing + distinct errors)",
+        "Dynamic (staging)",
+        "manual timing comparison",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
+    (
+        "CORS origin reflection and WAF-bypass headers",
+        "Dynamic (staging)",
+        "curl with arbitrary Origin",
+        "not run",
+        "-",
+        "audit",
+        "",
+        "",
+    ),
 ]
 
 FINDING_COLS = [
@@ -92,9 +257,7 @@ def new(slug, root="."):
     name = re.sub(r"[^a-z0-9]+", "-", slug.lower()).strip("-")
     d = base / f"{max(nums, default=0) + 1:02d}-{name}"
     d.mkdir()
-    (d / "tracker.csv").write_text(
-        HEAD + "".join(",".join(quote(c) for c in row) + "\n" for row in SEED)
-    )
+    (d / "tracker.csv").write_text(HEAD + "".join(",".join(quote(c) for c in row) + "\n" for row in SEED))
     return d
 
 
@@ -106,8 +269,7 @@ def rows(path):
 def write(path, rs):
     with Path(path).open("w", newline="") as f:
         f.write(HEAD)
-        for r in rs:
-            f.write(",".join(quote(r.get(c, "")) for c in COLS) + "\n")
+        f.writelines(",".join(quote(r.get(c, "")) for c in COLS) + "\n" for r in rs)
 
 
 def set_row(path, test, **fields):
@@ -151,8 +313,12 @@ def self_test():
         assert rs[1]["Status"] == "fail" and rs[2]["Severity"] == "critical"
         set_row(tr, "vapt", status="warn", last_run="2026-12-05")
         assert rows(tr)[0]["Status"] == "warn" and rows(tr)[0]["Last run"] == "2026-12-05"
-        rid = finding(f1, title="xss in comment form", severity="critical",
-                      reproduction="open the page as a visitor, the script runs")
+        rid = finding(
+            f1,
+            title="xss in comment form",
+            severity="critical",
+            reproduction="open the page as a visitor, the script runs",
+        )
         assert rid == "F001" and "xss in comment form" in (f1 / "02-findings.csv").read_text()
         f2 = new("second", str(d))
         assert f2.name == "02-second", f2.name

@@ -11,7 +11,18 @@ tenant-isolation rule. This goes in `01-attack-surface.md` and drives everything
 
 **Map the surface.** Subdomains and forgotten staging hosts (read-only DNS lookups),
 exposed admin panels, SPF/DKIM/DMARC records, lookalike domains. Read-only lookups only:
-no port scan yet, no active probing of anything.
+no port scan yet, no active probing of anything. Resolve every CNAME and A record the
+domain holds: a record pointing at a lapsed third-party service (a paused vendor, an old
+support portal) is a takeover the moment that name is re-registerable. Check each host for
+a CDN/WAF marker (`cf-ray`, `x-amz-cf-id`, `x-sucuri-id`); a host that answers from its
+origin with none of these is exposed however small it looks.
+
+**Parallel workstreams.** One auditor cannot hold every surface in their head at once.
+Split the run into lanes that share nothing but the tracker: DNS and takeover; cloud and
+origin exposure; auth, JWT and token crypto; email and DNS mail posture; the API; and one
+authenticated exploit chain that tries to link smaller holes into a real breach. Each lane
+records its own findings with a request/response capture behind every claim — a finding
+without a recorded pair is a suspect, not a finding.
 
 **Static scans** (safe on any repo the user owns):
 
@@ -40,7 +51,19 @@ the user types `PROD WRITE APPROVED`, and even then the least-invasive proof fir
 3. **Auth and API probes.** Two test accounts, user A reads user B's object id, function-level
    auth per role, mass assignment through extra fields. Manual, non-destructive, stop at PoC.
 4. **Injection probes.** Hand-run payloads in params, headers, JSON. Rate-limit everything.
-   A crash without a PoC is a suspect, not a finding.
+   A crash without a PoC is a suspect, not a finding. Beyond SQL: NoSQL operators too —
+   `$regex`, `$ne`, `$where` in search fields return different counts or a 500 when unescaped
+   (one member search returned every record through one unescaped `^` + `$` pair). Never
+   interpolate user input into a `$regex`; anchor it, escape it, or whitelist it.
+5. **Identity-lifecycle probes.** OAuth client registration without a session, consent screens
+   that grant scopes nobody read, invite and consent links that load without a token, duplicate
+   sign-ups with case-varied emails on split auth backends. These sit at the tenant boundary
+   and out-rank any injection in reach. An auth blob whose `workspaceId` is ignored by the
+   API is a horizontal breach; verify key binding on every workspace-scoped resource.
+6. **Enumeration and rate-limit oracles.** Compare status codes, response sizes and timing
+   between a known-good, an unknown, and a wrong-password attempt on the same endpoint; a
+   ~1.3s divergence is an oracle. Sign-in, sign-up, invite and password reset all need
+   per-account counters with lockout, not only per-IP throttles.
 5. **Fuzzing and load** only inside the agreed maintenance window, against staging only.
 6. **ARTEX, when installed.** [ARTEX](https://github.com/BaaRai/ARTEX) is a self-hosted,
    autonomous pen-test platform: a planner splits a goal, workers run real tools, findings
