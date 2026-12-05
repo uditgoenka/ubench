@@ -4,3 +4,5 @@ __pycache__/
 .ubench/
 /ubench-plan/
 /ubench-bug-hunter/
+site/.next/
+site/

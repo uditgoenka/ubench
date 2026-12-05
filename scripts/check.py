@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert"]
+SKILLS = ["ubench-plan", "ubench-build", "ubench-bug-hunter", "ubench-convert", "ubench-security-audit"]
 SHARED_SCRIPTS = [
     "climb.py",
     "star.py",
@@ -31,7 +31,7 @@ SHARED_REFS = [
     "score-keeper.md",
 ]
 PARTIAL = {
-    "safety.md": ["ubench-build", "ubench-bug-hunter"],
+    "safety.md": ["ubench-build", "ubench-bug-hunter", "ubench-security-audit"],
     "ui-audit.md": ["ubench-build", "ubench-bug-hunter"],
 }  # shared by some skills only
 MAX_LINES, MAX_BYTES, MAX_REF_LINES = 100, 6500, 160
@@ -285,6 +285,17 @@ OWN = {  # each SKILL.md itself must name these, not only a shared reference
         r"climb\.py init",
         r"github\.com/uditgoenka/ubench",
     ],
+    "ubench-security-audit": [
+        r"consent\.py check",
+        r"audit\.py new",
+        r"audit\.py finding",
+        r"tracker\.csv",
+        r"60db\.ai/token-factory",
+        r"tracker\.py",
+        r"climb\.py init",
+        r"gates\.py audit",
+        r"Missing tools",
+    ],
 }
 
 COVER = {
@@ -410,6 +421,37 @@ COVER = {
         ("handover shape", r"SBAR"),
         ("hands to plan", r"ubench-plan"),
         ("hands to build", r"ubench-build"),
+        ("keeper commands", r"climb\.py holdout"),
+    ],
+    "ubench-security-audit": [
+        ("consent gate first", r"consent\.py check"),
+        ("consent names the risk", r"ban"),
+        ("consent is per-run", r"asked"),
+        ("model disclosure", r"60db\.ai/token-factory"),
+        ("numbered run folder", r"audit\.py new"),
+        ("pre-filled tracker", r"VAPT"),
+        ("tracker columns", r"Test \| Category \| Tool \| Status"),
+        ("status values", r"not run"),
+        ("severity per finding", r"CVSS"),
+        ("OWASP 2025 mapping", r"OWASP Top 10"),
+        ("LLM mapping", r"OWASP LLM Top 10"),
+        ("findings register", r"reproduction"),
+        ("redaction rule", r"redact"),
+        ("no destructive run", r"least-invasive"),
+        ("staging first", r"staging"),
+        ("prod needs a typed yes", r"PROD WRITE APPROVED"),
+        ("phases gate intrusive", r"Phase 0"),
+        ("evidence link column", r"evidence"),
+        ("owner column", r"Owner"),
+        ("re-test checklist", r"re-test"),
+        ("remediation plan", r"remediation"),
+        ("executive summary", r"Executive summary"),
+        ("auth gate before anything", r"in-scope"),
+        ("own infra only", r"third-party"),
+        ("secret handling", r"rotate"),
+        ("agent setup scan", r"agent setup"),
+        ("score keeper", r"climb\.py"),
+        ("done-checker", r"gates\.py"),
         ("keeper commands", r"climb\.py holdout"),
     ],
 }

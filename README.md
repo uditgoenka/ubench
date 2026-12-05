@@ -6,11 +6,11 @@
 
 **Plan it. Build it. Hunt the bugs. With proof at every step.**
 
-Four skills for Claude Code and Codex. Each one runs a whole job from start to finish.
+Five skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.03-orange) ![Skills](https://img.shields.io/badge/skills-4-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.03-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
-[Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The four skills](#the-four-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
+[Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The five skills](#the-five-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
 <sub>Sponsored</sub><br>
 <a href="https://60db.ai/token-factory"><img src="assets/60db-token-factory-banner.svg" alt="60dB Token Factory: unlimited tokens, one flat price, no token metering" width="830"></a>
@@ -28,7 +28,7 @@ Four skills for Claude Code and Codex. Each one runs a whole job from start to f
 - 🔒 **Prove** every claim: a script runs the check, keeps a win and undoes a loss.
 - 🪶 **Stay lean**: each skill file is under 100 lines. The scripts need only Python 3 and git.
 
-<img src="assets/ubench-flow.svg" alt="How the four ubench skills connect: plan then build, bug hunter, and convert then plan then build" width="830">
+<img src="assets/ubench-flow.svg" alt="How the five ubench skills connect: plan then build, bug hunter, security audit, and convert then plan then build" width="830">
 
 ## Install
 
@@ -41,7 +41,7 @@ Pick **one** way. Version `0.1.03`.
 /plugin install ubench@ubench
 ```
 
-You get the four skills and both hooks. Plugin skills carry the plugin name: type `/ubench:ubench-plan` where this page says `/ubench-plan`.
+You get the five skills and both hooks. Plugin skills carry the plugin name: type `/ubench:ubench-plan` where this page says `/ubench-plan`.
 
 ### Codex plugin
 
@@ -50,7 +50,7 @@ codex plugin marketplace add uditgoenka/ubench
 codex plugin add ubench@ubench
 ```
 
-You get the four skills. The hooks are tested in Codex only through the script below.
+You get the five skills. The hooks are tested in Codex only through the script below.
 
 ### npx
 
@@ -58,7 +58,7 @@ You get the four skills. The hooks are tested in Codex only through the script b
 npx skills add uditgoenka/ubench
 ```
 
-This copies the four skill folders into the agent you pick. It adds no hooks.
+This copies the five skill folders into the agent you pick. It adds no hooks.
 
 ### Other agents
 
@@ -155,6 +155,14 @@ Convert a whole codebase to a sound structure:
 
 The skill measures the code as it is, names the core issues, and writes a before and after. It asks for your approval before each phase, then hands to `/ubench-plan` and `/ubench-build`.
 
+Audit the security of a system you own:
+
+```
+/ubench-security-audit audit the checkout flow and its API, staging only
+```
+
+The consent gate names which model should run the audit before anything scans. Findings land in `security-audit/01-checkout/02-findings.csv`, each with a CVSS score and its OWASP category.
+
 Check a screen for a generated look:
 
 ```
@@ -164,7 +172,7 @@ ui problems: 0
 ui score: 100/100
 ```
 
-## The four skills
+## The five skills
 
 | skill | phases | what you get |
 |---|---|---|
@@ -172,6 +180,7 @@ ui score: 100/100
 | `/ubench-build` | 1 Orient · 2 Build slices · 3 Prove · 4 Clean · 5 Review · 6 Finish | Code built test-first in vertical slices, with a locked score at target, every gate met, property tests, model checks and mutation runs |
 | `/ubench-bug-hunter` | 1 Scope and map · 2 Hunt · 3 Reproduce · 4 Deep checks · 5 Fix · 6 Record and loop | A bug tracker where every bug has a reproduction, and every fix has a cause, a proof and a prevention rule |
 | `/ubench-convert` | 1 Evaluate · 2 Plan · 3 Build | A whole codebase moved to a sound structure: measured inventory, core issues by root cause, a pattern mix chosen from a catalog of 32, a before and after with a checked boundary table, a kill list, then a plan and a build. It asks before each phase and aims for up to 50% less code in the same language |
+| `/ubench-security-audit` | 0 Authorization · 1 Scope and consent · 2 Recon and static · 3 Dynamic on staging · 4 LLM red team · 5 Report | A phased audit of systems you own: model consent gate first, findings with CVSS and OWASP Top 10 mapping in a pre-filled tracker, a remediation plan and a re-test checklist, and nothing destructive on production |
 
 ## How proof works
 
@@ -179,7 +188,7 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 
 | script | job |
 |---|---|
-| `climb.py` | Keeps the score across all four skills (17 of the 18 phases; the hunt phase only collects suspects, so it has no number yet). Locks the check, keeps a win, undoes a loss, says `STUCK` after three losses. A new finding is a new locked test, so the score goes up first. |
+| `climb.py` | Keeps the score across all five skills (19 of the 21 phases; the hunt and audit phases only collect findings, so they have no number yet). Locks the check, keeps a win, undoes a loss, says `STUCK` after three losses. A new finding is a new locked test, so the score goes up first. |
 | `gates.py` | The done ledger. Runs each gate and writes the proof line itself. Also scores a plan folder: a missing file, a table hole, a story with no task or no gate, a state table no story names, an open decision with no owner. |
 | `tracker.py` | Makes run folders. Tracks tasks and bugs. A bug cannot be "fixed" without proof fields. |
 | `machine.py` | Checks state tables for holes, counts the rows marked `inferred` (guessed, not read from code), and writes a starter model for the model checker. |
