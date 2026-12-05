@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "repository": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f",
+  "base": {
+    "ref": "origin/main",
+    "commit": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "tree": "a7d4f23a3bd6dfc2117e2188ab6d544185fcc30f",
+    "tip": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "source": "remote-default"
+  },
+  "head": {
+    "ref": "release/v0.1.04",
+    "commit": "7fc675239b60d0e68c821330b691e06fa76d5e35",
+    "tree": "28e83accedd968af7760dd32f595e2d8682e3ae4"
+  },
+  "diff": {
+    "digest": "14ace119e65c777a68f2a47b99acf1292bd9684ddcf23f0ce60e05671b934031"
+  },
+  "lane": "fast",
+  "gate_rules": {
+    "version": 1,
+    "digest": "03487e2f2338babfc858e02e14d1b0aca6e1797827f7c7f2622a4b6ab4ce6237"
+  },
+  "project_profile": {
+    "schema_version": 1,
+    "package_manager": "[REDACTED]",
+    "react": 0,
+    "node": 0,
+    "python": 0,
+    "go": 0,
+    "rust": 0
+  },
+  "context": {
+    "complete": true,
+    "prepared_at": "2026-12-05T09:31:19.098Z",
+    "cache_ttl_hours": 1,
+    "cache_bucket": "2026-12-05T09"
+  },
+  "records": {
+    "base.txt": "b4bedc2b797f0d3a9ceca9dc44ac83860852a4b2e0f3640b06698cbf070cbe98",
+    "project-profile.json": "2df20a11c3e122eaec71d51896fc0abe4fd125a433d0ea67f7ffdd2f2fa5dc65",
+    "commands.txt": "51f5c92b84629af6bd9ff2dccbda5f2c430f0549e2062e5c5f0a402f6652bb71",
+    "diff.patch": "14ace119e65c777a68f2a47b99acf1292bd9684ddcf23f0ce60e05671b934031",
+    "diff.index.json": "d608927db89a41ed41ab0e18e23d93d50b02ca3366e20b13def638ad9b75383d",
+    "changed-files.nul": "953a864c76289ca2e26574ffd0fc0a1d6c5a844032eb79656ff066a71261232d",
+    "changed-files.json": "6324138caac0cc74ec64f2cf367b7dc33c4d4ec9c97f49f4c20476ca8126d35c",
+    "digest.txt": "6cf9a08ea1ac69780fece7da84a1b3b8c91696684384ba9bf30e24307dd4d78f",
+    "blast-radius.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "lane.txt": "c93304cd6ea16ff6ec4bf95b1c0f77ec49f6a89d68746660a4f7184b72e45927"
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "verdict": "PASS",
+  "generated_at": "2026-12-05T09:31:54Z",
+  "repository": {
+    "name_with_owner": "uditgoenka/ubench",
+    "git_remote_identity": "9cdcc90f150b521a28a81a90a25a8e6c2f12f78f"
+  },
+  "base": {
+    "ref": "origin/main",
+    "commit": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "tree": "a7d4f23a3bd6dfc2117e2188ab6d544185fcc30f",
+    "tip": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "source": "remote-default"
+  },
+  "head": {
+    "ref": "release/v0.1.04",
+    "commit": "7fc675239b60d0e68c821330b691e06fa76d5e35",
+    "tree": "28e83accedd968af7760dd32f595e2d8682e3ae4"
+  },
+  "diff": {
+    "digest": "14ace119e65c777a68f2a47b99acf1292bd9684ddcf23f0ce60e05671b934031"
+  },
+  "phases": [
+    {
+      "number": 0,
+      "name": "preflight",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 1,
+      "name": "spec",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/spec.md"
+    },
+    {
+      "number": 2,
+      "name": "static",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 3,
+      "name": "tests",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    },
+    {
+      "number": 4,
+      "name": "regression",
+      "verdict": "SKIP",
+      "evidence": ".preprgate/evidence/regression.md"
+    },
+    {
+      "number": 5,
+      "name": "review",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review.md"
+    },
+    {
+      "number": 6,
+      "name": "zero-tech-debt",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/zero-debt.md"
+    },
+    {
+      "number": 7,
+      "name": "react-health",
+      "verdict": "SKIP",
+      "evidence": "no React in the version-bump diff"
+    },
+    {
+      "number": 8,
+      "name": "security",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/security.md"
+    },
+    {
+      "number": 9,
+      "name": "adversarial",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/hunt.md"
+    },
+    {
+      "number": 10,
+      "name": "review-verification",
+      "verdict": "PASS",
+      "evidence": ".preprgate/evidence/review-verification.md"
+    },
+    {
+      "number": 11,
+      "name": "final-verification",
+      "verdict": "PASS",
+      "evidence": "deterministic check recorded in the phase ledger"
+    }
+  ],
+  "commands": [
+    {
+      "command": "run-checks.out (gate deterministic checks)",
+      "exit_code": 0,
+      "duration_ms": 10000,
+      "passed": 0,
+      "failed": 0,
+      "skipped": 0,
+      "log": {
+        "file": "[REPO]/.preprgate/published-pr/run-checks.out.safe",
+        "digest": "488bbcc661f976c2e48e53866987da4cd75a6691ea5f479dff80f6009b600155",
+        "excerpt": "== preprgate deterministic checks ==\n→ secret grep\n  ✓ ok\n→ hermeticity (CI-parity) probe\n  ✓ hermeticity probe done\n== SEALED at 7fc675239b60 — push is now authorized for this exact HEAD: git push origin release/v0.1.04 ==\n── preprgate heartbeat 2026-12-05 09:31:55 UTC ──\n  [████████████████████████] 100%  13/13 phases\n  lane:   fast: 5 files, 33 diff lines (<=10 files, <=400 lines, no risk paths)\n  HEAD:   7fc675239b60\n  status: ✅ SEALED — awaiting draft/CI publication\n  completed: 0 preflight, 1 spec, 2 static, 3 tests, 4 regression, 5 review, 6 quality, 7 react-health, 8 security, 9 bug-hunt, 10 verify-review, 11 final-verify\n  active:    —\n  failed:    —\n  next:      —\n  budget:    38s elapsed · 862s remaining (900s shared attempt)\n  phase budgets: 0:900s 1:900s 2:900s 3:900s 4:900s 5:900s 6:900s 7:900s 8:900s 9:900s 10:900s 11:900s\n  0:✓ 1:✓ 2:✓ 3:✓ 4:s 5:✓ 6:✓ 7:s 8:✓ 9:✓ 10:✓ 11:✓ 12:✓\ntiming: .preprgate/timing.md (script 8.1s, idle 0s)\n== all deterministic checks passed ==\nexit 0\n"
+      }
+    }
+  ],
+  "narrative": {
+    "problem": "The security-audit skill merged into main, but every version surface still read 0.1.03 and the README had no notes for the release that ships it.",
+    "scope": "release/v0.1.04 vs main: VERSION, the three plugin manifests, the README version badge and install line, a new 'What is new in 0.1.04' section, and Four-skills to Five-skills wording in the manifest descriptions.",
+    "zero_debt": "Version bump only: no new code, no suppressions, no dead code; the repo's own check reads problems: 0.",
+    "security": "Scanner suite clean (gitleaks, semgrep, osv-scanner, trivy); the diff is version strings and documentation.",
+    "regression": "No test surface in this diff; check.py problems: 0, property tests 42/0 and e2e 0 problems run this session at the same tree.",
+    "compatibility": "Plugin manifests keep their schema; consumers see only the new version and description.",
+    "rollback": "Revert the commit; VERSION and manifests return to 0.1.03.",
+    "requirements": [
+      "VERSION at 0.1.04 and all three plugin manifests matching it",
+      "README version badge and install line at 0.1.04",
+      "A What is new in 0.1.04 section covering the security audit skill, the consent gate, run folders, gates.py audit and the Phase 6 fix loop",
+      "Manifest descriptions say Five skills"
+    ],
+    "changes": [
+      "VERSION: 0.1.03 -> 0.1.04",
+      ".claude-plugin/plugin.json, .claude-plugin/marketplace.json, .codex-plugin/plugin.json: 0.1.04, descriptions to Five skills",
+      "README.md: badge, install line, new What is new in 0.1.04 section"
+    ],
+    "decisions": [
+      "The what-is-new section leads with the skill and its gates, not the release mechanics"
+    ],
+    "risks": [
+      "None known: the diff changes version strings and documentation only."
+    ],
+    "gaps": [
+      "Phase 4 regression recorded SKIP: a version bump has no test surface; verification came from check.py, property tests and e2e at the same tree."
+    ],
+    "closes": []
+  },
+  "telemetry": {
+    "elapsed_ms": 10000,
+    "unique_trees": 1,
+    "command_runs": 1,
+    "avoided_runs": 0,
+    "cache_hits": 0,
+    "cache_misses": 0,
+    "unique_slices": 0,
+    "context_bytes": 1951,
+    "judgment_dispatches": 0,
+    "token_usage": null
+  }
+}

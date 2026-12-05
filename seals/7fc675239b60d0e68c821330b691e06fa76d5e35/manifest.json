@@ -1,0 +1,34 @@
+{
+  "head": "7fc675239b60d0e68c821330b691e06fa76d5e35",
+  "base": {
+    "ref": "origin/main",
+    "commit": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "tree": "a7d4f23a3bd6dfc2117e2188ab6d544185fcc30f",
+    "tip": "44c51c564765ed36919cbcfa4dc3f5e01beaac87",
+    "source": "remote-default"
+  },
+  "sealed_at": "2026-12-05T09:32:09.279Z",
+  "version": "",
+  "files": {
+    "phases.json": "647c17f45559e7d25551b1912c45987d753eff712c8c1714ab7927fc5c1918f8",
+    "command-times.jsonl": "e5433bcc698cbc2edb40a394e47f65cce675ab9343f6445bcc210f94f78fc591",
+    "timing.md": "4bac7f02deb0ffb80a7a3c5f7df1b2364c570370ee64eeca4ed08428883d9f25",
+    "timing.json": "02911c99085a7d1489c76ca38dc1ed25c58f1be8136d58ef1fb19e5b2f14a884",
+    "report.md": "6049ddef6048d19369027b196f380feb921f29caff76a640d3b1cf082e39fcf4",
+    "context/manifest.json": "cc7222d8d51f85b29a0510739c3251ea22b794c20927733102763fb4988db533",
+    "evidence/adversarial.md": "4c59bd5c9b3074b12d40579865c751633d348b895fb8e6abcc2deb71385d0aeb",
+    "evidence/debt.md": "cdc539c54df695dd09524bd3c96a69c934c7a496e344a83ee1ac15f6a1f8fac1",
+    "evidence/hunt.md": "9f9292fdda8af7874d97e40dae01b6d108967378a2f68d6a56b91d3bd4aa5e2d",
+    "evidence/react-health.md": "60306739293475263fa026b2c49df3ecb51c157535fe23d2e00c61d0e6a0b8ad",
+    "evidence/react.md": "d94707a35edd95e93c9c322a53a846683b98b1cd460371dfcdb2e6fe24ecb8dc",
+    "evidence/regression.md": "edb87d639772c64dd343c7857185cdf1e9ad375a8d5d526846e4c1392506b9ab",
+    "evidence/review-verification.md": "42b79e02226ebf91353cc9a2dde3c66384bdd58aacca0235f60aed5aa7c383ff",
+    "evidence/review.md": "7bbdb1932c40b3d272c93739b480118dfc5998e0bae2346fd8ddb1fcd529aa45",
+    "evidence/security.md": "c5b5527887c56fa8ff3a15284a79fca4b938aae11a9a336590ea811574490ba4",
+    "evidence/spec.md": "3d3c4039be564356399520decc672b12c16157dd3b7ba024fe5a53b89b5f16d4",
+    "evidence/verify.md": "64f52778452e5c7e138ba451bf71e74c9dddf1e6d7026757cc3a35cf66a4e28f",
+    "evidence/zero-debt.md": "b0ce960759db2c6511931e25c14ffc5cfdd274b9c1dde618e57cd2ed387b227f",
+    "evidence.json": "052082e0eabe680b8b032ae30e38635decd472decbefde6f8963e61dbb743c54"
+  },
+  "truncated": []
+}
