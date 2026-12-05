@@ -8,7 +8,7 @@
 
 Five skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.05-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.06-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The five skills](#the-five-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Five skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.05`.
+Pick **one** way. Version `0.1.06`.
 
 ### Claude Code plugin
 
@@ -198,6 +198,27 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
+
+## What is new in 0.1.06
+
+The security-audit skill learns from an external pentest of a live SaaS (20 findings):
+
+- **Nine new static rules** in `scan.py security`: NoSQL `$regex` injection, SSRF through
+  connector/webhook fetchers, invite and consent endpoints that load without a token,
+  removed or absent rate limiting on auth paths, unvalidated redirects from request data,
+  sessionless OAuth client registration, over-broad OAuth scope requests, nonce-less CSP
+  with `unsafe-inline`, and CORS that reflects the request origin.
+- **Eleven new tracker rows** covering what static scans miss: DNS hygiene (dangling CNAMEs),
+  the DKIM/SPF/DMARC triple, WAF/CDN presence and origin exposure, OAuth registration and
+  scopes, rate limits and lockout, NoSQL injection, SSRF, enum/validation leaks, duplicate
+  sign-ups on split auth backends, user-enumeration oracles, and CORS reflection.
+- **A verified-secure section** in every report: the controls that were tested and held,
+  beside the findings, each with one line of evidence.
+- **A risk ladder** in the remediation roadmap: P0 this week (exploit-ready), P1 this month
+  (config-fixable), P2 the quarter (hardening).
+- **Parallel workstreams** in the recon phase: DNS/takeover, cloud/origin, auth/token-crypto,
+  email, API, and one authenticated exploit chain, each finding backed by a captured
+  request/response pair.
 
 ## What is new in 0.1.05
 
