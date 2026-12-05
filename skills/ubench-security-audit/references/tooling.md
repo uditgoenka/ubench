@@ -20,6 +20,7 @@ command -v tool || install-with-the-repo-package-manager
 | Network | `command -v nmap` | `brew install nmap` |
 | TLS | `command -v testssl.sh` | `brew install testssl.sh` |
 | Cloud posture | `command -v prowler` | `pip install prowler` (read-only mode) |
+| PDF report | `python3 -c 'import reportlab'` | `uv tool install reportlab` or `pip install reportlab` |
 | Autonomous pen-test | `command -v artex` | [ARTEX](https://github.com/BaaRai/ARTEX), self-hosted, AGPL-3.0; optional orchestrator for Phase 3 |
 
 ## Rules

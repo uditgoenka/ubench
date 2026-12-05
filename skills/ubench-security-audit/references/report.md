@@ -50,6 +50,22 @@ The remediation roadmap groups fixes into three rungs, not a flat list:
 - P2 - the quarter: hardening that raises attacker cost (per-page CSP, log sanitisation,
   CORS tightening, token revocation).
 
+## The PDF report
+
+Every run ends with `python3 $S/report_pdf.py FOLDER`. It reads `tracker.csv` and
+`02-findings.csv` and writes `report.pdf` inside the run folder: a cover page, an executive
+summary with a risk table, the verified-secure list, each finding with its reproduction,
+evidence and remediation, and a P0/P1/P2 roadmap. Every page carries a confidential footer.
+The done-check (`gates.py audit`) counts a missing `report.pdf` as a problem.
+
+The PDF is the owner's private copy. It carries their systems and their holes, so it is never
+committed, published or pasted into a PR: the script adds the run folder to the repo's local
+`.git/info/exclude` (nothing tracked changes), and that is where the protection ends. Do not
+copy the PDF out of the run folder into any shared place.
+
+It needs `reportlab`: `uv tool install reportlab` or `pip install reportlab`. Without it the
+script exits with the install line; the markdown deliverables are still complete.
+
 ## What the report never does
 
 - It never prints a secret value, a password or a token, even redacted-but-recognizable.

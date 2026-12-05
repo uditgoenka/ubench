@@ -266,6 +266,7 @@ AUDIT_FILES = [
     "04-remediation.md",
     "05-re-test.md",
     "tracker.csv",
+    "report.pdf",
 ]
 
 
@@ -343,6 +344,10 @@ def self_test():
         )
         assert audit(d) > 0, "a tracker row with no status is a problem"
         Path(d, "tracker.csv").write_text("Test,Status\nnmap,not run\n")
+        assert audit(d) == 0
+        Path(d, "report.pdf").unlink()
+        assert audit(d) > 0, "an audit with no PDF report is not done"
+        Path(d, "report.pdf").write_text("%PDF-placeholder\n")
         assert audit(d) == 0
     print("self-test ok")
 
