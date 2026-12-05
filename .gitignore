@@ -6,5 +6,3 @@ __pycache__/
 /ubench-bug-hunter/
 site/.next/
 site/
-.preprgate/
-baseline/
