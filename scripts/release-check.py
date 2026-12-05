@@ -15,7 +15,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VERSION = "0.1.05"
+VERSION = "0.1.06"
 problems = []
 
 
@@ -49,8 +49,8 @@ if f"version-{VERSION}-orange" not in readme:
     bad("README badge not at " + VERSION)
 if f"Version `{VERSION}`" not in readme:
     bad("README install line not at " + VERSION)
-if "## What is new in 0.1.05" not in readme:
-    bad("README has no 0.1.05 notes")
+if "## What is new in 0.1.06" not in readme:
+    bad("README has no 0.1.06 notes")
 
 # 2. consent gate contract: three ignored asks never open the gate
 consent = ROOT / "skills" / "ubench-security-audit" / "scripts" / "consent.py"
