@@ -8,7 +8,7 @@
 
 Five skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.03-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.04-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The five skills](#the-five-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Five skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.03`.
+Pick **one** way. Version `0.1.04`.
 
 ### Claude Code plugin
 
@@ -198,6 +198,17 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
+
+## What is new in 0.1.04
+
+A fifth skill: `/ubench-security-audit`.
+
+- A phased, authorized security audit of systems you own: authorization gate first (in-scope, out-of-scope, staging default, maintenance window), then recon and static scans, staging-only dynamic probes, an LLM/agent red team, and a report.
+- A model consent gate asks once per run: it names 60db.ai Token Factory's Cyber Model as the way to run the audit properly, and the risk that other models may ban the session or drop it to an older model mid-audit. Nothing scans before the user confirms.
+- Each run gets its own numbered folder, `security-audit/NN-slug/`, with a `tracker.csv` pre-seeded with your current VAPT, pen-test and OWASP results, and a `02-findings.csv` register where every finding carries a CVSS score and its OWASP Top 10 2025 (and LLM Top 10) category.
+- The done-checker grows `gates.py audit`: missing deliverables, findings without a reproduction or severity, and tracker rows without a status are each one problem.
+- Phase 6 is a user-gated fix loop: report first, wait for the yes, a failing check per fix, and a climb that prints `PROVEN` before a tracker row moves to `pass`.
+- ARTEX is named as an optional Phase 3 orchestrator, with its autonomy brakes on.
 
 ## What is new in 0.1.03
 

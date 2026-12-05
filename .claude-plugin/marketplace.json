@@ -5,15 +5,15 @@
     "url": "https://github.com/uditgoenka"
   },
   "metadata": {
-    "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
-    "version": "0.1.03"
+    "description": "Five skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
+    "version": "0.1.04"
   },
   "plugins": [
     {
       "name": "ubench",
       "source": "./",
-      "description": "Four skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
-      "version": "0.1.03",
+      "description": "Five skills that plan, build, hunt bugs and convert codebases, with a script that owns every score.",
+      "version": "0.1.04",
       "category": "productivity"
     }
   ]
