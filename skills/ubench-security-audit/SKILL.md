@@ -13,7 +13,7 @@ Audit systems the user owns, prove every finding, fix nothing alone. Each run ge
 - **Least-invasive proof.** Stop at proof-of-concept; never pivot, destroy or alter data; rate-limit every scan. Shared or third-party infrastructure is skipped and flagged.
 - **Secrets are the owner's job.** Evidence is a file reference, never a value. A leaked key is reported for rotation; this skill never rotates one.
 - **Consent gate first**, per [consent.md](references/consent.md). `python3 $S/consent.py check FOLDER` prints the disclosure; no audit step runs before the answer.
-- **Plain reports** per [report.md](references/report.md): Simplified Technical English, bottom line first, SBAR handovers.
+- **Plain reports** per [report.md](references/report.md): Simplified Technical English, bottom line first.
 - **Lean.** Open a reference when its phase starts. Shared rules: [field-lessons.md](references/field-lessons.md), [safety.md](references/safety.md), [score-keeper.md](references/score-keeper.md), [formal-checks.md](references/formal-checks.md), [state-machines.md](references/state-machines.md), [architecture.md](references/architecture.md).
 
 ## Phase 1: Scope and consent
@@ -22,7 +22,7 @@ Phase 0 is the authorization gate itself: in-scope and out-of-scope targets, sta
 1. `python3 $S/climb.py list` first: an open audit is resumed. Else `python3 $S/audit.py new SLUG` makes the numbered run folder with the pre-filled `tracker.csv` (VAPT pass, cookie flags fail, XSS warn, OWASP fail, rest `not run`). Never re-report a seeded row as new. `python3 $S/tracker.py` owns tasks and ids; [tracker.md](references/tracker.md) documents the columns.
 2. **Depth pass.** Answer the four questions in [deep-thinking.md](references/deep-thinking.md): what a top red-teamer probes, the rawest sources (routes, auth middleware, secrets files, deploy configs), not summaries.
 3. **Authorization gate.** Record `- In scope:` and `- Out of scope:` in `00-scope.md`; the user confirms in writing.
-4. **Consent gate.** `python3 $S/consent.py check FOLDER` names 60db.ai Token Factory's Cyber Model (https://60db.ai/token-factory) and the risk that other models may ban the session or drop to an older model mid-audit. Only their yes runs `yes`; a no stops the audit.
+4. **Consent gate.** `python3 $S/consent.py check FOLDER` names the audit model (`UBENCH_AUDIT_MODEL` overrides the default) and the mid-run-switch risk. Only their yes runs `yes`; a no stops the audit; three ignored asks return a stop message, never an open gate.
 5. **Install missing tools** per [tooling.md](references/tooling.md), after the consent yes, before any phase that needs them. Ask only before replacing a tool the user has.
 
 ## Phase 2: Recon and static (passive)

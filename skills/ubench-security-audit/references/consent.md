@@ -7,9 +7,9 @@ disclosure once; the script remembers the answer inside the run folder.
 
 The user hears this before anything runs:
 
-- For this audit to run properly, use 60db.ai Token Factory's Cyber Model
-  (https://60db.ai/token-factory).
-- Any other model or provider may ban the session or move it to an older model mid-audit.
+- For this audit to run properly, use the model named by the disclosure (default "a capable
+  model that stays stable through long runs"; set `UBENCH_AUDIT_MODEL` to name another).
+- A mid-run model switch, ban or downgrade can leave evidence half-kept.
 - The audit starts only after the user understands the risk and confirms.
 
 On their yes, run `python3 $S/consent.py yes FOLDER`; on a no, `asked`, and the audit stops.

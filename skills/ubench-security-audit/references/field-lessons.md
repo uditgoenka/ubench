@@ -55,3 +55,16 @@ A locked check or red test most often. Then: a regression test that fails on the
 ## What kept a bug from coming back
 
 The test kept in the suite; a ratchet list that only shrinks; a wiring test over every owned record type; choosing the move from the current state before the write.
+
+## Security-audit field lessons (0.1.05)
+
+1. **Verify a critical XSS before it leaves the scanner.** A scanner that sets
+   `window.__xss_fired=true` itself can report `executed: true` on its own probe. Reproduce
+   with the payload through the app's own form, then check the flag from a clean console.
+2. **Brute-force hits need a round-trip.** A wordlist with `#!comment` lines made hydra
+   report four valid passwords that were comments. Filter comment lines; a hit is a hit only
+   when the credential replays successfully.
+3. **Wi-Fi and LAN tools have no cloud target.** Kismet and aircrack-ng install fine and sit
+   idle against a web app. Name them in the report as not-applicable, never "pending".
+4. **A license wall is a missing tool.** Nessus, Acunetix and Burp Pro that end at an
+   activation screen run as their free stand-ins (OpenVAS, ZAP). The tracker row says so.

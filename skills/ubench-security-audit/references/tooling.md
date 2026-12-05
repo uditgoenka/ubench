@@ -25,7 +25,11 @@ command -v tool || install-with-the-repo-package-manager
 ## Rules
 
 - **After the consent yes.** Nothing installs before the user confirms the model disclosure.
-- **Free and open-source first.** Name the paid equivalent only when it is materially better.
+- **Free and open-source only.** No audit phase requires a paid or licensed tool. When a paid
+  scanner is named (Nessus, Acunetix, Burp Pro), its free stand-in runs instead (OpenVAS, ZAP,
+  `zap-baseline.py`) and the paid one is a report mention, never a gate. An install that ends
+  at a license wall counts as a missing tool: the phase runs with the stand-in and the tracker
+  row says so in Evidence.
 - **The repo's manager, not a new one.** A Python repo gets `pip`/`uv`, a Node repo gets
   `npm`/`pnpm`, a Rust repo gets `cargo`. One new package manager is one more supply-chain
   surface; do not add it for a scanner.

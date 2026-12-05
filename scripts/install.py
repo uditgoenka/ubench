@@ -79,6 +79,10 @@ def main():
             if dest.is_symlink():
                 dest.unlink()  # a link made by another installer: remove the link, never its target
             elif dest.exists():
+                print(
+                    f"warning: replacing existing {dest} - any local edits inside it are lost. "
+                    "Skills are plain copies; keep your changes elsewhere."
+                )
                 shutil.rmtree(dest)
             if mode == "install":
                 shutil.copytree(HERE / "skills" / name, dest, ignore=shutil.ignore_patterns("__pycache__"))
