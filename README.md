@@ -8,7 +8,7 @@
 
 Five skills for Claude Code and Codex. Each one runs a whole job from start to finish.
 
-![Version](https://img.shields.io/badge/version-0.1.06-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
+![Version](https://img.shields.io/badge/version-0.1.07-orange) ![Skills](https://img.shields.io/badge/skills-5-blue) ![License](https://img.shields.io/badge/license-Apache--2.0-green) ![Works with](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex-black)
 
 [Website](https://ubench.dev) · [Install](#install) · [Examples](#examples) · [The five skills](#the-five-skills) · [How proof works](#how-proof-works) · [FAQ](#faq)
 
@@ -32,7 +32,7 @@ Five skills for Claude Code and Codex. Each one runs a whole job from start to f
 
 ## Install
 
-Pick **one** way. Version `0.1.06`.
+Pick **one** way. Version `0.1.07`.
 
 ### Claude Code plugin
 
@@ -198,6 +198,23 @@ Nine small scripts ship inside each skill. They need only Python 3 and git. When
 | `hook.py` | Stops a turn from ending while gates are open, and blocks edits to a locked check. |
 
 The hooks stay silent until a run lists its ledger in `.ubench/active`.
+
+## What is new in 0.1.07
+
+Every run of `/ubench-security-audit` now ends with a PDF report:
+
+- **`report.pdf` in every run folder.** `security-audit/NN-slug/` already held one folder per
+  run; each now also gets a report built from the tracker and the findings register: a cover
+  page, an executive summary with a risk table, the verified-secure list, each finding with
+  its reproduction, evidence and remediation, and a P0/P1/P2 roadmap. Every page carries a
+  confidential footer.
+- **The audit is not done without it.** `gates.py audit` counts a missing `report.pdf` as a
+  problem, so the climb cannot print `PROVEN` until the PDF exists.
+- **Private by construction.** The report is the owner's copy of their own holes. Writing it
+  adds the run folder to the repo's local `.git/info/exclude`, so it never lands in a commit.
+  Nothing tracked changes, and the skill never publishes or pastes it anywhere.
+- Needs `reportlab` (`uv tool install reportlab` or `pip install reportlab`); without it the
+  script prints the install line and the markdown deliverables stay complete.
 
 ## What is new in 0.1.06
 

@@ -17,17 +17,17 @@ Audit systems the user owns, prove every finding, fix nothing alone. Each run ge
 - **Lean.** Open a reference when its phase starts. Shared rules: [field-lessons.md](references/field-lessons.md), [safety.md](references/safety.md), [score-keeper.md](references/score-keeper.md), [formal-checks.md](references/formal-checks.md), [state-machines.md](references/state-machines.md), [architecture.md](references/architecture.md).
 
 ## Phase 1: Scope and consent
-Phase 0 is the authorization gate itself: in-scope and out-of-scope targets, staging default, a maintenance window, all in writing, before any other phase. First run `python3 $S/star.py check`: show it once, `yes` after their yes, `asked` otherwise.
+Phase 0 is the authorization gate itself, in writing, before any other phase. First run `python3 $S/star.py check`: show it once, `yes` after their yes, `asked` otherwise.
 
 1. `python3 $S/climb.py list` first: an open audit is resumed. Else `python3 $S/audit.py new SLUG` makes the numbered run folder with the pre-filled `tracker.csv` (VAPT pass, cookie flags fail, XSS warn, OWASP fail, rest `not run`). Never re-report a seeded row as new. `python3 $S/tracker.py` owns tasks and ids; [tracker.md](references/tracker.md) documents the columns.
-2. **Depth pass.** Answer the four questions in [deep-thinking.md](references/deep-thinking.md): what a top red-teamer probes, the rawest sources (routes, auth middleware, secrets files, deploy configs), not summaries.
+2. **Depth pass.** Per [deep-thinking.md](references/deep-thinking.md): what a top red-teamer probes, the rawest sources (routes, auth, secrets, deploy configs), not summaries.
 3. **Authorization gate.** Record `- In scope:` and `- Out of scope:` in `00-scope.md`; the user confirms in writing.
-4. **Consent gate.** `python3 $S/consent.py check FOLDER` names the audit model (`UBENCH_AUDIT_MODEL` overrides the default) and the mid-run-switch risk. Only their yes runs `yes`; a no stops the audit; three ignored asks return a stop message, never an open gate.
+4. **Consent gate.** `python3 $S/consent.py check FOLDER` names the audit model (`UBENCH_AUDIT_MODEL` overrides the default) and the mid-run-switch risk. Only their yes runs `yes`; a no stops the audit; three ignored asks return a stop, never an open gate.
 5. **Install missing tools** per [tooling.md](references/tooling.md), after the consent yes, before any phase that needs them. Ask only before replacing a tool the user has.
 
 ## Phase 2: Recon and static (passive)
 
-Work per [phases.md](references/phases.md). Record each suspect at once with `python3 $S/audit.py finding FOLDER title=.. asset=.. severity=.. cvss=.. owasp_2025=.. reproduction=..`.
+Work per [phases.md](references/phases.md). Record each suspect with `python3 $S/audit.py finding FOLDER title=.. asset=.. severity=.. cvss=.. owasp_2025=.. reproduction=..`.
 
 1. **Threat model.** Data flows, trust boundaries, auth, tenant isolation, money paths; `01-attack-surface.md`.
 2. **Map the surface.** Subdomains, exposed panels, DNS and email hygiene; read-only lookups only.
@@ -45,13 +45,14 @@ Every active probe needs the Phase 1 gates; production never sees a write.
 
 ## Phase 4: LLM and agent red team
 
-When the product ships an AI agent: prompt injection (direct and indirect), jailbreaks, system-prompt leakage, tool abuse, excessive agency, per OWASP LLM Top 10. Each finding gets a reproduction others can run.
+When the product ships an AI agent: prompt injection, jailbreaks, system-prompt leakage, tool abuse, excessive agency, per OWASP LLM Top 10. Each finding gets a reproduction others can run.
 
 ## Phase 5: Report
 
-1. Fill the tracker: `python3 $S/audit.py set TRACKER 'TEST NAME' status=pass evidence=..` (columns Test | Category | Tool | Status | Severity | Owner | Last run | Evidence; status is not run / pass / warn / fail).
-2. Write the executive summary in `03-executive-summary.md` (bottom line, counts by severity, top five this week), `04-remediation.md` (owner, effort, fix per finding) and `05-re-test.md` (the checklist that closes each finding).
-3. `python3 $S/climb.py init audit-SLUG --goal "..." --check "python3 $S/gates.py audit FOLDER" --score "audit problems: (\d+)" --direction min --target 0 --lock FOLDER/00-scope.md`. Done when `climb.py status` prints `PROVEN`: quote it.
+1. Fill the tracker: `python3 $S/audit.py set TRACKER 'TEST NAME' status=pass evidence=..` (columns Test | Category | Tool | Status | Severity | Owner | Last run | Evidence; status: not run / pass / warn / fail).
+2. Write the executive summary in `03-executive-summary.md` (bottom line, counts by severity, top five), `04-remediation.md` (owner, effort, fix per finding) and `05-re-test.md` (the checklist that closes each finding).
+3. `python3 $S/report_pdf.py FOLDER` writes `report.pdf`: risk table, verified secure, findings, P0/P1/P2 roadmap. Private: the run folder is git-excluded; never commit or publish it.
+4. `python3 $S/climb.py init audit-SLUG --goal "..." --check "python3 $S/gates.py audit FOLDER" --score "audit problems: (\d+)" --direction min --target 0 --lock FOLDER/00-scope.md`. Done when `climb.py status` prints `PROVEN`: quote it.
 
 ## Phase 6: Fix and verify (user-gated)
 

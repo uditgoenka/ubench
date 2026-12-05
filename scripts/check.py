@@ -288,6 +288,7 @@ OWN = {  # each SKILL.md itself must name these, not only a shared reference
     "ubench-security-audit": [
         r"consent\.py check",
         r"audit\.py new",
+        r"report_pdf\.py",
         r"audit\.py finding",
         r"tracker\.csv",
         r"UBENCH_AUDIT_MODEL",
@@ -429,6 +430,8 @@ COVER = {
         ("consent is per-run", r"asked"),
         ("model disclosure", r"UBENCH_AUDIT_MODEL"),
         ("numbered run folder", r"audit\.py new"),
+        ("pdf report every run", r"report_pdf\.py FOLDER"),
+        ("pdf report stays private", r"never commit or publish"),
         ("pre-filled tracker", r"VAPT"),
         ("tracker columns", r"Test \| Category \| Tool \| Status"),
         ("status values", r"not run"),
